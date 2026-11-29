@@ -28,6 +28,10 @@ def main():
                    help='Creation-time physical draws per target PER SEED for Roll/Bounce/Throw')
     p.add_argument('--jobs', type=int, default=4, help='Concurrent task/seed workers; each runs its targets sequentially')
     p.add_argument('--bounce-targets', choices=['five', 'six'], default='five')
+    p.add_argument('--split', choices=['seen', 'unseen'], default='seen',
+                   help='Optional held-out identity split for the three Catch tasks')
+    p.add_argument('--unseen-set', choices=['real_v3', 'real_v2', 'legacy_v1'], default='real_v3',
+                   help='Real object identities by default; legacy_v1 reproduces the old synthetic-ball split')
     p.add_argument('--roll-checkpoint', type=Path, default=ROOT.parent/'11-22/roll_catch_best_reward_403.15.pth')
     p.add_argument('--bounce-checkpoint', type=Path, default=ROOT.parent/'11-23/bounce_catch_best_reward_16.15.pth')
     p.add_argument('--throw-checkpoint', type=Path, default=ROOT.parent/'11-19/throw_catch_best_reward_515.51.pth')
@@ -42,6 +46,8 @@ def main():
         p.error('Use unique tasks and positive counts')
     if a.episodes_per_seed % a.instances and any(t != 'basket' for t in a.tasks):
         p.error('episodes-per-seed must be divisible by instances')
+    if a.split == 'unseen' and ('basket' in a.tasks or a.bounce_targets != 'five'):
+        p.error('The unseen identity split requires Catch tasks only and the five-ball Bounce model')
     checkpoints = {t: getattr(a, t+'_checkpoint').resolve() for t in a.tasks}
     for path in checkpoints.values():
         if not path.is_file():
@@ -51,11 +57,16 @@ def main():
                      **({'roll_palm_version': 'palm_z_v1'} if t == 'roll' else {}))
                 for t in a.tasks if t in ('roll', 'bounce')]
     catalog_files = {t: ROOT/'ycb_objects/calibration_data'/(
+        ('object_benchmark_generalization_real_v3.json' if a.unseen_set == 'real_v3' else 'object_benchmark_generalization_real_v2.json' if a.unseen_set == 'real_v2'
+         else 'object_benchmark_generalization_unseen_v1.json') if a.split == 'unseen' else
         'object_benchmark_creation_v2.json' if t == 'bounce' and a.bounce_targets == 'six'
         else 'object_benchmark_creation_v3.json') for t in a.tasks if t in ('roll', 'bounce')}
     targets = {t: list(json.loads(path.read_text())[t]) for t, path in catalog_files.items()}
     targets.update(throw=['sphere', 'box', 'cylinder', 'ellipsoid', 'capsule'], basket=['tennis_ball'])
+    if a.split == 'unseen':
+        targets['throw'] = ['tennis_ball', 'apple', 'tomato_soup_can'] + ([] if a.unseen_set == 'real_v3' else ['banana'])
     source_paths = {Path(__file__).resolve(), ROOT/'scripts/_eval_basket_d060_seed.py',
+                    ROOT/'scripts/evaluate_catch_generalization.py',
                     ROOT/'scripts/evaluate_multitarget_catch.py', ROOT/'scripts/_eval_multitarget_worker.py',
                     ROOT/'scripts/evaluate_throw_generalization.py', ROOT/'train_DCMM.py'}
     # Include transitive project implementations/configuration to guard resume.
@@ -64,7 +75,7 @@ def main():
         source_paths.update((ROOT/folder).rglob('*.py'))
     source_paths.update((ROOT/'configs').rglob('*.yaml'))
     spec = dict(tasks=a.tasks, seeds=a.seeds, episodes_per_seed=a.episodes_per_seed,
-                instances=a.instances, bounce_targets=a.bounce_targets,
+                instances=a.instances, bounce_targets=a.bounce_targets, split=a.split, unseen_set=a.unseen_set,
                 checkpoints={t: dict(path=str(path), sha256=sha(path)) for t, path in checkpoints.items()},
                 catalogs={t: dict(path=str(path), sha256=sha(path)) for t, path in catalog_files.items()},
                 sources={str(path.relative_to(ROOT)): sha(path) for path in sorted(source_paths)},
@@ -82,12 +93,16 @@ def main():
             elif task == 'throw':
                 cmd = [sys.executable, str(ROOT/'scripts/evaluate_throw_generalization.py'),
                        '--instances', str(a.instances)]+common
+                if a.split == 'unseen':
+                    cmd += ['--objects']+targets['throw']
             else:
                 cmd = [sys.executable, str(ROOT/'scripts/_eval_basket_d060_seed.py')]+common
             cases.append((task, seed, folder, cmd))
     total = sum(len(targets[t]) for t in a.tasks)*len(a.seeds)*a.episodes_per_seed
     print('Output:', output, '\nRequested episodes:', total,
-          '\nSeeds:', a.seeds, '\nBasket: physical 0.6 m rim, tennis ball, complete far-mobile task', flush=True)
+          '\nSeeds:', a.seeds, '\nSplit:', a.split, flush=True)
+    if 'basket' in a.tasks:
+        print('Basket: physical 0.6 m rim, tennis ball, complete far-mobile task',flush=True)
     if a.dry_run:
         for _, _, _, cmd in cases:
             print(shlex.join(cmd))

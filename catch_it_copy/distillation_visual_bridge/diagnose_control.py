@@ -81,6 +81,9 @@ def main():
                             ball_local=local.tolist(),ball_relative_velocity=relative.tolist(),
                             goal_distance=float(np.linalg.norm(env.basket_center[:2]-env.Dcmm.data.body('arm_base').xpos[:2])),
                             arm_target_error=(env.Dcmm.target_arm_qpos-env.Dcmm.data.qpos[15:21]).tolist())
+                        phase_logits=student.extra.get('basket_phase_logits')
+                        before['predicted_throw_probability']=(float(phase_logits.sigmoid().item()) if phase_logits is not None else None)
+                        before['navigation_region_distance']=float(env._navigation_distance())
                         obs,_,done,trunc,info=env.step(adapter.action_dict(action))
                         goal=student.extra.get('basket_position')
                         before['predicted_goal']=goal[0,0].detach().cpu().tolist() if goal is not None else None
@@ -88,6 +91,7 @@ def main():
                         before.update({k:info.get(k) for k in ('hand_contact','base_speed','released','release_stopped',
                             'purposeful_launch','reached_throw_phase','bridge_phase','terminated_reason','basket_region_hit')})
                         before['slip_speed']=info.get('carry_diagnostics',{}).get('slip_speed')
+                        before['in_support_envelope']=info.get('carry_diagnostics',{}).get('in_support_envelope')
                         stream.write(json.dumps(before)+'\n');previous=env.last_action[None].copy()
                         if done or trunc:break
                     else:raise RuntimeError('Episode exceeded configured step limit')

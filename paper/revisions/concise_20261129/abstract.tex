@@ -1,0 +1,19 @@
+\begin{abstract}
+Dynamic catching and target-directed throwing require coordinated perception
+and base--arm--hand control, yet integrating both skills into a single
+visual policy across motion scenarios and object types remains challenging.
+We present a multi-teacher distillation framework that unifies catching
+externally thrown objects, objects rolling off a table, and objects
+rebounding from the ground with mobile basket throwing.
+Specialist teachers are trained through two-stage reinforcement learning
+with privileged states and distilled into a task-conditioned student
+with shared visual perception and recurrent memory.
+To support learning from depth observations, auxiliary spatial supervision
+shapes task-relevant representations, while future displacement augmentation
+incorporates predicted object motion into catching control.
+The student operates without ground-truth object or basket states.
+Our evaluation covers skill retention, module ablations, and generalization
+to objects unseen during both teacher training and student distillation.
+Planned real-robot trials assess individual skills and sequential
+catch-and-throw execution.
+\end{abstract}

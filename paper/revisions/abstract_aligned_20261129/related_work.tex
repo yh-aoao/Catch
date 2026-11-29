@@ -1,0 +1,58 @@
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Dynamic Catching, Throwing, and Mobile Manipulation}
+\label{subsec:related_dynamic_manipulation}
+
+Dynamic catching combines motion estimation, interception, and contact control
+\citep{kim2014catching,zhang2024catchit,tassi2025imacatcher}.
+Fixed-base methods learn object dynamics, feasible catching configurations,
+and arm motions \citep{kim2014catching}, while recent approaches address
+dexterous capture across object properties and trajectories
+\citep{zhang2024catchit,lan2025dexcatch}.
+Dexterous grasping and impact-aware nonprehensile catching address
+object retention and impact management, respectively
+\citep{lan2025dexcatch,tassi2025imacatcher}.
+
+Mobile manipulation expands reachable interception positions through base--arm coordination.
+Online optimization with learned tracking control and reinforcement-learning-based
+whole-body control enable mobile catching
+\citep{dong2020catchball,zhang2024catchit}.
+Prediction-assisted pursuit has also been studied in simulation for fixed-path,
+wall-rebounding, and evasive targets, combining learned base control
+with heuristic arm targeting \citep{lu2024reactive}.
+Target-directed throwing instead generates release conditions
+for reaching designated regions \citep{zeng2019tossingbot,ma2025throwing},
+with recent work extending whole-body throwing to legged manipulators
+\citep{munn2024throwing,ma2025throwing}.
+Bimanual dynamic handover combines throwing and catching across separate arms
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+Our work integrates multi-scenario catching and mobile basket throwing
+into one task-conditioned visual policy on a single mobile manipulator,
+and examines their sequential execution.
+
+\subsection{Policy Distillation and Predictive Representation Learning}
+\label{subsec:related_distillation_prediction}
+
+Specialist-to-generalist learning transfers task-specific reinforcement-learning
+behaviors into shared policies \citep{tang2024automate,xu2025rldg}.
+Assembly policies have been consolidated through distillation and subsequent
+reinforcement-learning fine-tuning \citep{tang2024automate},
+while RL-generated trajectories can fine-tune pretrained generalist policies
+\citep{xu2025rldg}.
+Privileged-teacher learning also transfers state-informed control
+to deployable sensory policies, including humanoid rearrangement
+and visuotactile manipulation \citep{humanvla2024,yuan2024synesthesia}.
+We follow this strategy to integrate catching and throwing into a visual student.
+
+Auxiliary objectives shape control representations
+\citep{jaderberg2017auxiliary,zhu2018visuomotor};
+object-position regression provides spatial supervision without requiring
+true object positions at execution time \citep{zhu2018visuomotor}.
+Predictive models further support action selection through future observations
+or target motion, including visual model-predictive control and dynamic manipulation
+\citep{finn2017foresight,huang2023dynamic,lu2024reactive}.
+Our auxiliary spatial supervision trains object and basket position predictors
+from shared recurrent features, while future displacement augmentation
+also feeds predicted motion into catching control.
+The student shares perception and memory but retains separate action heads.

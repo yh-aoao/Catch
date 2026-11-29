@@ -21,8 +21,8 @@ LEGACY_OBJECTS={'original','tennis_ball','baseball'}
 def catalog(path=None):
     path=Path(path or DEFAULT_CATALOG).resolve();raw=path.read_bytes();data=json.loads(raw)
     if data.get('schema')!='object_motion_benchmark_v1':raise ValueError('Invalid benchmark catalog schema')
-    allowed={'roll':{'orange','apple','lemon','tomato_soup_can','small_cylinder','tuna_fish_can','peach','chips_can','coke_can'}|LEGACY_OBJECTS,
-             'bounce':{'racquetball','golf_ball','softball','table_tennis_ball'}|LEGACY_OBJECTS}
+    allowed={'roll':{'orange','apple','lemon','tomato_soup_can','small_cylinder','tuna_fish_can','peach','pear','chips_can','coke_can'}|LEGACY_OBJECTS,
+             'bounce':{'racquetball','golf_ball','softball','table_tennis_ball','mini_soccer_ball','rubber_ball','small_inflatable_ball'}|LEGACY_OBJECTS}
     for motion,names in allowed.items():
         if not data.get(motion) or set(data[motion])-names:raise ValueError('Invalid benchmark objects: '+motion)
         for name,p in data[motion].items():
@@ -204,7 +204,7 @@ def make_object_benchmark(object_benchmark='off',benchmark_catalog=None,benchmar
     class BenchmarkObject(Base):
         def _get_ctrl(self):
             ctrl=super()._get_ctrl()
-            if selected=='table_tennis_ball':
+            if selected=='table_tennis_ball' or profile.get('drag_model',{}).get('type')=='quadratic_sphere':
                 from ycb_objects.unseen_motion import sphere_drag
                 model,d=self.Dcmm.model,self.Dcmm.data
                 bid=model.body('object').id

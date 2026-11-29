@@ -1,0 +1,274 @@
+--- original/introduction.tex
++++ revised/introduction.tex
+@@ -3,7 +3,7 @@
+ 
+ Catching moving objects and throwing held objects toward designated targets
+ are two representative forms of dynamic manipulation.
+-They require robots to respond to incoming object motion and secure a catch,
++They require robots to respond to incoming object motion and capture and retain the object,
+ or coordinate their own motion and object release
+ to reach a target region, respectively
+ \citep{zhang2024catchit,lan2025dexcatch,ma2025throwing}.
+@@ -22,7 +22,7 @@
+ \citep{munn2024throwing,ma2025throwing}.
+ 
+ Acquiring both skills on a mobile platform requires addressing
+-time-critical responses, object retention, and skill integration.
++time-critical control, object retention, and skill integration.
+ Catching requires the robot to reach a feasible interception point
+ within a limited time, coordinate contact with grasping,
+ and manage the object's motion during capture
+@@ -74,7 +74,7 @@
+ of prior mobile dexterous catching
+ \citep{zhang2024catchit}.
+ For basket throwing, the teacher first learns to throw with a fixed base,
+-then learns to reposition the robot, select a stopping location,
++then learns to reposition the robot, select a throwing position,
+ and execute the throw.
+ In all tasks, the second stage continues to optimize
+ the parameters learned in the first,
+@@ -89,8 +89,8 @@
+ while sharing the underlying features.
+ 
+ To capture target motion for catching and spatial information for throwing,
+-we combine auxiliary position supervision
+-with future object-displacement prediction.
++we combine auxiliary spatial supervision
++with future displacement augmentation.
+ Drawing on object-position regression
+ for visual representation learning
+ \citep{zhu2018visuomotor},
+@@ -103,19 +103,19 @@
+ In our student, predicted future object displacements
+ are linearly projected into the shared temporal feature space
+ and added through a residual connection,
+-allowing the catching head to use predicted target motion.
++allowing the catching action head to use predicted target motion.
+ At execution time, the student requires no ground-truth object position,
+ basket position, or object velocity.
+ 
+ We will evaluate task-wise performance
+-of the teachers and the unified visual student in simulation,
++of the teachers and the unified visual student policy in simulation,
+ and use ablations to examine the roles
+-of position supervision and future prediction.
++of auxiliary spatial supervision and future displacement augmentation.
+ Objects unseen during both teacher training and student distillation
+ will be used to assess generalization.
+ Real-robot experiments will evaluate catching and basket throwing separately,
+ followed by sequential catch-and-throw trials
+ that preserve the physical state resulting from each catch.
+ These evaluations will distinguish individual skill performance
+-from skill-transition performance
++from sequential skill execution
+ and assess the potential of the approach for human--robot object transfer.--- original/method.tex
++++ revised/method.tex
+@@ -13,6 +13,8 @@
+ $\mathcal{K}=\{\mathrm{Throw},\mathrm{Roll},
+ \mathrm{Bounce},\mathrm{Basket}\}$
+ comprises three catching scenarios and basket throwing.
++Here, Throw denotes catching an externally thrown object,
++whereas Basket denotes the robot's active throwing task.
+ Throw, Roll, and Bounce involve catching objects thrown toward the robot,
+ rolling off a table, and rebounding from the ground, respectively.
+ Basket starts with an object held in the hand
+@@ -27,7 +29,7 @@
+ integrates these skills through shared visual and temporal representations.
+ Given visual observations, robot proprioception,
+ the previously executed action, and a task command,
+-the student generates control commands through catching and throwing heads.
++the student generates control commands through catching and basket-throwing action heads.
+ Future displacement prediction contributes to catching control,
+ while object and basket position prediction provide auxiliary training signals.
+ Together, these components support spatial and motion representation learning.
+@@ -112,7 +114,7 @@
+ shared visual encoders and recurrent memory capture temporal information,
+ while task-conditioned action heads represent
+ the distinct control requirements of catching and throwing.
+-Predictive feature augmentation and auxiliary supervision
++Future displacement augmentation and auxiliary spatial supervision
+ support control and representation learning, respectively,
+ with teacher actions providing behavioral supervision.
+ 
+@@ -141,11 +143,11 @@
+ The shared hidden state $h_t\in\mathbb{R}^{256}$
+ summarizes sequential observations for action generation.
+ 
+-The catching head uses the prediction-augmented representation
++The catching action head uses the prediction-augmented representation
+ $\widetilde{h}_t$,
+-whereas the throwing head directly uses $h_t$.
++whereas the basket-throwing action head directly uses $h_t$.
+ The task command selects the output,
+-which is normalized by $\tanh$:
++which is bounded to $[-1,1]$ using $\tanh$:
+ \begin{equation}
+     \begin{aligned}
+         u_t^C &= H_C(\widetilde{h}_t),
+@@ -163,7 +165,7 @@
+ Here, $H_C$ and $H_B$ are the action heads,
+ and $u_t^C,u_t^B\in\mathbb{R}^{20}$
+ are their pre-$\tanh$ outputs.
+-Both actions control the base, arm, and hand,
++Both action heads generate commands for the base, arm, and hand,
+ but use different arm command spaces:
+ end-effector pose increments for catching
+ and joint velocities for throwing.
+@@ -198,7 +200,7 @@
+ $W_f$ and $b_f$ are the learnable projection weights and bias.
+ The residual connection preserves the shared temporal representation
+ while providing the catching head with additional features
+-constrained by future-motion supervision.
++constrained by future displacement supervision.
+ 
+ Let $p_t^{\mathrm{W}}$ denote the object's world-frame position.
+ For $\tau\in\{1,3,5\}$, the supervision target is
+@@ -206,8 +208,8 @@
+ =p_{t+\tau}^{\mathrm{W}}-p_t^{\mathrm{W}}$.
+ The predictor is trained with a Smooth-$L_1$ loss
+ and also receives gradients from action imitation.
+-A target is valid only if its endpoint lies within the same episode
+-and precedes the first object--hand contact.
++Future-displacement supervision is restricted to within-episode
++prediction intervals before the first object--hand contact.
+ Table and ground contacts do not invalidate the target,
+ so supervision includes rolling, falling, and bouncing
+ before hand contact.
+@@ -238,8 +240,11 @@
+ with corresponding targets
+ $p_t^{\mathrm{obj}}$ and $p_t^{\mathrm{basket}}$.
+ Both predictions are three-dimensional.
+-The object target uses the relative position defined by the catching task,
+-while the basket target is its center expressed in the arm-base frame.
++The object-position target is expressed relative to the arm base,
++with its horizontal coordinates aligned with the mobile base.
++The basket-position target is the basket center expressed in the arm-base frame.
++Future displacements are defined in the world frame,
++independently of the coordinate representations used for spatial auxiliary supervision.
+ 
+ Both auxiliary losses use Smooth-$L_1$,
+ with object-position errors normalized by fixed spatial scales.
+--- original/experiments.tex
++++ revised/experiments.tex
+@@ -2,15 +2,15 @@
+ \label{sec:experiments}
+ 
+ 
+-We evaluate the unified visual policy in simulation
+-and on a physical robot to assess its multi-skill performance
++We evaluate the student policy in simulation
++and will evaluate it on a physical robot to assess its multi-skill performance
+ and deployment capability.
+ Simulation experiments compare the student with specialist teachers
+ across three catching scenarios and basket throwing,
+ examine the contributions of auxiliary spatial supervision
+ and future displacement augmentation,
+ and assess generalization to objects unseen by both teachers and student.
+-Real-robot experiments evaluate catching and basket throwing separately.
++Real-robot experiments will evaluate catching and basket throwing separately.
+ 
+ 
+ \subsection{Experimental Setup}
+@@ -31,9 +31,9 @@
+ We evaluate policies on Throw, Roll, Bounce, and Basket,
+ using 500 episodes for each task--object combination.
+ Throw includes spheres, cuboids, cylinders, ellipsoids, and capsules.
+-Roll includes the original ball, a tennis ball, a baseball,
++Roll includes the default simulated ball, a tennis ball, a baseball,
+ an orange, an apple, a tomato soup can, and a beverage can.
+-Bounce includes the original ball, a tennis ball, a baseball,
++Bounce includes the default simulated ball, a tennis ball, a baseball,
+ a racquetball, and a golf ball.
+ Basket uses a tennis ball.
+ Task-level success rates are averaged equally across objects,
+@@ -41,10 +41,10 @@
+ across the four tasks.
+ Catching evaluations cover directly thrown objects,
+ objects rolling off a table, and objects rebounding from the ground.
+-Success requires catching and retaining the object
+-for a specified duration; contact alone does not count as success.
+-Basket throwing succeeds if the released object
+-enters the designated basket.
++Catching success is measured using the task-specific
++capture-and-retention criterion.
++Basket success is determined by whether the released object
++satisfies the designated target-region acceptance criterion.
+ 
+ \noindent\textbf{Robot Platform and Perception.}
+ The physical platform consists of an AgileX Ranger Mini V2 mobile base,
+@@ -62,11 +62,11 @@
+ \subsection{Specialist and Distilled Policy Performance}
+ \label{subsec:skill_performance}
+ 
+-We compare specialist teachers and the unified visual student
++We compare specialist teachers and the student policy
+ under identical task conditions and success criteria
+ to measure task-wise performance changes after visual distillation.
+ Each teacher is trained for its respective task,
+-whereas the unified student uses a single set of model parameters
++whereas the student policy uses a single set of model parameters
+ to perform the three catching skills and basket throwing
+ according to the task command.
+ 
+@@ -74,7 +74,7 @@
+     \centering
+     \caption{
+         Success rates (\%) of specialist teachers
+-        and the unified visual student.
++        and the student policy.
+         Task-level results are averaged equally across objects.
+         Macro denotes the arithmetic mean across the four tasks.
+         ``--'' indicates pending results.
+@@ -86,9 +86,9 @@
+         \hline
+         Model & Throw & Roll & Bounce & Basket & Macro \\
+         \hline
+-        Teachers
++        Specialist Teachers
+         & 82.40 & 84.69 & 96.76 & 76.20 & 85.01 \\
+-        Student
++        Unified Student
+         & -- & -- & -- & -- & -- \\
+         \hline
+     \end{tabular}
+@@ -106,9 +106,9 @@
+ 
+ We examine auxiliary spatial supervision
+ and future displacement augmentation using four configurations:
+-a base student, spatial supervision only,
++a base student, auxiliary spatial supervision only,
+ future displacement augmentation only, and the full model.
+-Spatial supervision includes object-position supervision for catching
++Auxiliary spatial supervision includes object-position supervision for catching
+ and basket-position supervision for throwing.
+ Future displacement augmentation comprises
+ the catching-side displacement predictor,
+@@ -131,7 +131,7 @@
+     \renewcommand{\arraystretch}{1.15}
+     \begin{tabular}{ccccccc}
+         \hline
+-        Spatial & Future
++        Spatial Sup. & Future Aug.
+         & Throw & Roll & Bounce & Basket & Macro \\
+         \hline
+         No  & No  & -- & -- & -- & -- & -- \\
+@@ -151,7 +151,7 @@
+ \subsection{Generalization to Unseen Objects}
+ \label{subsec:generalization}
+ 
+-We evaluate the specialist teachers and the full visual student
++We evaluate the specialist teachers and the student policy
+ on unseen objects across all four tasks.
+ These objects are excluded from teacher training,
+ student distillation, and model selection.
+@@ -178,8 +178,8 @@
+         \hline
+         Model & Throw & Roll & Bounce & Basket & Macro \\
+         \hline
+-        Teachers & -- & -- & -- & -- & -- \\
+-        Student  & -- & -- & -- & -- & -- \\
++        Specialist Teachers & -- & -- & -- & -- & -- \\
++        Unified Student  & -- & -- & -- & -- & -- \\
+         \hline
+     \end{tabular}
+ \end{table}

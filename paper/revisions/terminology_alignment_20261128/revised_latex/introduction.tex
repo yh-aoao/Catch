@@ -1,0 +1,121 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Catching moving objects and throwing held objects toward designated targets
+are two representative forms of dynamic manipulation.
+They require robots to respond to incoming object motion and capture and retain the object,
+or coordinate their own motion and object release
+to reach a target region, respectively
+\citep{zhang2024catchit,lan2025dexcatch,ma2025throwing}.
+Together, these skills enable a robot to both receive and send objects,
+providing a foundation for bidirectional object transfer.
+For example, a robot could catch an object thrown by a person
+and subsequently throw it back or toward another designated target.
+A fixed base, however, limits the positions
+from which the robot can intercept or release an object.
+Mobile manipulation introduces additional freedom
+to adjust execution positions,
+while requiring coordination between the base and manipulator
+\citep{dong2020catchball,zhang2024catchit}.
+Recent whole-body throwing systems further demonstrate
+the use of coordinated body motion for target-directed release
+\citep{munn2024throwing,ma2025throwing}.
+
+Acquiring both skills on a mobile platform requires addressing
+time-critical control, object retention, and skill integration.
+Catching requires the robot to reach a feasible interception point
+within a limited time, coordinate contact with grasping,
+and manage the object's motion during capture
+\citep{zhang2024catchit,lan2025dexcatch,tassi2025imacatcher}.
+Our catching tasks involve objects thrown toward the robot,
+rolling off a table, or bouncing off the ground.
+These scenarios exhibit distinct trajectories and contact dynamics,
+requiring control to adapt from sequential observations.
+Target-directed throwing instead requires suitable release conditions,
+including the object's position and velocity at release
+\citep{zeng2019tossingbot,ma2025throwing}.
+In our mobile basket-throwing task,
+the robot must additionally select an execution position
+and retain the object during base motion
+to establish suitable conditions for the subsequent throw.
+Integrating these operations into a visual policy
+therefore calls for shared spatial and temporal representations
+that preserve their distinct control requirements.
+
+Prior work has demonstrated dynamic catching
+through motion prediction, online planning, and learned control,
+including dexterous capture and mobile interception
+\citep{dong2020catchball,zhang2024catchit,lan2025dexcatch}.
+Target-directed throwing has likewise progressed
+from grasp-and-throw systems to whole-body control
+on legged manipulators
+\citep{zeng2019tossingbot,munn2024throwing,ma2025throwing}.
+Bimanual dynamic handover further combines throwing and catching,
+with separate arms serving as sender and receiver
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+The cited mobile catching and whole-body throwing systems
+primarily develop the respective skills,
+whereas bimanual handover distributes the two roles across arms.
+We investigate their integration on a single mobile manipulation platform:
+a task-conditioned visual policy that performs dynamic catching
+across multiple object-motion scenarios and target-directed basket throwing.
+We further examine whether the resulting skills can be composed
+into sequential catch-and-throw execution.
+
+To integrate specialist control skills into a single visual policy,
+we combine task-specific two-stage reinforcement learning
+with multi-teacher policy distillation.
+Recent specialist-to-generalist approaches provide a basis
+for transferring task-specific reinforcement-learning behaviors
+into shared robotic policies
+\citep{tang2024automate,xu2025rldg}.
+For each of the three catching tasks,
+teacher training follows the tracking-to-catching progression
+of prior mobile dexterous catching
+\citep{zhang2024catchit}.
+For basket throwing, the teacher first learns to throw with a fixed base,
+then learns to reposition the robot, select a throwing position,
+and execute the throw.
+In all tasks, the second stage continues to optimize
+the parameters learned in the first,
+adapting the initial skills to the full task.
+We then distill these skills into a student
+with shared visual perception and temporal memory,
+using action supervision from the frozen teachers.
+The student receives dual-view depth observations, robot proprioception,
+the previously executed action, and a task command.
+Separate catching and basket-throwing action heads
+represent the distinct control behaviors
+while sharing the underlying features.
+
+To capture target motion for catching and spatial information for throwing,
+we combine auxiliary spatial supervision
+with future displacement augmentation.
+Drawing on object-position regression
+for visual representation learning
+\citep{zhu2018visuomotor},
+we use the current object position and relative basket position
+as training targets for catching and throwing, respectively.
+Neither auxiliary position prediction is fed directly into the action heads.
+Motion prediction has also supported anticipatory control
+in dynamic handover and reactive mobile pursuit
+\citep{huang2023dynamic,lu2024reactive}.
+In our student, predicted future object displacements
+are linearly projected into the shared temporal feature space
+and added through a residual connection,
+allowing the catching action head to use predicted target motion.
+At execution time, the student requires no ground-truth object position,
+basket position, or object velocity.
+
+We will evaluate task-wise performance
+of the teachers and the unified visual student policy in simulation,
+and use ablations to examine the roles
+of auxiliary spatial supervision and future displacement augmentation.
+Objects unseen during both teacher training and student distillation
+will be used to assess generalization.
+Real-robot experiments will evaluate catching and basket throwing separately,
+followed by sequential catch-and-throw trials
+that preserve the physical state resulting from each catch.
+These evaluations will distinguish individual skill performance
+from sequential skill execution
+and assess the potential of the approach for human--robot object transfer.

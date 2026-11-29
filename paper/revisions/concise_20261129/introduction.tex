@@ -1,0 +1,67 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Catching moving objects and throwing held objects toward designated targets
+are representative dynamic manipulation tasks.
+Catching requires responding to external motion and retaining the object,
+whereas throwing requires controlling motion and release
+\citep{zhang2024catchit,lan2025dexcatch,ma2025throwing}.
+Together, these skills support bidirectional object transfer:
+a robot could catch an object thrown by a person and throw it back
+or toward another target.
+Mobile manipulation expands the available interception and release positions,
+but introduces coordination between the base, arm, and hand
+\citep{dong2020catchball,zhang2024catchit}.
+Whole-body throwing further exploits coordinated body motion
+for target-directed release \citep{munn2024throwing,ma2025throwing}.
+
+Learning both skills requires accommodating distinct spatial and temporal demands.
+Catching must coordinate interception, contact, and retention within limited time
+\citep{zhang2024catchit,lan2025dexcatch,tassi2025imacatcher}.
+Objects thrown toward the robot, rolling off a table, or rebounding from the ground
+exhibit different trajectories and contact dynamics.
+Throwing instead requires suitable release conditions
+\citep{zeng2019tossingbot,ma2025throwing};
+on a mobile platform, the robot must also retain the object while repositioning.
+A unified visual policy therefore needs shared spatial and temporal representations
+that preserve these distinct control requirements.
+
+Prior work has demonstrated dexterous capture and mobile interception
+\citep{dong2020catchball,zhang2024catchit,lan2025dexcatch},
+as well as target-directed and whole-body throwing
+\citep{zeng2019tossingbot,munn2024throwing,ma2025throwing}.
+Bimanual handover combines throwing and catching across separate arms
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+We focus on integrating both capabilities into a single task-conditioned
+visual policy on one mobile manipulator, covering three catching scenarios
+and mobile basket throwing.
+We also examine sequential catch-and-throw execution,
+where the state produced by catching becomes the starting state for throwing.
+
+Our framework combines two-stage reinforcement learning for specialist teachers
+with multi-teacher visual policy distillation
+\citep{tang2024automate,xu2025rldg}.
+Catching teachers progress from tracking to full catching
+\citep{zhang2024catchit}, while the throwing teacher progresses
+from fixed-base throwing to mobile basket throwing.
+The second stage continues to optimize first-stage parameters.
+Frozen teachers then supervise a student with shared visual perception
+and recurrent memory, together with separate catching and basket-throwing action heads.
+The student uses dual-view depth observations, robot proprioception,
+the previous action, and a task command.
+
+To support the transfer from privileged-state teachers to a visual student,
+we incorporate auxiliary spatial supervision and future displacement augmentation.
+Object and basket position regression supervise task-relevant representations
+\citep{zhu2018visuomotor}, without feeding these predictions into the action heads.
+Motivated by prediction-assisted dynamic control
+\citep{huang2023dynamic,lu2024reactive},
+future object displacements are projected into the recurrent feature space
+and added to the catching features.
+Execution requires no ground-truth object position, basket position, or object velocity.
+
+Our simulation evaluation compares teacher and student performance,
+ablates both modules, and tests objects unseen during teacher training
+and student distillation.
+Planned real-robot experiments assess individual skills and sequential execution
+while preserving the physical state resulting from each catch.

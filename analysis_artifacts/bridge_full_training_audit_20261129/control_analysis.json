@@ -1,0 +1,965 @@
+{
+  "student": {
+    "episodes": 5,
+    "hits": 0,
+    "ready": 3,
+    "reasons": {
+      "ball_on_floor": 2,
+      "premature_bridge_release": 2,
+      "base_collision": 1
+    },
+    "traces": [
+      {
+        "episode": 0,
+        "seed": 900123,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 128,
+            "action_mae_base_arm_hand": [
+              0.05203125482239557,
+              0.01736711598456016,
+              0.01898197173183765
+            ],
+            "mean_predicted_throw_probability": 0.04928914551571495
+          },
+          "throw_pre_release": {
+            "frames": 13,
+            "action_mae_base_arm_hand": [
+              0.21347552494486222,
+              0.2969692440969177,
+              0.35759472166402984
+            ],
+            "mean_predicted_throw_probability": 0.9418606070371774
+          },
+          "after_release": {
+            "frames": 11,
+            "action_mae_base_arm_hand": [
+              0.21437874431086873,
+              0.33735665513879876,
+              0.28757772483037447
+            ],
+            "mean_predicted_throw_probability": 0.9983903982422568
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.026929473022447782,
+        "phase_probability_on_first_ready": 0.8794875144958496,
+        "first_ready_step": 129,
+        "first_release_step": 142
+      },
+      {
+        "episode": 1,
+        "seed": 900124,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 111,
+            "action_mae_base_arm_hand": [
+              0.041640336774205707,
+              0.01706827763193944,
+              0.014944421273678739
+            ],
+            "mean_predicted_throw_probability": 0.00026925941788782064
+          },
+          "throw_pre_release": {
+            "frames": 23,
+            "action_mae_base_arm_hand": [
+              0.10578820265262671,
+              0.3801264513146463,
+              0.5082808237434685
+            ],
+            "mean_predicted_throw_probability": 0.5824541038955036
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.4151717064902186,
+              0.4694457596167922,
+              0.4057992023183033
+            ],
+            "mean_predicted_throw_probability": 0.9139450430870056
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.03398180385881411,
+        "phase_probability_on_first_ready": 0.022674107924103737,
+        "first_ready_step": 112,
+        "first_release_step": 135
+      },
+      {
+        "episode": 2,
+        "seed": 900125,
+        "hit": false,
+        "reason": "premature_bridge_release",
+        "purposeful_launch": false,
+        "reached_throw_phase": false,
+        "phases": {
+          "carry": {
+            "frames": 107,
+            "action_mae_base_arm_hand": [
+              0.053531545452353606,
+              0.022708107157834483,
+              0.0184679592981252
+            ],
+            "mean_predicted_throw_probability": 0.03414840588475612
+          },
+          "after_release": {
+            "frames": 1,
+            "action_mae_base_arm_hand": [
+              0.15373368561267853,
+              0.12484189076349139,
+              0.13843754500461122
+            ],
+            "mean_predicted_throw_probability": 0.2587282061576843
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.01696125081213778,
+        "phase_probability_on_first_ready": null,
+        "first_ready_step": null,
+        "first_release_step": 107
+      },
+      {
+        "episode": 3,
+        "seed": 900126,
+        "hit": false,
+        "reason": "premature_bridge_release",
+        "purposeful_launch": false,
+        "reached_throw_phase": false,
+        "phases": {
+          "carry": {
+            "frames": 114,
+            "action_mae_base_arm_hand": [
+              0.06560078531854965,
+              0.02479051720835704,
+              0.02202069573663907
+            ],
+            "mean_predicted_throw_probability": 0.05993159129243315
+          },
+          "after_release": {
+            "frames": 1,
+            "action_mae_base_arm_hand": [
+              0.2996128425002098,
+              0.1684463278700908,
+              0.17860747532298168
+            ],
+            "mean_predicted_throw_probability": 0.6255105137825012
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.030090845619870733,
+        "phase_probability_on_first_ready": null,
+        "first_ready_step": null,
+        "first_release_step": 114
+      },
+      {
+        "episode": 4,
+        "seed": 900127,
+        "hit": false,
+        "reason": "base_collision",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 104,
+            "action_mae_base_arm_hand": [
+              0.07214749560136205,
+              0.024794872792205214,
+              0.030459862928993085
+            ],
+            "mean_predicted_throw_probability": 0.09345081681161761
+          },
+          "throw_pre_release": {
+            "frames": 18,
+            "action_mae_base_arm_hand": [
+              0.09270385525532118,
+              0.19370745057002986,
+              0.4112890786200296
+            ],
+            "mean_predicted_throw_probability": 0.8506404525703855
+          },
+          "after_release": {
+            "frames": 3,
+            "action_mae_base_arm_hand": [
+              0.2745582852512598,
+              0.3374071461245573,
+              0.39078695407240754
+            ],
+            "mean_predicted_throw_probability": 0.9455101490020752
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.04099798501063629,
+        "phase_probability_on_first_ready": 0.75652015209198,
+        "first_ready_step": 105,
+        "first_release_step": 123
+      }
+    ]
+  },
+  "teacher-arm-hand": {
+    "episodes": 5,
+    "hits": 4,
+    "ready": 4,
+    "reasons": {
+      "ball_on_floor": 4,
+      "premature_bridge_release": 1
+    },
+    "traces": [
+      {
+        "episode": 0,
+        "seed": 900123,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 111,
+            "action_mae_base_arm_hand": [
+              0.05303043850303233,
+              0.013005386944038671,
+              0.0169733687244398
+            ],
+            "mean_predicted_throw_probability": 0.004793188715297761
+          },
+          "throw_pre_release": {
+            "frames": 9,
+            "action_mae_base_arm_hand": [
+              0.07448056583396262,
+              0.23322996257424908,
+              0.2615764108626603
+            ],
+            "mean_predicted_throw_probability": 0.8065690166420407
+          },
+          "after_release": {
+            "frames": 8,
+            "action_mae_base_arm_hand": [
+              0.07545668168313568,
+              0.13924710902938386,
+              0.11549725835114562
+            ],
+            "mean_predicted_throw_probability": 0.9926929846405983
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.0430143495378915,
+        "phase_probability_on_first_ready": 0.31517019867897034,
+        "first_ready_step": 112,
+        "first_release_step": 121
+      },
+      {
+        "episode": 1,
+        "seed": 900124,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 181,
+            "action_mae_base_arm_hand": [
+              0.10815286556453681,
+              0.02295583808106095,
+              0.022147562647878122
+            ],
+            "mean_predicted_throw_probability": 0.09326095579096158
+          },
+          "throw_pre_release": {
+            "frames": 8,
+            "action_mae_base_arm_hand": [
+              0.09837235289160162,
+              0.17731908561351398,
+              0.17186764382980377
+            ],
+            "mean_predicted_throw_probability": 0.8995113745331764
+          },
+          "after_release": {
+            "frames": 11,
+            "action_mae_base_arm_hand": [
+              0.04005403535186567,
+              0.10204438049748371,
+              0.11801178285774465
+            ],
+            "mean_predicted_throw_probability": 0.9959677891297773
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.03451993884472932,
+        "phase_probability_on_first_ready": 0.39424145221710205,
+        "first_ready_step": 182,
+        "first_release_step": 190
+      },
+      {
+        "episode": 2,
+        "seed": 900125,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 133,
+            "action_mae_base_arm_hand": [
+              0.09887490368019737,
+              0.029681433947540393,
+              0.023836419228013585
+            ],
+            "mean_predicted_throw_probability": 0.1530910444308964
+          },
+          "throw_pre_release": {
+            "frames": 7,
+            "action_mae_base_arm_hand": [
+              0.07233644888869353,
+              0.1745913227066575,
+              0.20695304424901093
+            ],
+            "mean_predicted_throw_probability": 0.9386037502970014
+          },
+          "after_release": {
+            "frames": 11,
+            "action_mae_base_arm_hand": [
+              0.041147902549710125,
+              0.17770831802662349,
+              0.13750479965132067
+            ],
+            "mean_predicted_throw_probability": 0.9920677976174788
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.021693043097985205,
+        "phase_probability_on_first_ready": 0.7244582772254944,
+        "first_ready_step": 134,
+        "first_release_step": 141
+      },
+      {
+        "episode": 3,
+        "seed": 900126,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 155,
+            "action_mae_base_arm_hand": [
+              0.1347051347538288,
+              0.02842250110610308,
+              0.027300413774238193
+            ],
+            "mean_predicted_throw_probability": 0.1581476447605089
+          },
+          "throw_pre_release": {
+            "frames": 7,
+            "action_mae_base_arm_hand": [
+              0.08080368489027023,
+              0.21539502981163205,
+              0.20457355940570346
+            ],
+            "mean_predicted_throw_probability": 0.9457413554191589
+          },
+          "after_release": {
+            "frames": 9,
+            "action_mae_base_arm_hand": [
+              0.04101139876163668,
+              0.19516756979067362,
+              0.15212159030812067
+            ],
+            "mean_predicted_throw_probability": 0.987984816233317
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.02631487237217915,
+        "phase_probability_on_first_ready": 0.7972657084465027,
+        "first_ready_step": 156,
+        "first_release_step": 163
+      },
+      {
+        "episode": 4,
+        "seed": 900127,
+        "hit": false,
+        "reason": "premature_bridge_release",
+        "purposeful_launch": false,
+        "reached_throw_phase": false,
+        "phases": {
+          "carry": {
+            "frames": 19,
+            "action_mae_base_arm_hand": [
+              0.023764377950053466,
+              0.02864649444164937,
+              0.021995533428516387
+            ],
+            "mean_predicted_throw_probability": 0.006562276945547446
+          },
+          "after_release": {
+            "frames": 1,
+            "action_mae_base_arm_hand": [
+              0.06315697357058525,
+              0.02376530785113573,
+              0.03670945942091445
+            ],
+            "mean_predicted_throw_probability": 0.0027215934824198484
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.04657796754798672,
+        "phase_probability_on_first_ready": null,
+        "first_ready_step": null,
+        "first_release_step": 19
+      }
+    ]
+  },
+  "teacher-base": {
+    "episodes": 3,
+    "hits": 0,
+    "ready": 2,
+    "reasons": {
+      "ball_on_floor": 2,
+      "premature_bridge_release": 1
+    },
+    "traces": [
+      {
+        "episode": 0,
+        "seed": 900123,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 116,
+            "action_mae_base_arm_hand": [
+              0.03332572593792755,
+              0.012978638369113678,
+              0.016644111403575048
+            ],
+            "mean_predicted_throw_probability": 0.002471989517681354
+          },
+          "throw_pre_release": {
+            "frames": 25,
+            "action_mae_base_arm_hand": [
+              0.08703645425848663,
+              0.3628309001335098,
+              0.5269396641805846
+            ],
+            "mean_predicted_throw_probability": 0.542104863524437
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.31060745047871025,
+              0.5450363222664844,
+              0.4699975109436006
+            ],
+            "mean_predicted_throw_probability": 0.7491427540779114
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.022466717403352335,
+        "phase_probability_on_first_ready": 0.15998445451259613,
+        "first_ready_step": 117,
+        "first_release_step": 142
+      },
+      {
+        "episode": 1,
+        "seed": 900124,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 123,
+            "action_mae_base_arm_hand": [
+              0.03275620710858091,
+              0.018843767396694928,
+              0.014670369798056642
+            ],
+            "mean_predicted_throw_probability": 0.005594733400671911
+          },
+          "throw_pre_release": {
+            "frames": 11,
+            "action_mae_base_arm_hand": [
+              0.06792646813714369,
+              0.3832453051476147,
+              0.5532514632584273
+            ],
+            "mean_predicted_throw_probability": 0.6438073949380354
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.356985478149727,
+              0.5990350975655019,
+              0.4362363849456112
+            ],
+            "mean_predicted_throw_probability": 0.8023690581321716
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.033760653387711816,
+        "phase_probability_on_first_ready": 0.3715119957923889,
+        "first_ready_step": 124,
+        "first_release_step": 135
+      },
+      {
+        "episode": 2,
+        "seed": 900125,
+        "hit": false,
+        "reason": "premature_bridge_release",
+        "purposeful_launch": false,
+        "reached_throw_phase": false,
+        "phases": {
+          "carry": {
+            "frames": 115,
+            "action_mae_base_arm_hand": [
+              0.07973769659925577,
+              0.05236985908468605,
+              0.050246510338637154
+            ],
+            "mean_predicted_throw_probability": 0.21284702552746476
+          },
+          "after_release": {
+            "frames": 1,
+            "action_mae_base_arm_hand": [
+              0.3333643996156752,
+              0.31570908943346393,
+              0.143191910853299
+            ],
+            "mean_predicted_throw_probability": 0.9498545527458191
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.020510674153298426,
+        "phase_probability_on_first_ready": null,
+        "first_ready_step": null,
+        "first_release_step": 115
+      }
+    ]
+  },
+  "teacher-carry": {
+    "episodes": 5,
+    "hits": 1,
+    "ready": 5,
+    "reasons": {
+      "ball_on_floor": 4,
+      "basket_score": 1
+    },
+    "traces": [
+      {
+        "episode": 0,
+        "seed": 900123,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 127,
+            "action_mae_base_arm_hand": [
+              0.03677127701019516,
+              0.011881750978960588,
+              0.013626697000386217
+            ],
+            "mean_predicted_throw_probability": 0.002921279457234594
+          },
+          "throw_pre_release": {
+            "frames": 26,
+            "action_mae_base_arm_hand": [
+              0.0881239563123717,
+              0.30211494792363225,
+              0.4557687238266226
+            ],
+            "mean_predicted_throw_probability": 0.7271569348298587
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.2611618751659989,
+              0.6090370185362796,
+              0.40953559634896614
+            ],
+            "mean_predicted_throw_probability": 0.987324571609497
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.02378571709462066,
+        "phase_probability_on_first_ready": 0.2600015103816986,
+        "first_ready_step": 128,
+        "first_release_step": 154
+      },
+      {
+        "episode": 1,
+        "seed": 900124,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 135,
+            "action_mae_base_arm_hand": [
+              0.041509568797320956,
+              0.014781235211584889,
+              0.015251583559097245
+            ],
+            "mean_predicted_throw_probability": 0.018527227030278516
+          },
+          "throw_pre_release": {
+            "frames": 13,
+            "action_mae_base_arm_hand": [
+              0.07374768960289657,
+              0.32277396984714773,
+              0.4210897524914263
+            ],
+            "mean_predicted_throw_probability": 0.8496932937548711
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.37709703035652636,
+              0.4662750861297051,
+              0.3822976308855383
+            ],
+            "mean_predicted_throw_probability": 0.9525636553764343
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.0368459938382803,
+        "phase_probability_on_first_ready": 0.5292916893959045,
+        "first_ready_step": 136,
+        "first_release_step": 149
+      },
+      {
+        "episode": 2,
+        "seed": 900125,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 94,
+            "action_mae_base_arm_hand": [
+              0.028265144574416288,
+              0.013490993395701202,
+              0.011842339364019162
+            ],
+            "mean_predicted_throw_probability": 0.004222776027532707
+          },
+          "throw_pre_release": {
+            "frames": 18,
+            "action_mae_base_arm_hand": [
+              0.09657922452445039,
+              0.36782528698677197,
+              0.5155383371516278
+            ],
+            "mean_predicted_throw_probability": 0.6861155347691642
+          },
+          "after_release": {
+            "frames": 4,
+            "action_mae_base_arm_hand": [
+              0.39217960205860436,
+              0.4741921255093378,
+              0.3789758952140498
+            ],
+            "mean_predicted_throw_probability": 0.9145951420068741
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.017599014202843995,
+        "phase_probability_on_first_ready": 0.2527594566345215,
+        "first_ready_step": 95,
+        "first_release_step": 113
+      },
+      {
+        "episode": 3,
+        "seed": 900126,
+        "hit": true,
+        "reason": "basket_score",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 123,
+            "action_mae_base_arm_hand": [
+              0.055746318059273034,
+              0.01678558120195316,
+              0.016517406575376866
+            ],
+            "mean_predicted_throw_probability": 0.050910768202634134
+          },
+          "throw_pre_release": {
+            "frames": 14,
+            "action_mae_base_arm_hand": [
+              0.05461716961248645,
+              0.15851164507746165,
+              0.2417389927917005
+            ],
+            "mean_predicted_throw_probability": 0.9537089467048645
+          },
+          "after_release": {
+            "frames": 4,
+            "action_mae_base_arm_hand": [
+              0.08926171227358282,
+              0.18073151786908662,
+              0.17268026920161597
+            ],
+            "mean_predicted_throw_probability": 0.994784876704216
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.030799879310738437,
+        "phase_probability_on_first_ready": 0.7605670690536499,
+        "first_ready_step": 124,
+        "first_release_step": 138
+      },
+      {
+        "episode": 4,
+        "seed": 900127,
+        "hit": false,
+        "reason": "ball_on_floor",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 92,
+            "action_mae_base_arm_hand": [
+              0.05606285788013812,
+              0.020718303636016757,
+              0.021723859352699736
+            ],
+            "mean_predicted_throw_probability": 0.024618021637687216
+          },
+          "throw_pre_release": {
+            "frames": 193,
+            "action_mae_base_arm_hand": [
+              0.07579859558654553,
+              0.26595056769592906,
+              0.3067395876640962
+            ],
+            "mean_predicted_throw_probability": 0.8828487049575915
+          },
+          "after_release": {
+            "frames": 5,
+            "action_mae_base_arm_hand": [
+              0.3179279249161482,
+              0.6559354070729265,
+              0.431339462264441
+            ],
+            "mean_predicted_throw_probability": 0.9850126743316651
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.0655091614546253,
+        "phase_probability_on_first_ready": 0.17589476704597473,
+        "first_ready_step": 93,
+        "first_release_step": 286
+      }
+    ]
+  },
+  "teacher": {
+    "episodes": 5,
+    "hits": 4,
+    "ready": 5,
+    "reasons": {
+      "ball_on_floor": 4,
+      "base_collision": 1
+    },
+    "traces": [
+      {
+        "episode": 0,
+        "seed": 900123,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 127,
+            "action_mae_base_arm_hand": [
+              0.03677127701019516,
+              0.011881750978960588,
+              0.013626697000386217
+            ],
+            "mean_predicted_throw_probability": 0.002921279457234594
+          },
+          "throw_pre_release": {
+            "frames": 9,
+            "action_mae_base_arm_hand": [
+              0.08199877473008302,
+              0.21315519744745903,
+              0.28330583965052264
+            ],
+            "mean_predicted_throw_probability": 0.8363023632102542
+          },
+          "after_release": {
+            "frames": 12,
+            "action_mae_base_arm_hand": [
+              0.06627244613870668,
+              0.0960463334987354,
+              0.10042677305884556
+            ],
+            "mean_predicted_throw_probability": 0.997687761982282
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.024797476837016334,
+        "phase_probability_on_first_ready": 0.2600015103816986,
+        "first_ready_step": 128,
+        "first_release_step": 137
+      },
+      {
+        "episode": 1,
+        "seed": 900124,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 135,
+            "action_mae_base_arm_hand": [
+              0.04150935386876679,
+              0.014781059306021492,
+              0.015251671282785088
+            ],
+            "mean_predicted_throw_probability": 0.01852720686219645
+          },
+          "throw_pre_release": {
+            "frames": 10,
+            "action_mae_base_arm_hand": [
+              0.05415823394432664,
+              0.14747372141573578,
+              0.17475150893830385
+            ],
+            "mean_predicted_throw_probability": 0.9359703242778779
+          },
+          "after_release": {
+            "frames": 10,
+            "action_mae_base_arm_hand": [
+              0.041394415359536654,
+              0.08298564983221392,
+              0.07038091377665599
+            ],
+            "mean_predicted_throw_probability": 0.9977040112018585
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.03863808161148399,
+        "phase_probability_on_first_ready": 0.5292917490005493,
+        "first_ready_step": 136,
+        "first_release_step": 146
+      },
+      {
+        "episode": 2,
+        "seed": 900125,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 94,
+            "action_mae_base_arm_hand": [
+              0.028265144574416288,
+              0.013490993395701202,
+              0.011842339364019162
+            ],
+            "mean_predicted_throw_probability": 0.004222776027532707
+          },
+          "throw_pre_release": {
+            "frames": 9,
+            "action_mae_base_arm_hand": [
+              0.07336258846852514,
+              0.1891308264048011,
+              0.2509451716053903
+            ],
+            "mean_predicted_throw_probability": 0.8631067077318827
+          },
+          "after_release": {
+            "frames": 13,
+            "action_mae_base_arm_hand": [
+              0.055038093992222384,
+              0.10442880154527628,
+              0.10931390517940506
+            ],
+            "mean_predicted_throw_probability": 0.9965111292325534
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.020173631389935765,
+        "phase_probability_on_first_ready": 0.2527594566345215,
+        "first_ready_step": 95,
+        "first_release_step": 104
+      },
+      {
+        "episode": 3,
+        "seed": 900126,
+        "hit": true,
+        "reason": "ball_on_floor",
+        "purposeful_launch": true,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 123,
+            "action_mae_base_arm_hand": [
+              0.05574630073894466,
+              0.016785767928974484,
+              0.016517408210870166
+            ],
+            "mean_predicted_throw_probability": 0.05091079752755314
+          },
+          "throw_pre_release": {
+            "frames": 8,
+            "action_mae_base_arm_hand": [
+              0.0531791957328096,
+              0.12858034375919183,
+              0.15931007898567864
+            ],
+            "mean_predicted_throw_probability": 0.9592752531170845
+          },
+          "after_release": {
+            "frames": 13,
+            "action_mae_base_arm_hand": [
+              0.046381535492121026,
+              0.0778000514046886,
+              0.09446578815233153
+            ],
+            "mean_predicted_throw_probability": 0.9980411667090195
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.03145586264931372,
+        "phase_probability_on_first_ready": 0.7605671286582947,
+        "first_ready_step": 124,
+        "first_release_step": 132
+      },
+      {
+        "episode": 4,
+        "seed": 900127,
+        "hit": false,
+        "reason": "base_collision",
+        "purposeful_launch": false,
+        "reached_throw_phase": true,
+        "phases": {
+          "carry": {
+            "frames": 92,
+            "action_mae_base_arm_hand": [
+              0.05606285788013812,
+              0.020718303636016757,
+              0.021723859352699736
+            ],
+            "mean_predicted_throw_probability": 0.024618021637687216
+          },
+          "throw_pre_release": {
+            "frames": 56,
+            "action_mae_base_arm_hand": [
+              0.09656506150973396,
+              0.1983074237356223,
+              0.2665195877229313
+            ],
+            "mean_predicted_throw_probability": 0.875934788691146
+          },
+          "after_release": {
+            "frames": 9,
+            "action_mae_base_arm_hand": [
+              0.08043216935928083,
+              0.20985923052110053,
+              0.18630966035373234
+            ],
+            "mean_predicted_throw_probability": 0.997305691242218
+          }
+        },
+        "goal_mean_euclidean_error_m": 0.05045158340774029,
+        "phase_probability_on_first_ready": 0.17589476704597473,
+        "first_ready_step": 93,
+        "first_release_step": 149
+      }
+    ]
+  }
+}

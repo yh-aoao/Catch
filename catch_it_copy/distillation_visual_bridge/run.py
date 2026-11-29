@@ -18,6 +18,7 @@ from .core import SCHEMA,TASKS,Student,Replay,losses,action_mask,ABLATIONS
 from .runtime import validate_render_config,render_device,latch_episode_choices,validate_torch_device
 from .teachers import FrozenTeacher
 from .environments import Pool,terminal_success
+from .release_replay import ReleaseReplay, REPLAY_DEFAULTS, WINDOW_DEFAULTS
 
 
 def provenance():
@@ -74,6 +75,26 @@ def env_config(config,task):
 
 def validate(config):
     validate_render_config(config)
+    if config.get('basket_release_training',False):
+        if config.get('sampling_mode')!='per_object' or config.get('basket_rollin')!='episode':
+            raise ValueError('Release training requires per_object sampling and episode Basket rollin')
+        if config.get('basket_throw_precision_weight',0.)<=0:
+            raise ValueError('Release training requires positive Basket throw precision weight')
+        if config['tasks']['basket']['objects']!=['tennis_ball']:
+            raise ValueError('Release replay currently supports the single tennis-ball Basket task')
+        replay=config['basket_release_replay'];window=config['basket_release_window']
+        if set(replay)!=set(REPLAY_DEFAULTS) or set(window)!=set(WINDOW_DEFAULTS):
+            raise ValueError('Invalid release replay/window settings')
+        if any(type(v) is not int or v<1 for v in replay.values()):
+            raise ValueError('Release replay counts/capacity must be positive integers')
+        if replay['minimum_success_episodes']<replay['success_episodes']:
+            raise ValueError('Not enough warmup demonstrations for the success batch')
+        if replay['success_capacity_frames']<replay['minimum_success_episodes']*config['max_episode_steps']:
+            raise ValueError('Success capacity must accommodate minimum full-length demonstrations')
+        for key in ('start_steps','before_release_steps','after_release_steps'):
+            if type(window[key]) is not int or window[key]<0:raise ValueError('Invalid window: '+key)
+        if window['start_steps']<1 or not 0<window['background_weight']<=1:
+            raise ValueError('Need a nonempty initial throw window and background weight in (0,1]')
     if config.get('basket_rollin','step') not in ('step','episode'):raise ValueError('Invalid basket_rollin')
     for key in ('basket_carry_precision_weight','basket_throw_precision_weight','basket_phase_weight'):
         weight=config.get(key,0.)
@@ -142,6 +163,8 @@ class Collector:
                 for i,pending in enumerate(self.pending[task]):
                     row={k:packet[k][i].copy() for k in ('depth','proprio','context','object_target','object_valid','world_position','basket_target','basket_valid','basket_phase')}
                     row.update(previous=self.previous[task][i].copy(),target=target[i].copy(),contact_after=np.float32(0))
+                    if self.config.get('basket_release_training',False):
+                        row.update(teacher_executed=np.float32(choose_teacher[i]),release_confirmed=np.float32(0))
                     pending.append(row)
                 if self.calibrating:self.states.append(packet['proprio'].copy())
                 objects=packet['object_name'].copy()
@@ -154,9 +177,17 @@ class Collector:
                 timings['environment_wait_seconds']+=time.monotonic()-stamp
                 for i,pending in enumerate(self.pending[task]):
                     pending[-1]['contact_after']=np.float32(infos[i]['module_hand_contact'])
+                    if self.config.get('basket_release_training',False):
+                        pending[-1]['release_confirmed']=np.float32(task=='basket' and
+                            bool(infos[i].get('released')) and bool(infos[i].get('purposeful_launch')))
                     if len(pending)>self.config['max_episode_steps']:raise RuntimeError('Episode exceeded configured step limit')
                     if done[i]:
-                        self.replay.add(task,str(objects[i]),pending);self.pending[task][i]=[]
+                        if self.config.get('basket_release_training',False):
+                            success=(task=='basket' and bool(infos[i].get('basket_region_hit')) and
+                                all(r['teacher_executed']>.5 for r in pending))
+                            self.replay.add(task,str(objects[i]),pending,successful_teacher=success)
+                        else:self.replay.add(task,str(objects[i]),pending)
+                        self.pending[task][i]=[]
                         if task=='basket' and self.basket_episode_teacher is not None:self.basket_episode_teacher[i]=-1
                 self.previous[task]=command.copy();self.previous[task][done]=0
                 hidden[:,torch.as_tensor(done,device=hidden.device)]=0;self.hidden[task]=hidden
@@ -201,6 +232,7 @@ def optimize(student,optimizer,batch,config):
     norm=torch.nn.utils.clip_grad_norm_(student.parameters(),1.)
     if not torch.isfinite(norm):raise FloatingPointError('Non-finite gradients')
     optimizer.step();student.extra={}
+    if 'basket_demo' in batch:values['basket_demo_sequences']=float(batch['basket_demo'].sum().item())
     return values
 
 
@@ -228,7 +260,7 @@ def evaluate(config,adapters,student,output,tasks=None,viewer=False):
                         if len(rows)<count:
                             info=infos[i];rows.append(dict(episode=len(rows),worker=int(i),success=terminal_success(info,cfg['success_metric']),
                                 reward=float(reward_sum[i]),length=int(length[i]),reason=str(info.get('terminated_reason','unspecified')),
-                                **({k:bool(info.get(k,False)) for k in ('reached_throw_phase','released','release_stopped','basket_region_hit','basket_stopped_region_hit','safe_basket_success')} if task=='basket' else {})))
+                                **({k:bool(info.get(k,False)) for k in ('reached_throw_phase','released','purposeful_launch','release_stopped','basket_region_hit','basket_stopped_region_hit','safe_basket_success')} if task=='basket' else {})))
                         previous[i]=0;hidden[:,i]=0;reward_sum[i]=0;length[i]=0
                     if len(rows)==count:break
                 if len(rows)!=count:raise RuntimeError('Incomplete evaluation')
@@ -237,7 +269,13 @@ def evaluate(config,adapters,student,output,tasks=None,viewer=False):
             finally:
                 if pool is not None:pool.close()
             if task=='basket':
-                objects[obj]['diagnostics']={k:sum(r[k] for r in rows) for k in ('reached_throw_phase','released','release_stopped','basket_region_hit','basket_stopped_region_hit','safe_basket_success')}
+                objects[obj]['diagnostics']={k:sum(r[k] for r in rows) for k in ('reached_throw_phase','released','purposeful_launch','release_stopped','basket_region_hit','basket_stopped_region_hit','safe_basket_success')}
+                ready=sum(r['reached_throw_phase'] for r in rows)
+                launched=sum(r['reached_throw_phase'] and r['purposeful_launch'] for r in rows)
+                hits=sum(r['reached_throw_phase'] and r['purposeful_launch'] and r['success'] for r in rows)
+                objects[obj]['funnel']=dict(reached_throw_phase_rate=ready/count,
+                    intentional_release_given_ready=launched/ready if ready else None,
+                    hit_given_intentional_release=hits/launched if launched else None)
             print('[eval] {} / {} {}/{}'.format(task,obj,successes,count),flush=True)
         successes=sum(v['successes'] for v in objects.values());episodes=sum(v['episodes'] for v in objects.values())
         results[task]=dict(successes=successes,episodes=episodes,success_rate=successes/episodes,
@@ -256,7 +294,8 @@ def should_evaluate(i,c):return (i>=c['eval_start'] and (i-c['eval_start'])%c['e
 
 def train(config,teachers,adapters,output,resume=None,allow_source_changes=False,init_checkpoint=None):
     student=Student(config).to(config['device']);optimizer=torch.optim.Adam(student.parameters(),lr=config['learning_rate'])
-    replay=Replay(config);start=0;best=-float('inf')
+    replay=ReleaseReplay(config) if config.get('basket_release_training',False) else Replay(config)
+    start=0;best=-float('inf')
     metadata=dict(teacher_hashes={t:v.hash for t,v in teachers.items()},source_asset_sha256=provenance())
     if init_checkpoint is not None:
         initial=torch.load(init_checkpoint,map_location='cpu',weights_only=True)
@@ -284,10 +323,16 @@ def train(config,teachers,adapters,output,resume=None,allow_source_changes=False
         if collector.calibrating:
             collector.collect(config['calibration_steps']);student.fit_normalizer(np.concatenate(collector.states))
             collector.states.clear();collector.calibrating=False;collector.refresh_hidden()
-        for _ in range(config['max_episode_steps']+1):
+        warmup_limit=config['max_episode_steps']*(4 if config.get('basket_release_training',False) else 1)
+        if config.get('basket_release_training',False):collector.teacher_fraction=1.
+        for step in range(warmup_limit+1):
             if replay.ready():break
             collector.collect(1)
-        if not replay.ready():raise RuntimeError('Warmup did not produce an episode for every condition')
+            if config.get('basket_release_training',False) and (step+1)%128==0:
+                print('[demo-warmup] steps={} {}'.format(step+1,replay.statistics()),flush=True)
+        if not replay.ready():raise RuntimeError('Warmup lacks complete conditions or successful teacher demonstrations; inspect teacher/config')
+        if config.get('basket_release_training',False):
+            print('[demo-ready] '+json.dumps(replay.statistics()),flush=True)
         for iteration in range(start+1,config['iterations']+1):
             before=time.monotonic();lr=learning_rate(config,iteration)
             for g in optimizer.param_groups:g['lr']=lr
@@ -321,6 +366,7 @@ def train(config,teachers,adapters,output,resume=None,allow_source_changes=False
                 atomic_save(output/'resume_last.pth',dict(saved,optimizer=optimizer.state_dict(),replay=replay.state_dict(),best_score=best,rng=rng_state(config['device'])))
                 save_seconds+=time.monotonic()-stamp
             row.update(resource_metrics(student,collector))
+            if config.get('basket_release_training',False):row.update(replay.statistics())
             row['save_seconds']=save_seconds;row['seconds']=time.monotonic()-before
             with (output/'metrics.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
             print(json.dumps(row),flush=True)
@@ -376,6 +422,7 @@ def main():
     p.add_argument('--basket-carry-precision-weight',type=float,help='Extra arm/hand action MSE during carry; default 0')
     p.add_argument('--basket-phase-weight',type=float,help='Training-only stage prediction auxiliary loss; default 0')
     p.add_argument('--basket-throw-precision-weight',type=float,help='Extra full action MSE during throwing; default 0')
+    p.add_argument('--basket-release-training',action='store_true',help='Fresh experiment: 2 successful teacher + 2 ordinary Basket episodes; release-window precision')
     p.add_argument('--basket-success-metric',choices=['strict','hit'],help='Basket evaluation metric for a fresh run or standalone eval; hit removes stopped-release requirement')
     p.add_argument('--eval-num-envs',type=int,help='Parallel environments per object during evaluation')
     p.add_argument('--check-steps',type=int,default=2)
@@ -399,6 +446,14 @@ def main():
         if saved.get('schema')!=SCHEMA:raise ValueError('Expected autonomous visual Basket student')
         config=copy.deepcopy(saved['config'])
     else:config=json.loads(args.config.read_text())
+    if args.basket_release_training:
+        if saved is not None and not config.get('basket_release_training',False):
+            p.error('Adding release replay requires a new experiment, not resume/eval')
+        if saved is None:
+            config['basket_release_training']=True
+            config.setdefault('basket_release_replay',copy.deepcopy(REPLAY_DEFAULTS))
+            config.setdefault('basket_release_window',copy.deepcopy(WINDOW_DEFAULTS))
+            config.setdefault('basket_rollin','episode')
     for flag,key,default in [('basket_rollin','basket_rollin','step'),('basket_carry_precision_weight','basket_carry_precision_weight',0.),('basket_throw_precision_weight','basket_throw_precision_weight',0.),('basket_phase_weight','basket_phase_weight',0.)]:
         value=getattr(args,flag)
         if value is not None:
@@ -443,6 +498,8 @@ def main():
     if args.output.exists() and not args.resume:raise FileExistsError('Choose a new output directory')
     args.output.mkdir(parents=True,exist_ok=bool(args.resume))
     counts=[len(c['objects'])*config['batch_episodes_per_object'] for c in config['tasks'].values()] if config.get('sampling_mode','per_task')=='per_object' else [config.get('batch_episodes_per_task',2)]*4
+    if config.get('basket_release_training',False):
+        counts[-1]=config['basket_release_replay']['ordinary_episodes']+config['basket_release_replay']['success_episodes']
     print('[sampling] {}: {} = {} sequences/update; task weights each 25%'.format(config.get('sampling_mode','per_task'),'+'.join(map(str,counts)),sum(counts)),flush=True)
     print('[ablation] '+config.get('ablation','full'),flush=True)
     print('[render-devices] '+json.dumps({t:env_config(config,t)['render_devices'] for t in TASKS}),flush=True)

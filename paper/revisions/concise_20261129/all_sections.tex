@@ -1,0 +1,646 @@
+\begin{abstract}
+Dynamic catching and target-directed throwing require coordinated perception
+and base--arm--hand control, yet integrating both skills into a single
+visual policy across motion scenarios and object types remains challenging.
+We present a multi-teacher distillation framework that unifies catching
+externally thrown objects, objects rolling off a table, and objects
+rebounding from the ground with mobile basket throwing.
+Specialist teachers are trained through two-stage reinforcement learning
+with privileged states and distilled into a task-conditioned student
+with shared visual perception and recurrent memory.
+To support learning from depth observations, auxiliary spatial supervision
+shapes task-relevant representations, while future displacement augmentation
+incorporates predicted object motion into catching control.
+The student operates without ground-truth object or basket states.
+Our evaluation covers skill retention, module ablations, and generalization
+to objects unseen during both teacher training and student distillation.
+Planned real-robot trials assess individual skills and sequential
+catch-and-throw execution.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+Catching moving objects and throwing held objects toward designated targets
+are representative dynamic manipulation tasks.
+Catching requires responding to external motion and retaining the object,
+whereas throwing requires controlling motion and release
+\citep{zhang2024catchit,lan2025dexcatch,ma2025throwing}.
+Together, these skills support bidirectional object transfer:
+a robot could catch an object thrown by a person and throw it back
+or toward another target.
+Mobile manipulation expands the available interception and release positions,
+but introduces coordination between the base, arm, and hand
+\citep{dong2020catchball,zhang2024catchit}.
+Whole-body throwing further exploits coordinated body motion
+for target-directed release \citep{munn2024throwing,ma2025throwing}.
+
+Learning both skills requires accommodating distinct spatial and temporal demands.
+Catching must coordinate interception, contact, and retention within limited time
+\citep{zhang2024catchit,lan2025dexcatch,tassi2025imacatcher}.
+Objects thrown toward the robot, rolling off a table, or rebounding from the ground
+exhibit different trajectories and contact dynamics.
+Throwing instead requires suitable release conditions
+\citep{zeng2019tossingbot,ma2025throwing};
+on a mobile platform, the robot must also retain the object while repositioning.
+A unified visual policy therefore needs shared spatial and temporal representations
+that preserve these distinct control requirements.
+
+Prior work has demonstrated dexterous capture and mobile interception
+\citep{dong2020catchball,zhang2024catchit,lan2025dexcatch},
+as well as target-directed and whole-body throwing
+\citep{zeng2019tossingbot,munn2024throwing,ma2025throwing}.
+Bimanual handover combines throwing and catching across separate arms
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+We focus on integrating both capabilities into a single task-conditioned
+visual policy on one mobile manipulator, covering three catching scenarios
+and mobile basket throwing.
+We also examine sequential catch-and-throw execution,
+where the state produced by catching becomes the starting state for throwing.
+
+Our framework combines two-stage reinforcement learning for specialist teachers
+with multi-teacher visual policy distillation
+\citep{tang2024automate,xu2025rldg}.
+Catching teachers progress from tracking to full catching
+\citep{zhang2024catchit}, while the throwing teacher progresses
+from fixed-base throwing to mobile basket throwing.
+The second stage continues to optimize first-stage parameters.
+Frozen teachers then supervise a student with shared visual perception
+and recurrent memory, together with separate catching and basket-throwing action heads.
+The student uses dual-view depth observations, robot proprioception,
+the previous action, and a task command.
+
+To support the transfer from privileged-state teachers to a visual student,
+we incorporate auxiliary spatial supervision and future displacement augmentation.
+Object and basket position regression supervise task-relevant representations
+\citep{zhu2018visuomotor}, without feeding these predictions into the action heads.
+Motivated by prediction-assisted dynamic control
+\citep{huang2023dynamic,lu2024reactive},
+future object displacements are projected into the recurrent feature space
+and added to the catching features.
+Execution requires no ground-truth object position, basket position, or object velocity.
+
+Our simulation evaluation compares teacher and student performance,
+ablates both modules, and tests objects unseen during teacher training
+and student distillation.
+Planned real-robot experiments assess individual skills and sequential execution
+while preserving the physical state resulting from each catch.
+
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Dynamic Catching, Throwing, and Mobile Manipulation}
+\label{subsec:related_dynamic_manipulation}
+
+Dynamic catching combines motion estimation, interception, and contact control
+\citep{kim2014catching,zhang2024catchit,tassi2025imacatcher}.
+Fixed-base methods learn object dynamics, feasible catching configurations,
+and arm motions \citep{kim2014catching}, while recent approaches address
+dexterous capture across object properties and trajectories
+\citep{zhang2024catchit,lan2025dexcatch}.
+Dexterous grasping and impact-aware nonprehensile catching address
+object retention and impact management, respectively
+\citep{lan2025dexcatch,tassi2025imacatcher}.
+
+Mobile manipulation expands reachable interception positions through base--arm coordination.
+Online optimization with learned tracking control and reinforcement-learning-based
+whole-body control enable mobile catching
+\citep{dong2020catchball,zhang2024catchit}.
+Prediction-assisted pursuit has also been studied in simulation for fixed-path,
+wall-rebounding, and evasive targets, combining learned base control
+with heuristic arm targeting \citep{lu2024reactive}.
+Target-directed throwing instead generates release conditions
+for reaching designated regions \citep{zeng2019tossingbot,ma2025throwing},
+with recent work extending whole-body throwing to legged manipulators
+\citep{munn2024throwing,ma2025throwing}.
+Bimanual dynamic handover combines throwing and catching across separate arms
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+Our work integrates multi-scenario catching and mobile basket throwing
+into one task-conditioned visual policy on a single mobile manipulator,
+and examines their sequential execution.
+
+\subsection{Policy Distillation and Predictive Representation Learning}
+\label{subsec:related_distillation_prediction}
+
+Specialist-to-generalist learning transfers task-specific reinforcement-learning
+behaviors into shared policies \citep{tang2024automate,xu2025rldg}.
+Assembly policies have been consolidated through distillation and subsequent
+reinforcement-learning fine-tuning \citep{tang2024automate},
+while RL-generated trajectories can fine-tune pretrained generalist policies
+\citep{xu2025rldg}.
+Privileged-teacher learning also transfers state-informed control
+to deployable sensory policies, including humanoid rearrangement
+and visuotactile manipulation \citep{humanvla2024,yuan2024synesthesia}.
+We follow this strategy to integrate catching and throwing into a visual student.
+
+Auxiliary objectives shape control representations
+\citep{jaderberg2017auxiliary,zhu2018visuomotor};
+object-position regression provides spatial supervision without requiring
+true object positions at execution time \citep{zhu2018visuomotor}.
+Predictive models further support action selection through future observations
+or target motion, including visual model-predictive control and dynamic manipulation
+\citep{finn2017foresight,huang2023dynamic,lu2024reactive}.
+Our auxiliary spatial supervision trains object and basket position predictors
+from shared recurrent features, while future displacement augmentation
+also feeds predicted motion into catching control.
+The student shares perception and memory but retains separate action heads.
+
+
+\section{Method}
+\label{sec:method}
+
+\subsection{System Overview}
+\label{subsec:system_overview}
+
+We develop a task-conditioned visual control framework
+that enables a single mobile manipulator to perform dynamic catching
+across multiple scenarios and target-directed basket throwing.
+The robot consists of a planar mobile base, a six-degree-of-freedom arm,
+and a dexterous hand, with overhead and wrist-mounted depth cameras.
+The task set
+$\mathcal{K}=\{\mathrm{Throw},\mathrm{Roll},
+\mathrm{Bounce},\mathrm{Basket}\}$
+comprises three catching scenarios and basket throwing.
+Throw, Roll, and Bounce involve catching objects thrown toward the robot,
+rolling off a table, and rebounding from the ground, respectively.
+Basket starts with an object held in the hand
+and requires the robot to reposition and throw it into a designated basket.
+
+As shown in Fig.~\ref{fig:framework},
+the framework combines two-stage reinforcement learning
+for specialist teachers with multi-teacher visual distillation.
+The teachers in Fig.~\ref{fig:framework}(a)
+learn task-specific motion and contact control,
+while the student in Fig.~\ref{fig:framework}(b)
+integrates these skills through shared visual and temporal representations.
+Given visual observations, robot proprioception,
+the previously executed action, and a task command,
+the student generates control commands through catching and basket-throwing action heads.
+Future displacement prediction contributes to catching control,
+while object and basket position prediction provide auxiliary training signals.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{framework.png}
+    \caption{
+        Two-stage teacher training and multi-teacher visual policy distillation.
+        (a) Catching teachers progress from tracking to full catching,
+        while the throwing teacher progresses from fixed-base throwing
+        to mobile basket throwing.
+        (b) The student shares dual-view visual encoders and recurrent memory,
+        with action heads selected by the task command.
+        Future displacement prediction augments catching features
+        through a residual connection;
+        object and basket position heads provide auxiliary supervision only.
+        Solid lines indicate policy data flow,
+        orange dashed lines indicate training supervision,
+        and gray dashed lines connect each task teacher
+        to its reinforcement learning architecture.
+    }
+    \label{fig:framework}
+\end{figure*}
+
+\subsection{Two-Stage Training of Specialist Teachers}
+\label{subsec:teacher_training}
+
+For each task $k\in\mathcal{K}$,
+we train a teacher policy $\pi_k^T$
+whose input $\xi_t^k$ includes robot state
+and task-relevant simulation information.
+Training first establishes basic motion skills
+and then introduces grasping or base mobility.
+The second stage continues to optimize the first-stage parameters,
+allowing the initial behaviors to adapt to the complete operation.
+
+\noindent\textbf{Catching Skill Acquisition.}
+As illustrated in the upper part of Fig.~\ref{fig:framework}(a),
+catching teachers follow a tracking-to-catching curriculum
+\citep{zhang2024catchit}.
+The first stage trains the base and arm policy components,
+$\pi_{\mathrm{base}}$ and $\pi_{\mathrm{arm}}$,
+to approach and track the object from robot and target observations,
+bringing the hand to a feasible interception location.
+The second stage introduces the hand policy component
+$\pi_{\mathrm{hand}}$
+to learn grasping at interception and subsequent object retention,
+while continuing to update base and arm control.
+Separate teachers are trained under the Throw, Roll, and Bounce conditions,
+yielding
+$\pi_{\mathrm{throw}}^T$,
+$\pi_{\mathrm{roll}}^T$, and
+$\pi_{\mathrm{bounce}}^T$.
+
+\noindent\textbf{Mobile Throwing Skill Acquisition.}
+As shown in the lower part of Fig.~\ref{fig:framework}(a),
+the throwing teacher initially trains the arm and hand with the base fixed.
+Varying the basket position exposes the policy
+to different throwing distances.
+The second stage enables base control,
+allowing the robot to select an execution position and throw,
+while continuing to optimize the arm and hand policies.
+Joint optimization produces the mobile throwing teacher $\pi_{\mathrm{basket}}^T$.
+
+After training, all four teachers are frozen.
+During distillation, the corresponding teacher is queried
+at each visited state to produce a complete action label $a_t^T$.
+
+\subsection{Multi-Teacher Visual Policy Distillation}
+\label{subsec:distillation}
+
+As shown in Fig.~\ref{fig:framework}(b), the student shares
+visual encoders and recurrent memory across tasks, with separate action heads.
+Auxiliary spatial supervision supports representation learning,
+while future displacement augmentation contributes to catching control.
+
+\noindent\textbf{Shared Perception and Task-Conditioned Control.}
+Overhead and wrist depth images are processed by separate convolutional encoders.
+Their features are concatenated with robot proprioception,
+the previously executed action, and the task command:
+\begin{equation}
+    \begin{aligned}
+        v_t &=
+        \left[
+            E_{\mathrm{top}}(I_t^{\mathrm{top}}),
+            E_{\mathrm{wrist}}(I_t^{\mathrm{wrist}})
+        \right],\\
+        z_t &= [v_t,\bar{s}_t,a_{t-1},e(c)],\\
+        h_t &= \operatorname{GRU}_{\theta}(z_t,h_{t-1}).
+    \end{aligned}
+    \label{eq:visual_recurrent_encoding}
+\end{equation}
+Here, brackets denote concatenation;
+$E_{\mathrm{top}}$ and $E_{\mathrm{wrist}}$ are visual encoders;
+$s_t\in\mathbb{R}^{36}$ is the proprioceptive state
+and $\bar{s}_t$ its normalized form;
+$a_{t-1}\in\mathbb{R}^{20}$ is the previously executed action;
+and $e(c)$ is a binary encoding of the Catch or Basket command.
+The shared hidden state $h_t\in\mathbb{R}^{256}$
+summarizes sequential observations for action generation.
+
+The catching action head uses the prediction-augmented representation
+$\widetilde{h}_t$,
+whereas the basket-throwing action head directly uses $h_t$.
+The task command selects the output,
+which is bounded to $[-1,1]$ using $\tanh$:
+\begin{equation}
+    \begin{aligned}
+        u_t^C &= H_C(\widetilde{h}_t),
+        \qquad
+        u_t^B = H_B(h_t),\\
+        u_t &=
+        \begin{cases}
+            u_t^C, & c=\mathrm{Catch},\\
+            u_t^B, & c=\mathrm{Basket},
+        \end{cases}\\
+        a_t &= \tanh(u_t).
+    \end{aligned}
+    \label{eq:task_conditioned_action}
+\end{equation}
+Here, $H_C$ and $H_B$ are the action heads,
+and $u_t^C,u_t^B\in\mathbb{R}^{20}$
+are their pre-$\tanh$ outputs.
+Both action heads generate commands for the base, arm, and hand,
+but use different arm command spaces:
+end-effector pose increments for catching
+and joint velocities for throwing.
+Task-specific adapters convert normalized outputs
+into physical control commands.
+
+The task command specifies only the operation type.
+Ground-truth object states, basket coordinates,
+task phases, and object identities are not student inputs.
+Teacher phase labels are also not used to mask actions during execution.
+
+\noindent\textbf{Future Displacement Augmentation.}
+The green branch in the figure predicts future object displacements
+from the shared hidden state,
+projects them into the shared feature space,
+and adds them to the original representation:
+\begin{equation}
+    \begin{aligned}
+        \widehat{\Delta p}_t
+        &= P_{\mathrm{fut}}(h_t),\\
+        \widetilde{h}_t
+        &= h_t+W_f\widehat{\Delta p}_t+b_f.
+    \end{aligned}
+    \label{eq:future_fusion}
+\end{equation}
+The vector $\widehat{\Delta p}_t\in\mathbb{R}^{9}$
+concatenates three-dimensional displacement predictions
+$\widehat{\Delta p}_t^{(\tau)}$
+at horizons of 1, 3, and 5 policy control steps.
+$W_f$ and $b_f$ are the learnable projection weights and bias.
+The residual connection augments catching features
+with supervised predictions of target motion.
+
+Let $p_t^{\mathrm{W}}$ denote the object's world-frame position.
+For $\tau\in\{1,3,5\}$, the supervision target is
+$\Delta p_t^{(\tau)}
+=p_{t+\tau}^{\mathrm{W}}-p_t^{\mathrm{W}}$.
+The predictor is trained with a Smooth-$L_1$ loss
+and also receives gradients from action imitation.
+Future-displacement supervision is restricted to within-episode
+prediction intervals before the first object--hand contact.
+Table and ground contacts do not invalidate the target,
+so supervision includes rolling, falling, and bouncing
+before hand contact.
+Validity masks affect only the prediction loss;
+the prediction branch remains active throughout catching execution.
+
+\noindent\textbf{Auxiliary Spatial Supervision.}
+Following position regression for visuomotor learning
+\citep{zhu2018visuomotor},
+the catching task predicts the current object position,
+while the throwing task predicts the relative basket position.
+Both heads branch from $h_t$,
+but neither prediction is fed directly into an action head:
+\begin{equation}
+    \widehat{p}_t^{\mathrm{obj}}
+    =P_{\mathrm{obj}}(h_t),
+    \qquad
+    \widehat{p}_t^{\mathrm{basket}}
+    =P_{\mathrm{basket}}(h_t).
+    \label{eq:spatial_predictions}
+\end{equation}
+
+Here, $\widehat{p}_t^{\mathrm{obj}}$ and
+$\widehat{p}_t^{\mathrm{basket}}$
+are the predicted object and basket positions,
+with corresponding targets
+$p_t^{\mathrm{obj}}$ and $p_t^{\mathrm{basket}}$.
+Both predictions are three-dimensional.
+The object-position target is expressed relative to the arm base,
+with its horizontal coordinates aligned with the mobile base.
+The basket-position target is the basket center expressed in the arm-base frame.
+
+Both auxiliary losses use Smooth-$L_1$,
+with object-position errors normalized by fixed spatial scales.
+Both losses update the shared visual encoders and recurrent memory.
+Ground-truth positions are used only for training supervision.
+
+\noindent\textbf{Mixed Rollout Collection and Balanced Optimization.}
+Training data are collected using a mixture of teacher and student actions.
+At iteration $n$, the teacher action is executed with probability $\beta_n$
+and the student action otherwise,
+with $\beta_n$ decreasing over training.
+The corresponding teacher always provides an action label $a_t^T$
+for the current state.
+A high initial teacher fraction supplies effective skill trajectories;
+increasing student execution progressively extends supervision
+to states induced by the student's own behavior.
+
+The distillation loss supervises the selected action-head output $u_t$
+using the normalized teacher label $a_t^T$.
+For action dimension $i$, we use
+\begin{equation}
+    \ell_{\mathrm{imit},t,i}
+    =
+    2\,\operatorname{BCEWithLogits}
+    \left(
+        2u_{t,i},
+        \frac{a_{t,i}^{T}+1}{2}
+    \right),
+    \label{eq:action_distillation}
+\end{equation}
+where $u_{t,i}$ is the pre-$\tanh$ output
+and $a_{t,i}^T\in[-1,1]$.
+Imitation losses are averaged within the base, arm, and hand groups,
+then combined with equal group weights,
+preventing the higher-dimensional hand commands
+from dominating the objective.
+Episode losses are normalized by episode length.
+For throwing episodes containing both repositioning and throwing phases,
+the mean imitation losses of the two phases receive equal weight
+to balance supervision of movement and release.
+Phase labels are used only for training weights,
+not as student inputs.
+
+Let
+$L_{\mathrm{imit}}^k$,
+$L_{\mathrm{obj}}^k$,
+$L_{\mathrm{fut}}^k$, and
+$L_{\mathrm{basket}}^k$
+denote the episode-level imitation, object-position,
+future-displacement, and basket-position losses for task $k$.
+Auxiliary losses are accumulated over valid frames
+and normalized by episode length.
+The joint objective is
+\begin{equation}
+    \begin{aligned}
+        \mathcal{L}
+        =
+        \sum_{k\in\mathcal{K}}
+        w_k\,\mathbb{E}_{\mathcal{D}_k}
+        \Big[
+        &L_{\mathrm{imit}}^k\\
+        &+\chi_k
+        \big(
+            \lambda_{\mathrm{obj}}L_{\mathrm{obj}}^k
+            +\lambda_{\mathrm{fut}}L_{\mathrm{fut}}^k
+        \big)\\
+        &+(1-\chi_k)
+        \lambda_{\mathrm{basket}}L_{\mathrm{basket}}^k
+        \Big],
+    \end{aligned}
+    \label{eq:total_loss}
+\end{equation}
+where $\mathcal{D}_k$ is the training-sequence distribution for task $k$,
+$\chi_k=1$ for catching and $\chi_k=0$ for throwing,
+$w_k$ are normalized task weights,
+and the $\lambda$ terms weight the auxiliary losses.
+
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+
+We evaluate the student policy in simulation
+and will evaluate it on a physical robot to assess its multi-skill performance
+and deployment capability.
+Simulation experiments compare the student with specialist teachers
+across three catching scenarios and basket throwing,
+examine the contributions of auxiliary spatial supervision
+and future displacement augmentation,
+and assess generalization to objects unseen by both teachers and student.
+Planned real-robot experiments assess catching and basket throwing
+individually and in sequential catch-and-throw execution.
+
+
+\subsection{Experimental Setup}
+\label{subsec:experimental_setup}
+
+% \noindent\textbf{Simulation and Runtime Configuration.}
+% Simulation experiments use MuJoCo,
+% with robot models corresponding to the physical platform.
+% Teacher training and student distillation are conducted on
+% [training hardware and GPU model].
+% The student receives overhead and wrist depth images
+% at a resolution of [height]$\times$[width].
+% Physics runs at [simulation frequency]\,Hz,
+% while the policy generates commands at [policy frequency]\,Hz.
+% Commands are held constant between policy updates.
+
+\noindent\textbf{Tasks and Evaluation Metrics.}
+We evaluate policies on Throw, Roll, Bounce, and Basket,
+using 500 episodes for each task--object combination.
+Throw includes spheres, cuboids, cylinders, ellipsoids, and capsules.
+Roll includes the default simulated ball, a tennis ball, a baseball,
+an orange, an apple, a tomato soup can, and a beverage can.
+Bounce includes the default simulated ball, a tennis ball, a baseball,
+a racquetball, and a golf ball.
+Basket uses a tennis ball.
+Task-level success rates are averaged equally across objects,
+and overall performance is measured by the macro-average
+across the four tasks.
+Catching success is measured using the task-specific
+capture-and-retention criterion.
+Basket success is determined by whether the released object
+satisfies the designated target-region acceptance criterion.
+
+\noindent\textbf{Robot Platform and Perception.}
+The physical platform consists of an AgileX Ranger Mini V2 mobile base,
+a six-degree-of-freedom UFACTORY xArm 6,
+and a LEAP Hand.
+Two Intel RealSense D435i depth cameras provide
+overhead and wrist views.
+Robot proprioception is obtained from hardware feedback
+and kinematic computations.
+The student runs on [deployment hardware and CPU/GPU model]
+at [real-robot policy frequency]\,Hz,
+with commands sent through the corresponding interfaces
+to coordinate the base, arm, and hand.
+
+\subsection{Specialist and Distilled Policy Performance}
+\label{subsec:skill_performance}
+
+We compare specialist teachers and the student policy
+under identical task conditions and success criteria
+to measure task-wise performance changes after visual distillation.
+Each task uses its specialist teacher; the student performs all four tasks
+with one parameter set and a Catch or Basket command.
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Success rates (\%) of specialist teachers
+        and the student policy.
+        Task-level results are averaged equally across objects.
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:skill_performance}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+        \hline
+        Model & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        Specialist Teachers
+        & 82.40 & 84.69 & 96.76 & 76.20 & 85.01 \\
+        Unified Student
+        & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:skill_performance},
+the specialist teachers achieve a macro-average success rate of 85.01\%.
+Bounce reaches 96.76\%,
+while Throw, Roll, and Basket achieve
+82.40\%, 84.69\%, and 76.20\%, respectively.
+XXXXXXXXX
+
+\subsection{Auxiliary Module Ablations}
+\label{subsec:ablation}
+
+We examine auxiliary spatial supervision
+and future displacement augmentation using four configurations:
+a base student, auxiliary spatial supervision only,
+future displacement augmentation only, and the full model.
+Auxiliary spatial supervision includes object-position supervision for catching
+and basket-position supervision for throwing.
+Future displacement augmentation comprises
+the catching-side displacement predictor,
+its supervision loss, and residual feature fusion.
+All configurations use the same teachers and training budget
+and are evaluated under identical test conditions.
+
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Ablations of auxiliary spatial supervision
+        and future displacement augmentation.
+        Results are success rates (\%).
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:ablation}
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{ccccccc}
+        \hline
+        Spatial Sup. & Future Aug.
+        & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        No  & No  & -- & -- & -- & -- & -- \\
+        Yes & No  & -- & -- & -- & -- & -- \\
+        No  & Yes & -- & -- & -- & -- & -- \\
+        Yes & Yes & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% Results template: retain and revise these claims
+% only after they are supported by the actual results.
+
+As shown in Table~\ref{tab:ablation},XXXXXX
+
+
+\subsection{Generalization to Unseen Objects}
+\label{subsec:generalization}
+
+We evaluate the specialist teachers and the student policy
+on unseen objects across all four tasks.
+These objects are excluded from teacher training,
+student distillation, and model selection.
+No parameters are updated during testing.
+The unseen-object sets are:
+Throw: [object list];
+Roll: [object list];
+Bounce: [object list];
+and Basket: [object list].
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Success rates (\%) on unseen objects.
+        Each task result is averaged equally
+        over its unseen-object set.
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:generalization}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+        \hline
+        Model & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        Specialist Teachers & -- & -- & -- & -- & -- \\
+        Unified Student  & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% Results template: fill in the values and revise the interpretation
+% according to the actual findings.
+
+As shown in Table~\ref{tab:generalization},XXXXX
+
+\subsection{Real-Robot Evaluation}
+\label{subsec:real_robot}
+XXXXXX

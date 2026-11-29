@@ -306,3 +306,67 @@ are errors. Optimizer/replay/iteration/teacher-mix schedule start afresh, and
 initialization_audit.json records new parameter keys. This is not exact resume.
 Do not use --resume to add these options to an existing experiment.
 Eval/viewer reconstruct the optional classifier automatically from checkpoint.
+
+2026-11-29: Release-focused single-head training (opt-in)
+------------------------------------------------------
+Add --basket-release-training to a NEW training experiment. Keep the normal
+--basket-rollin episode --basket-carry-precision-weight 10
+--basket-phase-weight 0.1 --basket-throw-precision-weight 1 options.
+No new policy input, action head, gating, actuator assistance or goal truth is
+introduced. Position/Future ablations remain available as before.
+
+Batch: Throw5 + Roll7 + Bounce5 + Basket4 = 21 complete sequences/update.
+Basket4 comprises two successful teacher demonstrations plus two ordinary
+mixed-collection sequences. Each task retains total weight 0.25; each Basket
+sequence has weight 0.0625. The ordinary bank may also contain teacher episodes.
+Examples within each source are sampled without replacement when possible.
+A demonstration is admitted only if ALL executed actions in the full episode
+came from the teacher, a purposeful release occurred in the throw phase, and
+the native 0.6m receiving-region hit metric was true at episode end. Student
+successes and mixed executor trajectories remain ordinary data.
+
+A separate CPU success FIFO stores up to 4096 frames (at most ~200 MiB extra
+raw two-camera uint8 depth storage). Failures cannot evict it. New successful
+teacher episodes replace oldest successes at capacity; randomized environment
+resets continue supplying diverse postures/goals. Both banks and their source
+metadata are saved in resume_last.pth. Startup uses teachers to collect at least
+8 successful demonstrations, with a bounded warmup; this is training data
+collection, NOT a separate teacher-baseline evaluation. Failure to obtain the
+required demonstrations is an explicit error, never silent student fallback.
+
+Precision window labels are computed after the complete episode: first 10
+throw-phase frames, union 5 frames before and 2 frames after the first valid
+purposeful release (including the release frame), restricted to throw phase.
+With the normal 0.04s policy step these are ~0.4s, ~0.2s and ~0.08s. Slips are
+not release-window anchors. All other throw-phase frames receive raw weight
+0.1 versus 1 in the key window. Importance is normalized over the complete
+throw segment to retain its prior total loss weight and BPTT equivalence.
+This changes the precision MSE only; the existing phase-balanced imitation,
+carry precision and auxiliary losses remain active.
+
+Logs: basket_success_episodes / basket_success_frames show retained demos;
+basket_demo_sequences should equal 2 per update. basket_key_precision_loss
+and basket_background_precision_loss sum to basket_throw_precision_loss.
+Evaluation adds purposeful_launch and a Basket funnel: reach phase, intentional
+release conditional on reaching phase, and hit conditional on intentional
+release. Empty conditional denominators are null, not zero.
+
+Start from scratch: no --resume and no --init-checkpoint. Evaluation still uses
+the checkpoint config automatically. Resume THIS new experiment using its
+resume_last.pth; success replay is restored. Old checkpoints remain usable for
+their original experiments, but cannot be resumed with release replay added.
+Original sources were backed up to backups/before_bridge_release_replay_20261129.
+
+Example (from catch_it_copy, conda dcmm active):
+python -m distillation_visual_bridge.run train \
+  --config distillation_visual_bridge/configs/server.json \
+  --output distillation_visual_bridge/runs/release_focus_full_from_scratch_env8_seed123 \
+  --ablation full --basket-release-training --basket-rollin episode \
+  --basket-carry-precision-weight 10 --basket-phase-weight 0.1 \
+  --basket-throw-precision-weight 1 --basket-success-metric hit \
+  --device cuda:0 --gl-backend egl --egl-device-id 0 \
+  --num-envs 8 --rollout-steps 64 --iterations 10000 \
+  --eval-start 1000 --eval-every 1000 --episodes 300 --eval-num-envs 1 \
+  --skip-teacher-baseline
+These are initial experimental settings; success-rate improvement is not yet
+validated by a full training run.

@@ -213,10 +213,27 @@ def losses(student,batch,begin,end,logits,prediction,config,lengths):
     throw_weight=config.get('basket_throw_precision_weight',0.)
     if throw_weight>0:
         throw_mask=frame_weights*context[...,0]*(all_phase[:,begin:end]>=.5)
+        key_mask=None
+        if config.get('basket_release_training',False):
+            # Normalize importance over the WHOLE episode so BPTT chunking
+            # preserves the phase's total weight and does not favor long flights.
+            all_throw=batch['valid']*(all_phase>=.5)
+            critical=batch['basket_throw_window']
+            background=config['basket_release_window']['background_weight']
+            importance=torch.where(critical>.5,torch.ones_like(critical),
+                                   torch.full_like(critical,background))*all_throw
+            normalization=all_throw.sum(1)/importance.sum(1).clamp_min(1e-8)
+            throw_mask=throw_mask*importance[:,begin:end]*normalization[:,None]
+            key_mask=critical[:,begin:end]
         residual=(logits.tanh()-target).square()
         grouped=sum(residual[...,a:b].mean(-1) for a,b in ((0,2),(2,8),(8,20)))/3
         precision=(grouped*throw_mask).sum(1)/lengths.clamp_min(1)
         result['basket_throw_precision_loss']=(precision*weights).sum()
+        if key_mask is not None:
+            key_precision=(grouped*throw_mask*key_mask).sum(1)/lengths.clamp_min(1)
+            background_precision=(grouped*throw_mask*(1-key_mask)).sum(1)/lengths.clamp_min(1)
+            result['basket_key_precision_loss']=(key_precision*weights).sum()
+            result['basket_background_precision_loss']=(background_precision*weights).sum()
         result['loss']=result['loss']+throw_weight*result['basket_throw_precision_loss']
     if student.basket_phase_head is not None:
         phase_logits=student.extra['basket_phase_logits']

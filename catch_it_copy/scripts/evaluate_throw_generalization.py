@@ -11,13 +11,16 @@ def main():
  p.add_argument('--episodes',type=int,default=200,help='Completed episodes PER SHAPE')
  p.add_argument('--instances',type=int,default=4,help='Independent creation-time physical draws per shape; run sequentially')
  p.add_argument('--shapes',nargs='+',choices=['sphere','box','cylinder','ellipsoid','capsule'],default=['sphere','box','cylinder','ellipsoid','capsule'])
+ p.add_argument('--objects',nargs='+',choices=['tennis_ball','apple','tomato_soup_can','banana'],help='Held-out YCB identities; replaces the seen shape list')
  p.add_argument('--seed',type=int,default=41000)
  p.add_argument('--viewer',action='store_true',help='Use with one shape and --instances 1 on a desktop')
  p.add_argument('--output',type=Path)
  a=p.parse_args()
+ if a.objects and '--shapes' in sys.argv:p.error('Choose either --objects or --shapes')
+ labels=a.objects or a.shapes
  if a.episodes<1 or a.instances<1 or a.episodes%a.instances:p.error('episodes must be positive and divisible by instances')
  if a.seed<0:p.error('seed must be nonnegative')
- if a.viewer and (len(a.shapes)!=1 or a.instances!=1):p.error('viewer requires one shape and --instances 1')
+ if a.viewer and (len(labels)!=1 or a.instances!=1):p.error('viewer requires one target and --instances 1')
  checkpoint=a.checkpoint.resolve()
  if not checkpoint.is_file():p.error('Missing checkpoint: '+str(checkpoint))
  os.chdir(ROOT)
@@ -39,23 +42,27 @@ def main():
   return x
  output=(a.output or ROOT/'evaluation_results'/datetime.now().strftime('throw_generalization_%Y%m%d_%H%M%S_%f')).resolve()
  output.mkdir(parents=True,exist_ok=False)
- cmd=[sys.executable,'train_DCMM.py','task=Catching_TwoStage','object_motion=throw','throw_generalization=multishape_v1','test=True','num_envs=1','train.ppo.num_actors=1','device_id=-1','viewer=false','imshow_cam=false','hydra.job.chdir=false','--cfg','job','--resolve']
+ cmd=[sys.executable,'train_DCMM.py','task=Catching_TwoStage','object_motion=throw','throw_generalization='+('off' if a.objects else 'multishape_v1'),'test=True','num_envs=1','train.ppo.num_actors=1','device_id=-1','viewer=false','imshow_cam=false','hydra.job.chdir=false','--cfg','job','--resolve']
  resolved=subprocess.run(cmd,cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
  cfg=OmegaConf.create(resolved.stdout);cfg.rl_device='cpu';cfg.checkpoint_catching='';cfg.checkpoint_tracking=''
  (output/'config.yaml').write_text(OmegaConf.to_yaml(cfg))
  raw=torch.load(str(checkpoint),map_location='cpu')
  assert raw['model']['mu_t.weight'].shape[0]==8 and raw['model']['mu_c.weight'].shape[0]==12,'Expected current 8+12 action policy'
  digest=hashlib.sha256(checkpoint.read_bytes()).hexdigest()
- (output/'request.json').write_text(json.dumps(dict(checkpoint=str(checkpoint),sha256=digest,episodes_per_shape=a.episodes,instances=a.instances,shapes=a.shapes,seed=a.seed,physics_sampling='environment_creation',criterion='existing Throw info.success; not a strict stable grasp metric'),indent=2))
+ (output/'request.json').write_text(json.dumps(dict(checkpoint=str(checkpoint),sha256=digest,episodes_per_shape=a.episodes,instances=a.instances,shapes=labels,objects=a.objects,seed=a.seed,physics_sampling='environment_creation',criterion='existing Throw info.success; not a strict stable grasp metric'),indent=2))
  saved_shapes=DcmmCfg.object_shape;results=[]
  try:
   with torch.inference_mode():
-   for shape in a.shapes:
+   for shape in labels:
     folder=output/shape;folder.mkdir();rows=[]
     for slot in range(a.instances):
      creation_seed=int(np.random.SeedSequence([a.seed,slot,0x7A]).generate_state(1)[0]);seed(creation_seed)
-     DcmmCfg.object_shape=[shape]
-     env=DcmmVecEnv(task='Catching',object_motion='throw',throw_generalization='multishape_v1',object_eval=False,render_mode=None,viewer=a.viewer,imshow_cam=False,env_time=2.5,steps_per_policy=20)
+     if a.objects:
+      from ycb_objects.throw_unseen import make_throw_unseen
+      env=make_throw_unseen(shape,task='Catching',render_mode=None,viewer=a.viewer,imshow_cam=False,env_time=2.5,steps_per_policy=20)
+     else:
+      DcmmCfg.object_shape=[shape]
+      env=DcmmVecEnv(task='Catching',object_motion='throw',throw_generalization='multishape_v1',object_eval=False,render_mode=None,viewer=a.viewer,imshow_cam=False,env_time=2.5,steps_per_policy=20)
      agent=None
      try:
       assert env.throw_randomization['shape']==shape

@@ -1,0 +1,103 @@
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Dynamic Catching, Throwing, and Mobile Manipulation}
+\label{subsec:related_dynamic_manipulation}
+
+Dynamic catching requires coordinated motion estimation,
+interception, and contact control
+\citep{kim2014catching,zhang2024catchit,tassi2025imacatcher}.
+Early fixed-base methods combined learned object dynamics
+with feasible catching configurations and arm motion generation
+\citep{kim2014catching}.
+More recent learning-based approaches address dexterous capture
+under variations in object properties, trajectories, and hand configurations
+\citep{zhang2024catchit,lan2025dexcatch}.
+Beyond reaching an interception point,
+catching also requires managing the object's motion during contact.
+Dexterous grasping and impact-aware nonprehensile catching
+address complementary aspects of this challenge,
+including securing the object and dissipating its kinetic energy
+\citep{lan2025dexcatch,tassi2025imacatcher}.
+
+Mobile manipulation expands the set of reachable interception positions
+through coordinated base--arm motion.
+Online motion optimization with learned tracking control
+and reinforcement-learning-based whole-body control
+have enabled high-speed catching on mobile platforms
+\citep{dong2020catchball,zhang2024catchit}.
+Prediction-assisted pursuit has also been studied in simulation
+for fixed-path, wall-rebounding, and reactively evasive targets,
+using learned base control and heuristic close-range arm targeting
+\citep{lu2024reactive}.
+Together, these studies address workspace coverage,
+whole-body coordination, and adaptation to target motion
+\citep{dong2020catchball,zhang2024catchit,lu2024reactive}.
+
+Target-directed throwing requires generating suitable release conditions
+to send objects toward designated regions
+\citep{zeng2019tossingbot,ma2025throwing}.
+Recent work extends throwing to legged manipulators,
+using whole-body dynamics and learned control
+to improve throwing performance
+\citep{munn2024throwing,ma2025throwing}.
+Throwing and catching have also been combined
+in bimanual dynamic handover,
+with separate arms serving as sender and receiver
+\citep{huang2023dynamic,zhou2025dydexhandover}.
+These studies establish capabilities in dynamic capture,
+whole-body throwing, and inter-arm transfer.
+Our work instead focuses on integrating
+multi-scenario dynamic catching and mobile basket throwing
+into a single task-conditioned visual policy
+on one mobile manipulator.
+We further evaluate sequential catch-and-throw execution
+to examine how the learned skills compose.
+
+\subsection{Policy Distillation and Predictive Representation Learning}
+\label{subsec:related_distillation_prediction}
+Recent robot learning methods combine task-specific
+reinforcement learning with policy distillation
+to transfer specialist behaviors into generalist policies
+\citep{tang2024automate,xu2025rldg}.
+In robotic assembly, specialist policies are consolidated
+through distillation and subsequent reinforcement-learning fine-tuning
+\citep{tang2024automate}.
+RL-generated trajectories have also been used
+to fine-tune pretrained generalist policies,
+transferring the performance of specialized controllers
+to models with broader task coverage
+\citep{xu2025rldg}.
+A complementary line of work transfers control behaviors
+from privileged teachers to students operating
+from deployable sensory observations.
+Recent applications include vision-language humanoid rearrangement
+and visuotactile dexterous manipulation
+\citep{humanvla2024,yuan2024synesthesia}.
+These studies provide a basis for separating
+state-informed skill acquisition from sensory policy learning.
+Our work follows this general strategy to integrate multi-scenario dynamic catching and mobile basket throwing within a task-conditioned student policy.
+
+
+Auxiliary learning objectives provide additional training signals
+for shaping representations used by control policies
+\citep{jaderberg2017auxiliary,zhu2018visuomotor}.
+In visual manipulation, object-position regression
+provides task-relevant spatial supervision
+without requiring ground-truth object positions at execution time
+\citep{zhu2018visuomotor}.
+Predictive models can additionally inform action selection
+by estimating future observations or target motion,
+as demonstrated in visual model-predictive control
+and prediction-assisted dynamic manipulation
+\citep{finn2017foresight,huang2023dynamic,lu2024reactive}.
+Our approach combines multi-teacher visual distillation
+with auxiliary spatial supervision and future displacement augmentation
+for dynamic catching and mobile basket throwing.
+Object and basket position predictions supervise
+the shared representation during training,
+whereas predicted future object displacements
+also enter the catching action pathway.
+The student shares visual perception and temporal memory
+while retaining separate action heads
+for the two types of manipulation.

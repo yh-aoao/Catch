@@ -1,0 +1,7 @@
+\begin{abstract}
+Dynamic catching and target-directed throwing require a mobile manipulator to perceive a moving object or a moving target and coordinate its base, arm, and hand in response. However, learning a single visuomotor policy that performs both skills across diverse motion scenarios and object types remains challenging. To address this challenge, we propose a multi-teacher distillation framework for learning a unified policy that catches objects thrown toward the robot, rolling off a table, or rebounding from the ground, and throws objects into a moving basket.
+
+Specifically, we first train task-specific teacher policies through two-stage reinforcement learning with access to privileged state information. We then distill their skills into a student policy that relies only on depth images and robot proprioception. To improve the student’s perception of moving objects and the surrounding scene, we use auxiliary spatial supervision to guide the extraction of task-relevant spatial cues from depth images. We also feed predicted future object displacements into the catching branch to guide interception.
+
+In simulation, we assess skill retention after distillation, quantify the contribution of each module, and test generalization to objects held out from both teacher training and student distillation. On a real robot, we evaluate catching and throwing both individually and in a catch-and-throw sequence.
+\end{abstract}

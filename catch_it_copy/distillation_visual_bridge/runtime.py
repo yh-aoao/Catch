@@ -1,7 +1,7 @@
 """Rendering placement is independent of learning and physical task contracts."""
 from model_experiments.visual_resume import validate_resume as base_validate_resume
 
-RUNTIME_KEYS=('render_devices','render_task_devices')
+RUNTIME_KEYS=('render_devices','render_task_devices','eval_num_envs')
 
 def validate_render_config(config):
     devices=config.get('render_devices')

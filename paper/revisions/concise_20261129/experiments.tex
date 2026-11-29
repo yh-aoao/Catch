@@ -1,0 +1,191 @@
+\section{Experiments}
+\label{sec:experiments}
+
+
+We evaluate the student policy in simulation
+and will evaluate it on a physical robot to assess its multi-skill performance
+and deployment capability.
+Simulation experiments compare the student with specialist teachers
+across three catching scenarios and basket throwing,
+examine the contributions of auxiliary spatial supervision
+and future displacement augmentation,
+and assess generalization to objects unseen by both teachers and student.
+Planned real-robot experiments assess catching and basket throwing
+individually and in sequential catch-and-throw execution.
+
+
+\subsection{Experimental Setup}
+\label{subsec:experimental_setup}
+
+% \noindent\textbf{Simulation and Runtime Configuration.}
+% Simulation experiments use MuJoCo,
+% with robot models corresponding to the physical platform.
+% Teacher training and student distillation are conducted on
+% [training hardware and GPU model].
+% The student receives overhead and wrist depth images
+% at a resolution of [height]$\times$[width].
+% Physics runs at [simulation frequency]\,Hz,
+% while the policy generates commands at [policy frequency]\,Hz.
+% Commands are held constant between policy updates.
+
+\noindent\textbf{Tasks and Evaluation Metrics.}
+We evaluate policies on Throw, Roll, Bounce, and Basket,
+using 500 episodes for each task--object combination.
+Throw includes spheres, cuboids, cylinders, ellipsoids, and capsules.
+Roll includes the default simulated ball, a tennis ball, a baseball,
+an orange, an apple, a tomato soup can, and a beverage can.
+Bounce includes the default simulated ball, a tennis ball, a baseball,
+a racquetball, and a golf ball.
+Basket uses a tennis ball.
+Task-level success rates are averaged equally across objects,
+and overall performance is measured by the macro-average
+across the four tasks.
+Catching success is measured using the task-specific
+capture-and-retention criterion.
+Basket success is determined by whether the released object
+satisfies the designated target-region acceptance criterion.
+
+\noindent\textbf{Robot Platform and Perception.}
+The physical platform consists of an AgileX Ranger Mini V2 mobile base,
+a six-degree-of-freedom UFACTORY xArm 6,
+and a LEAP Hand.
+Two Intel RealSense D435i depth cameras provide
+overhead and wrist views.
+Robot proprioception is obtained from hardware feedback
+and kinematic computations.
+The student runs on [deployment hardware and CPU/GPU model]
+at [real-robot policy frequency]\,Hz,
+with commands sent through the corresponding interfaces
+to coordinate the base, arm, and hand.
+
+\subsection{Specialist and Distilled Policy Performance}
+\label{subsec:skill_performance}
+
+We compare specialist teachers and the student policy
+under identical task conditions and success criteria
+to measure task-wise performance changes after visual distillation.
+Each task uses its specialist teacher; the student performs all four tasks
+with one parameter set and a Catch or Basket command.
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Success rates (\%) of specialist teachers
+        and the student policy.
+        Task-level results are averaged equally across objects.
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:skill_performance}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+        \hline
+        Model & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        Specialist Teachers
+        & 82.40 & 84.69 & 96.76 & 76.20 & 85.01 \\
+        Unified Student
+        & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:skill_performance},
+the specialist teachers achieve a macro-average success rate of 85.01\%.
+Bounce reaches 96.76\%,
+while Throw, Roll, and Basket achieve
+82.40\%, 84.69\%, and 76.20\%, respectively.
+XXXXXXXXX
+
+\subsection{Auxiliary Module Ablations}
+\label{subsec:ablation}
+
+We examine auxiliary spatial supervision
+and future displacement augmentation using four configurations:
+a base student, auxiliary spatial supervision only,
+future displacement augmentation only, and the full model.
+Auxiliary spatial supervision includes object-position supervision for catching
+and basket-position supervision for throwing.
+Future displacement augmentation comprises
+the catching-side displacement predictor,
+its supervision loss, and residual feature fusion.
+All configurations use the same teachers and training budget
+and are evaluated under identical test conditions.
+
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Ablations of auxiliary spatial supervision
+        and future displacement augmentation.
+        Results are success rates (\%).
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:ablation}
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{ccccccc}
+        \hline
+        Spatial Sup. & Future Aug.
+        & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        No  & No  & -- & -- & -- & -- & -- \\
+        Yes & No  & -- & -- & -- & -- & -- \\
+        No  & Yes & -- & -- & -- & -- & -- \\
+        Yes & Yes & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% Results template: retain and revise these claims
+% only after they are supported by the actual results.
+
+As shown in Table~\ref{tab:ablation},XXXXXX
+
+
+\subsection{Generalization to Unseen Objects}
+\label{subsec:generalization}
+
+We evaluate the specialist teachers and the student policy
+on unseen objects across all four tasks.
+These objects are excluded from teacher training,
+student distillation, and model selection.
+No parameters are updated during testing.
+The unseen-object sets are:
+Throw: [object list];
+Roll: [object list];
+Bounce: [object list];
+and Basket: [object list].
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Success rates (\%) on unseen objects.
+        Each task result is averaged equally
+        over its unseen-object set.
+        Macro denotes the arithmetic mean across the four tasks.
+        ``--'' indicates pending results.
+    }
+    \label{tab:generalization}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+        \hline
+        Model & Throw & Roll & Bounce & Basket & Macro \\
+        \hline
+        Specialist Teachers & -- & -- & -- & -- & -- \\
+        Unified Student  & -- & -- & -- & -- & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% Results template: fill in the values and revise the interpretation
+% according to the actual findings.
+
+As shown in Table~\ref{tab:generalization},XXXXX
+
+\subsection{Real-Robot Evaluation}
+\label{subsec:real_robot}
+XXXXXX

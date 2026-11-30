@@ -1,0 +1,34 @@
+{
+  "checkpoint": "/home/isee/Catch/11-30/student_best.pth",
+  "iteration": 12000,
+  "seed": 20261130,
+  "diagnostic_forced_handoff": true,
+  "episodes": 1,
+  "stable_catches": 0,
+  "hits": 0,
+  "stable_catch_rate": 0.0,
+  "end_to_end_hit_rate": 0.0,
+  "hit_given_catch": null,
+  "notes": "Same MuJoCo model/data at handoff; original caught ball physics retained; GRU and previous action reset; external stable-hold task scheduler; no Basket holding/braking assistance.",
+  "records": [
+    {
+      "episode": 0,
+      "seed": 20261130,
+      "steps": 1,
+      "stable_catch": false,
+      "handoff": {
+        "step": 1,
+        "physics_preserved": true,
+        "before": "7deab8e2ffd4f001889d52aedc18ba33405b4a66d21c93177c662948a2eaedf2",
+        "after": "7deab8e2ffd4f001889d52aedc18ba33405b4a66d21c93177c662948a2eaedf2",
+        "ball_mass": 0.035,
+        "ball_radius": 0.043843626384231865
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "final_phase": "basket",
+      "reason": null
+    }
+  ]
+}

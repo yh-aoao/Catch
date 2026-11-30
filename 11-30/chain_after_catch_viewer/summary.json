@@ -1,0 +1,323 @@
+{
+  "checkpoint": "/home/isee/Catch/11-30/student_best.pth",
+  "checkpoint_sha256": "7458ea7d9ac660a8af35fee4fe860c636807b613e1e3f5614faa81de17d7f8b4",
+  "iteration": 12000,
+  "seed": 20261130,
+  "object": "sphere",
+  "throw_randomization": {
+    "version": "multishape_v1",
+    "sampling": "environment_creation",
+    "shape": "sphere",
+    "size": [
+      0.03973016654766787
+    ],
+    "mass": 0.06835678093520742,
+    "damping": 0.0182654395763478
+  },
+  "diagnostic_forced_handoff": false,
+  "catch_only": false,
+  "basket_hidden": false,
+  "basket_after_catch": true,
+  "episodes": 8,
+  "stable_catches": 6,
+  "hits": 0,
+  "stable_catch_rate": 0.75,
+  "end_to_end_hit_rate": 0.0,
+  "hit_given_catch": 0.0,
+  "notes": "Same MuJoCo model/data at handoff; original caught ball physics retained; GRU and previous action reset; external stable-hold task scheduler; no Basket holding/braking assistance.",
+  "records": [
+    {
+      "episode": 0,
+      "seed": 20261130,
+      "steps": 58,
+      "stable_catch": true,
+      "reset_state_sha256": "9323cf53ddc1ad17dfe04f0aa9cf02f831210b2f43f550019deb179a7c022b03",
+      "handoff": {
+        "step": 43,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "5fc1dccd4394238ecbdac0a2d087e0a35b5769630eddeea6d1415c3dde17a387",
+        "after": "5fc1dccd4394238ecbdac0a2d087e0a35b5769630eddeea6d1415c3dde17a387",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 11,
+      "min_contact_relative_speed": 0.010598455328253783,
+      "reason": "premature_bridge_release"
+    },
+    {
+      "episode": 1,
+      "seed": 20261131,
+      "steps": 66,
+      "stable_catch": true,
+      "reset_state_sha256": "2117b1d3f8b2748b5985c98c8af12824262af825030e697d76a3c8236ffdbe8f",
+      "handoff": {
+        "step": 47,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "1569f74518420e5658c428a7486be839c0fc83509303b9373cc155d2695e8e61",
+        "after": "1569f74518420e5658c428a7486be839c0fc83509303b9373cc155d2695e8e61",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.01863955099270896,
+      "reason": "premature_bridge_release"
+    },
+    {
+      "episode": 2,
+      "seed": 20261132,
+      "steps": 280,
+      "stable_catch": true,
+      "reset_state_sha256": "5b029d81aa112ddada28a494f73f6c127dc45a1d32ca015d8716837ab5471009",
+      "handoff": {
+        "step": 42,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "b085253a9cea6a1fa49f1e5396ec9fad08225b3739e0b15135ede75b1fc2fab0",
+        "after": "b085253a9cea6a1fa49f1e5396ec9fad08225b3739e0b15135ede75b1fc2fab0",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.014632187496256362,
+      "reason": "premature_bridge_release"
+    },
+    {
+      "episode": 3,
+      "seed": 20261133,
+      "steps": 33,
+      "stable_catch": false,
+      "reset_state_sha256": "ae2b458882541b4779ce102db0a22cb35e516a928d5d7b2470b02325f14dc174",
+      "handoff": null,
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": false,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": false,
+      "object_contacts": [
+        {
+          "id": 58,
+          "name": null,
+          "body": "link4"
+        }
+      ],
+      "final_phase": "catch",
+      "max_stable_hold_seconds": 0.0,
+      "catch_contact_steps": 0,
+      "min_contact_relative_speed": null,
+      "reason": "object_collision:link4"
+    },
+    {
+      "episode": 4,
+      "seed": 20261134,
+      "steps": 419,
+      "stable_catch": true,
+      "reset_state_sha256": "7ca3b572e51e77a2cda4cb66c62144a4185bd655ded711974fceb54aba5c6d78",
+      "handoff": {
+        "step": 44,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "1dbd49258d563c0aad22c49208be3f8766262bf3fa813e7d371a64ef3eb6f8a7",
+        "after": "1dbd49258d563c0aad22c49208be3f8766262bf3fa813e7d371a64ef3eb6f8a7",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": true,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": false,
+      "truncated": true,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.010288871186607275,
+      "reason": "timeout"
+    },
+    {
+      "episode": 5,
+      "seed": 20261135,
+      "steps": 43,
+      "stable_catch": false,
+      "reset_state_sha256": "22101d6e6a68f912617897d2f2b618a4eaaefa7dee11deb67fb27d6d4dfa90f0",
+      "handoff": null,
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": false,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": false,
+      "object_contacts": [],
+      "final_phase": "catch",
+      "max_stable_hold_seconds": 0.04,
+      "catch_contact_steps": 2,
+      "min_contact_relative_speed": 0.2794867893897058,
+      "reason": "ball_left"
+    },
+    {
+      "episode": 6,
+      "seed": 20261136,
+      "steps": 372,
+      "stable_catch": true,
+      "reset_state_sha256": "99603551653c104dfb8ab40d060e8e9199b261f7f264840cf1d1b475f0c4546e",
+      "handoff": {
+        "step": 47,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "9c16f5e160a939471a5cdccc6a3babf2eea9be56bf93d093222c78f7374738e3",
+        "after": "9c16f5e160a939471a5cdccc6a3babf2eea9be56bf93d093222c78f7374738e3",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": true,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.0023493144935224706,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 7,
+      "seed": 20261137,
+      "steps": 309,
+      "stable_catch": true,
+      "reset_state_sha256": "7ab408b7450944dac1c60a401ad85c48697eedc7a655b235dc1fe562c0c347a5",
+      "handoff": {
+        "step": 46,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "d61015897c1e3f5ebde33183ba535d802bbc7fab0c70abf8abf24715bb367c8d",
+        "after": "d61015897c1e3f5ebde33183ba535d802bbc7fab0c70abf8abf24715bb367c8d",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": true,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.32,
+      "catch_contact_steps": 11,
+      "min_contact_relative_speed": 0.008032215289302388,
+      "reason": "ball_on_floor"
+    }
+  ]
+}

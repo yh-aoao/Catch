@@ -1,0 +1,86 @@
+{
+  "checkpoint": "/home/isee/Catch/11-30/student_best.pth",
+  "checkpoint_sha256": "7458ea7d9ac660a8af35fee4fe860c636807b613e1e3f5614faa81de17d7f8b4",
+  "iteration": 12000,
+  "seed": 20261130,
+  "catch_motion": "bounce",
+  "object": "tennis_ball",
+  "throw_randomization": null,
+  "diagnostic_forced_handoff": false,
+  "catch_only": false,
+  "basket_hidden": false,
+  "basket_after_catch": true,
+  "episodes": 1,
+  "stable_catches": 1,
+  "hits": 0,
+  "stable_catch_rate": 1.0,
+  "end_to_end_hit_rate": 0.0,
+  "hit_given_catch": 0.0,
+  "notes": "Same MuJoCo model/data at handoff; original caught ball physics retained; GRU and previous action reset; external stable-hold task scheduler; no Basket holding/braking assistance.",
+  "records": [
+    {
+      "episode": 0,
+      "seed": 20261130,
+      "steps": 411,
+      "stable_catch": true,
+      "reset_state_sha256": "9468c9ff8588e3f8da8ecde458436aec14e0962abc0ad8404f6fc5fb5e2fbbaf",
+      "handoff": {
+        "step": 36,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "640ab0126398bece56c283768c6dbf4b7233f33ac0a4168c391e63e6db9278d2",
+        "after": "640ab0126398bece56c283768c6dbf4b7233f33ac0a4168c391e63e6db9278d2",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.06187346647121016,
+        "ball_radius": 0.03318599613297777,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.06187346647121016,
+        "radius": 0.03318599613297777,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.0984479730016047,
+        "time_constant": 0.008,
+        "sliding_friction": 0.557654395763478,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": false,
+      "truncated": true,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 16,
+      "min_contact_relative_speed": 0.01639841734613089,
+      "reason": "timeout"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checkpoint": "/home/isee/Catch/11-30/student_best.pth",
+  "iteration": 12000,
+  "seed": 20261130,
+  "object": "sphere",
+  "throw_randomization": {
+    "version": "multishape_v1",
+    "sampling": "environment_creation",
+    "shape": "sphere",
+    "size": [
+      0.03973016654766787
+    ],
+    "mass": 0.06835678093520742,
+    "damping": 0.0182654395763478
+  },
+  "diagnostic_forced_handoff": true,
+  "episodes": 1,
+  "stable_catches": 0,
+  "hits": 0,
+  "stable_catch_rate": 0.0,
+  "end_to_end_hit_rate": null,
+  "hit_given_catch": null,
+  "notes": "Same MuJoCo model/data at handoff; original caught ball physics retained; GRU and previous action reset; external stable-hold task scheduler; no Basket holding/braking assistance.",
+  "records": [
+    {
+      "episode": 0,
+      "seed": 20261130,
+      "steps": 1,
+      "stable_catch": false,
+      "handoff": {
+        "step": 1,
+        "physics_preserved": true,
+        "before": "bb82379b8fb79ec971e4a689abe17615b17beb09460782ea6abeed021d2a3e85",
+        "after": "bb82379b8fb79ec971e4a689abe17615b17beb09460782ea6abeed021d2a3e85",
+        "ball_mass": 0.06835678093520742,
+        "ball_radius": 0.03973016654766787
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.0,
+      "catch_contact_steps": 0,
+      "min_contact_relative_speed": null,
+      "reason": "step_limit"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ def catalog(path=None):
     path=Path(path or DEFAULT_CATALOG).resolve();raw=path.read_bytes();data=json.loads(raw)
     if data.get('schema')!='object_motion_benchmark_v1':raise ValueError('Invalid benchmark catalog schema')
     allowed={'roll':{'orange','apple','lemon','tomato_soup_can','small_cylinder','tuna_fish_can','peach','pear','chips_can','coke_can'}|LEGACY_OBJECTS,
-             'bounce':{'racquetball','golf_ball','softball','table_tennis_ball','mini_soccer_ball','rubber_ball','small_inflatable_ball'}|LEGACY_OBJECTS}
+             'bounce':{'racquetball','golf_ball','softball','table_tennis_ball','padel_ball','mini_soccer_ball','rubber_ball','small_inflatable_ball'}|LEGACY_OBJECTS}
     for motion,names in allowed.items():
         if not data.get(motion) or set(data[motion])-names:raise ValueError('Invalid benchmark objects: '+motion)
         for name,p in data[motion].items():
@@ -36,7 +36,7 @@ def catalog(path=None):
             if motion=='roll' and p.get('speed_mps') is not None:
                 speed_range(p['speed_mps'])
             if motion=='bounce':
-                for key,lo,hi in [('normal_cor_target',.2,.95),('damping_ratio',.04,1.),('time_constant',.003,.05),('inertia_factor',.1,2/3),('horizontal_retention_prior',.2,1.)]:
+                for key,lo,hi in [('normal_cor_target',.2,.95),('damping_ratio',.02,1.),('time_constant',.003,.05),('inertia_factor',.1,2/3),('horizontal_retention_prior',.2,1.)]:
                     if not lo<=float(p[key])<=hi:raise ValueError('Invalid '+name+'.'+key)
     return dict(data,path=str(path),sha256=hashlib.sha256(raw).hexdigest())
 

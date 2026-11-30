@@ -1,0 +1,9 @@
+% Insert into Experimental Setup to retain the optimization details
+% omitted from the streamlined Method subsection.
+\noindent\textbf{Distillation Optimization.}
+Imitation errors are averaged within the base, arm, and hand action groups,
+then combined with equal group weights.
+For Basket episodes containing both repositioning and throwing,
+the mean imitation losses of the two phases receive equal weight.
+Phase labels are used only for loss weighting, not as student inputs
+or execution-time action masks.

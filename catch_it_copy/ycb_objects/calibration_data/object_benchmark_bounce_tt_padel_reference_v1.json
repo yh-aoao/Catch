@@ -1,0 +1,121 @@
+{
+  "schema": "object_motion_benchmark_v1",
+  "surface_id": "generic_dry_rigid_surface_prior_v1",
+  "status": "Reference-based estimates; no measured tile calibration. Nominal geometry uses standard midpoints. Contact damping must be validated numerically.",
+  "sources": {
+    "ycb": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+    "table_tennis_standard": "https://nttc.nl/wp-content/uploads/2015/05/ITTF_T3.pdf",
+    "mini_soccer_scan": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+    "padel_standard": "https://www.padelfip.com/wp-content/uploads/2024/04/Game-Ball-Certification-Process.pdf",
+    "padel_product": "https://www.padelfip.com/wp-content/uploads/2024/04/PADEL-BALLS-APPROVAL-2025-6.pdf",
+    "tt_friction": "https://arxiv.org/html/2606.28805v1",
+    "felt_friction": "https://www.physics.usyd.edu.au/~cross/PUBLICATIONS/10.%20StringFriction.PDF"
+  },
+  "roll": {
+    "peach": {
+      "kind": "convex",
+      "sliding_friction": 0.4,
+      "torsional_length_m": 0.0001,
+      "rolling_length_m": 2e-05,
+      "time_constant": 0.008,
+      "distance_m": [
+        1.9,
+        2.1
+      ],
+      "speed_mps": [
+        1.4,
+        1.7
+      ]
+    },
+    "pear": {
+      "kind": "convex",
+      "sliding_friction": 0.4,
+      "torsional_length_m": 0.0001,
+      "rolling_length_m": 2e-05,
+      "time_constant": 0.008,
+      "distance_m": [
+        1.9,
+        2.1
+      ],
+      "speed_mps": [
+        1.5,
+        1.7
+      ]
+    },
+    "chips_can": {
+      "kind": "cylinder",
+      "sliding_friction": 0.3,
+      "torsional_length_m": 0.0001,
+      "rolling_length_m": 2e-05,
+      "time_constant": 0.008,
+      "distance_m": [
+        2.0,
+        2.2
+      ],
+      "speed_mps": [
+        0.8,
+        1.3
+      ]
+    }
+  },
+  "bounce": {
+    "table_tennis_ball": {
+      "kind": "sphere",
+      "inertia_factor": 0.6666666666666666,
+      "sliding_friction": 0.25,
+      "torsional_length_m": 0.0001,
+      "time_constant": 0.008,
+      "damping_ratio": 0.034,
+      "normal_cor_target": 0.9,
+      "cor_basis": "Effective target based on ITTF steel-block rebound; transfer to tile is unmeasured",
+      "launch_height_m": [
+        0.9,
+        1.2
+      ],
+      "rebound_apex_m": [
+        0.65,
+        0.85
+      ],
+      "horizontal_retention_prior": 0.75,
+      "drag_model": {
+        "type": "quadratic_sphere",
+        "air_density_kg_m3": 1.225,
+        "drag_coefficient": 0.47,
+        "limitations": "constant Cd; no wind, lift or spin-induced aerodynamic forces"
+      },
+      "friction_basis": "Conti et al 2026 table-contact model mu=.25; tile transfer is an assumption",
+      "numerical_validation": {
+        "effective_height_restitution": 0.8940742477643148,
+        "setup": "isolated sphere drop center z=1m; no aero; fixed floor; dt=.000125 RK4; same explicit contact pair",
+        "limitations": "single-height numerical consistency check only; not physical calibration"
+      }
+    },
+    "padel_ball": {
+      "kind": "sphere",
+      "inertia_factor": 0.6666666666666666,
+      "sliding_friction": 0.3,
+      "torsional_length_m": 0.0001,
+      "time_constant": 0.008,
+      "damping_ratio": 0.098,
+      "normal_cor_target": 0.74,
+      "launch_height_m": [
+        0.9,
+        1.2
+      ],
+      "rebound_apex_m": [
+        0.65,
+        0.85
+      ],
+      "horizontal_retention_prior": 0.75,
+      "physical_object": "HEAD PADEL PRO reference product; standard-size rigid analytical representation, no scan or exact product measurements",
+      "cor_basis": "FIP hard-surface rebound 1.35-1.45 m from 2.54 m; approximate height ratio .73-.76",
+      "friction_basis": "Cross tennis-ball surface measurements used by analogy; .30 chosen engineering interpolation, NOT measured padel/tile friction",
+      "numerical_validation": {
+        "effective_height_restitution": 0.7409701091119245,
+        "setup": "isolated sphere drop center z=1m; no aero; fixed floor; dt=.000125 RK4; same explicit contact pair",
+        "limitations": "single-height numerical consistency check only; not physical calibration"
+      }
+    }
+  },
+  "basis": "reference_estimates_v1 independent test; legacy catalogs unchanged"
+}

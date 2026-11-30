@@ -1,0 +1,307 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{System Overview}
+\label{subsec:system_overview}
+
+We develop a task-conditioned visual control framework
+that enables a single mobile manipulator to perform dynamic catching
+across multiple scenarios and target-directed basket throwing.
+The robot consists of a planar mobile base, a six-degree-of-freedom arm,
+and a dexterous hand, with overhead and wrist-mounted depth cameras.
+The task set
+$\mathcal{K}=\{\mathrm{Throw},\mathrm{Roll},
+\mathrm{Bounce},\mathrm{Basket}\}$
+comprises three catching scenarios and basket throwing.
+Throw, Roll, and Bounce involve catching objects thrown toward the robot,
+rolling off a table, and rebounding from the ground, respectively.
+Basket starts with an object held in the hand
+and requires the robot to reposition and throw it into a moving basket.
+
+As shown in Fig.~\ref{fig:framework}, the student combines
+(a) a multimodal backbone with shared recurrent memory,
+(b) future displacement enhancement for catching,
+(c) task-conditioned action heads supervised by frozen RL experts,
+and (d) dual auxiliary position supervision used only during training.
+We first train one specialist teacher for each task, then distill their
+control behaviors into the student. Here, experts and teachers refer
+to the same four task-specific policies.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{framework.png}
+    \caption{
+        Unified visual student and multi-expert policy distillation.
+        (a) Depth features, robot proprioception, the previous action,
+        and the task command are concatenated and processed by a shared GRU.
+        (b) Predicted future object displacements are linearly projected
+        and added to the recurrent features for catching.
+        (c) The command selects the catching or basket-throwing action head;
+        the corresponding frozen expert supplies action labels for distillation.
+        (d) Object and basket position heads provide task-specific auxiliary
+        supervision without feeding their predictions into action generation.
+        Solid arrows show student computation, and dashed arrows indicate
+        training supervision. The future predictor participates in both
+        training and execution, whereas the auxiliary position heads
+        are needed only during training.
+    }
+    \label{fig:framework}
+\end{figure*}
+
+\subsection{Two-Stage Training of Specialist Teachers}
+\label{subsec:teacher_training}
+
+For each task $k\in\mathcal{K}$,
+we train a teacher policy $\pi_k^T$
+whose input $\xi_t^k$ includes robot state
+and task-relevant simulation information.
+Training first establishes basic motion skills
+and then introduces grasping or base mobility.
+The second stage continues to optimize the first-stage parameters,
+allowing the initial behaviors to adapt to the complete operation.
+
+\noindent\textbf{Catching Skill Acquisition.}
+Catching teachers follow a tracking-to-catching curriculum
+\citep{zhang2024catchit}.
+The first stage trains the base and arm policy components,
+$\pi_{\mathrm{base}}$ and $\pi_{\mathrm{arm}}$,
+to approach and track the object from robot and target observations,
+bringing the hand to a feasible interception location.
+The second stage introduces the hand policy component
+$\pi_{\mathrm{hand}}$
+to learn grasping at interception and subsequent object retention,
+while continuing to update base and arm control.
+Separate teachers are trained under the Throw, Roll, and Bounce conditions,
+yielding
+$\pi_{\mathrm{throw}}^T$,
+$\pi_{\mathrm{roll}}^T$, and
+$\pi_{\mathrm{bounce}}^T$.
+
+\noindent\textbf{Mobile Throwing Skill Acquisition.}
+The throwing teacher initially trains the arm and hand with the base fixed.
+Varying the basket position exposes the policy
+to different throwing distances.
+The second stage enables base control,
+allowing the robot to select an execution position and throw,
+while continuing to optimize the arm and hand policies.
+Joint optimization produces the mobile throwing teacher $\pi_{\mathrm{basket}}^T$.
+
+After training, all four teachers are frozen, forming the RL expert bank
+in Fig.~\ref{fig:framework}(c).
+During distillation, the corresponding teacher is queried
+at each visited state to produce a complete action label $a_t^T$.
+
+\subsection{Multi-Teacher Visual Policy Distillation}
+\label{subsec:distillation}
+
+The student learns all four skills through shared visual and temporal
+representations, while task-conditioned heads accommodate the different
+control requirements of catching and throwing.
+Auxiliary spatial supervision shapes the shared representation;
+future displacement enhancement additionally feeds predicted target motion
+into catching control.
+
+\noindent\textbf{Multimodal Student Backbone.}
+As shown in Fig.~\ref{fig:framework}(a), overhead and wrist depth images are processed by separate convolutional encoders.
+Their features are concatenated with robot proprioception,
+the previously executed action, and the task command:
+\begin{equation}
+    \begin{aligned}
+        v_t &=
+        \left[
+            E_{\mathrm{top}}(I_t^{\mathrm{top}}),
+            E_{\mathrm{wrist}}(I_t^{\mathrm{wrist}})
+        \right],\\
+        z_t &= [v_t,\bar{s}_t,a_{t-1},e(c)],\\
+        h_t &= \operatorname{GRU}_{\theta}(z_t,h_{t-1}).
+    \end{aligned}
+    \label{eq:visual_recurrent_encoding}
+\end{equation}
+Here, brackets denote concatenation;
+$E_{\mathrm{top}}$ and $E_{\mathrm{wrist}}$ are visual encoders;
+$s_t\in\mathbb{R}^{36}$ is the proprioceptive state
+and $\bar{s}_t$ its normalized form;
+$a_{t-1}\in\mathbb{R}^{20}$ is the previously executed action;
+and $e(c)$ is a binary encoding of the Catch or Basket command.
+The shared hidden state $h_t\in\mathbb{R}^{256}$
+summarizes sequential observations for action generation.
+
+\noindent\textbf{Future Displacement Enhancement.}
+The branch in Fig.~\ref{fig:framework}(b) predicts future object displacements
+from the shared hidden state,
+projects them into the shared feature space,
+and adds them to the original representation:
+\begin{equation}
+    \begin{aligned}
+        \widehat{\Delta p}_t
+        &= P_{\mathrm{fut}}(h_t),\\
+        \widetilde{h}_t
+        &= h_t+W_f\widehat{\Delta p}_t+b_f.
+    \end{aligned}
+    \label{eq:future_fusion}
+\end{equation}
+The vector $\widehat{\Delta p}_t\in\mathbb{R}^{9}$
+concatenates three-dimensional displacement predictions
+$\widehat{\Delta p}_t^{(\tau)}$
+at horizons of 1, 3, and 5 policy control steps.
+$W_f$ and $b_f$ are the learnable projection weights and bias.
+The residual connection augments catching features
+with supervised predictions of target motion.
+
+Let $p_t^{\mathrm{W}}$ denote the object's world-frame position.
+For $\tau\in\{1,3,5\}$, the supervision target is
+$\Delta p_t^{(\tau)}
+=p_{t+\tau}^{\mathrm{W}}-p_t^{\mathrm{W}}$.
+The predictor is trained with a Smooth-$L_1$ loss
+and also receives gradients from action imitation.
+Future-displacement supervision is restricted to within-episode
+prediction intervals before the first object--hand contact.
+Table and ground contacts do not invalidate the target,
+so supervision includes rolling, falling, and bouncing
+before hand contact.
+Validity masks affect only the prediction loss;
+the prediction branch remains active throughout catching execution.
+
+\noindent\textbf{Task-Conditioned Action Heads.}
+As shown in Fig.~\ref{fig:framework}(c), the catching action head uses the prediction-augmented representation
+$\widetilde{h}_t$,
+whereas the basket-throwing action head directly uses $h_t$.
+The task command selects the output,
+which is bounded to $[-1,1]$ using $\tanh$:
+\begin{equation}
+    \begin{aligned}
+        u_t^C &= H_C(\widetilde{h}_t),
+        \qquad
+        u_t^B = H_B(h_t),\\
+        u_t &=
+        \begin{cases}
+            u_t^C, & c=\mathrm{Catch},\\
+            u_t^B, & c=\mathrm{Basket},
+        \end{cases}\\
+        a_t &= \tanh(u_t).
+    \end{aligned}
+    \label{eq:task_conditioned_action}
+\end{equation}
+Here, $H_C$ and $H_B$ are the action heads,
+and $u_t^C,u_t^B\in\mathbb{R}^{20}$
+are their pre-$\tanh$ outputs.
+Both action heads generate commands for the base, arm, and hand,
+but use different arm command spaces:
+end-effector pose increments for catching
+and joint velocities for throwing.
+Task-specific adapters convert normalized outputs
+into physical control commands.
+
+The task command specifies only Catch or Basket; all three catching
+scenarios share the Catch command. It provides no motion-scenario label.
+Ground-truth object states, basket coordinates,
+task phases, and object identities are not student inputs.
+Teacher phase labels are also not used to mask actions during execution.
+
+\noindent\textbf{Dual Auxiliary Position Supervision.}
+The training-only heads in Fig.~\ref{fig:framework}(d) implement
+auxiliary spatial supervision for the two types of manipulation.
+Following position regression for visuomotor learning
+\citep{zhu2018visuomotor},
+the catching task predicts the current object position,
+while the throwing task predicts the relative basket position.
+Both heads branch from $h_t$,
+but neither prediction is fed directly into an action head:
+\begin{equation}
+    \widehat{p}_t^{\mathrm{obj}}
+    =P_{\mathrm{obj}}(h_t),
+    \qquad
+    \widehat{p}_t^{\mathrm{basket}}
+    =P_{\mathrm{basket}}(h_t).
+    \label{eq:spatial_predictions}
+\end{equation}
+
+Here, $\widehat{p}_t^{\mathrm{obj}}$ and
+$\widehat{p}_t^{\mathrm{basket}}$
+are the predicted object and basket positions,
+with corresponding targets
+$p_t^{\mathrm{obj}}$ and $p_t^{\mathrm{basket}}$.
+Both predictions are three-dimensional.
+The object-position target is expressed relative to the arm base,
+with its horizontal coordinates aligned with the mobile base.
+The basket-position target is the basket center expressed in the arm-base frame.
+
+Both auxiliary losses use Smooth-$L_1$,
+with object-position errors normalized by fixed spatial scales.
+Both losses update the shared visual encoders and recurrent memory.
+Ground-truth positions are used only for training supervision.
+
+\noindent\textbf{Mixed Rollout Collection and Balanced Optimization.}
+Training data are collected using a mixture of teacher and student actions.
+At iteration $n$, the teacher action is executed with probability $\beta_n$
+and the student action otherwise,
+with $\beta_n$ decreasing over training.
+The corresponding teacher always provides an action label $a_t^T$
+for the current state.
+A high initial teacher fraction supplies effective skill trajectories;
+increasing student execution progressively extends supervision
+to states induced by the student's own behavior.
+
+As shown in Fig.~\ref{fig:framework}(c), multi-expert distillation
+compares the selected action-head output $u_t$ with the normalized action
+label $a_t^T$ from the expert corresponding to the current task.
+The three catching experts supervise the same catching action head,
+while the Basket expert supervises the basket-throwing action head.
+For action dimension $i$, we use
+\begin{equation}
+    \ell_{\mathrm{imit},t,i}
+    =
+    2\,\operatorname{BCEWithLogits}
+    \left(
+        2u_{t,i},
+        \frac{a_{t,i}^{T}+1}{2}
+    \right),
+    \label{eq:action_distillation}
+\end{equation}
+where $u_{t,i}$ is the pre-$\tanh$ output
+and $a_{t,i}^T\in[-1,1]$.
+Imitation losses are averaged within the base, arm, and hand groups,
+then combined with equal group weights,
+preventing the higher-dimensional hand commands
+from dominating the objective.
+Episode losses are normalized by episode length.
+For throwing episodes containing both repositioning and throwing phases,
+the mean imitation losses of the two phases receive equal weight
+to balance supervision of movement and release.
+Phase labels are used only for training weights,
+not as student inputs.
+
+Let
+$L_{\mathrm{imit}}^k$,
+$L_{\mathrm{obj}}^k$,
+$L_{\mathrm{fut}}^k$, and
+$L_{\mathrm{basket}}^k$
+denote the episode-level imitation, object-position,
+future-displacement, and basket-position losses for task $k$.
+Auxiliary losses are accumulated over valid frames
+and normalized by episode length.
+The joint objective is
+\begin{equation}
+    \begin{aligned}
+        \mathcal{L}
+        =
+        \sum_{k\in\mathcal{K}}
+        w_k\,\mathbb{E}_{\mathcal{D}_k}
+        \Big[
+        &L_{\mathrm{imit}}^k\\
+        &+\chi_k
+        \big(
+            \lambda_{\mathrm{obj}}L_{\mathrm{obj}}^k
+            +\lambda_{\mathrm{fut}}L_{\mathrm{fut}}^k
+        \big)\\
+        &+(1-\chi_k)
+        \lambda_{\mathrm{basket}}L_{\mathrm{basket}}^k
+        \Big],
+    \end{aligned}
+    \label{eq:total_loss}
+\end{equation}
+where $\mathcal{D}_k$ is the training-sequence distribution for task $k$,
+$\chi_k=1$ for catching and $\chi_k=0$ for throwing,
+$w_k$ are normalized task weights,
+and the $\lambda$ terms weight the auxiliary losses.
+

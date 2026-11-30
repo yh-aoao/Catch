@@ -27,7 +27,10 @@ def provenance():
                    'model_experiments','gym_dcmm','configs','urdf','assets','ycb_objects'):
         for p in (ROOT/folder).rglob('*'):
             if p.is_file() and p.suffix in ('.py','.xml','.urdf','.stl','.obj','.json','.yaml') and not any(x in p.parts for x in ('runs','__pycache__','tests')):
-                result[str(p.relative_to(ROOT))]=sha256(p)
+                try:result[str(p.relative_to(ROOT))]=sha256(p)
+                except OSError as error:
+                    raise OSError(error.errno,
+                        'Cannot read source/asset while recording provenance: '+str(error),str(p)) from error
     return result
 
 

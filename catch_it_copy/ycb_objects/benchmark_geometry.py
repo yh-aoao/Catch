@@ -31,13 +31,15 @@ def mesh_points(model,data,geom):
 
 @lru_cache(maxsize=16)
 def geometry(name,kind,factor=.4):
-    if name in ('table_tennis_ball','rubber_ball','small_inflatable_ball'):
+    if name in ('table_tennis_ball','padel_ball','rubber_ball','small_inflatable_ball'):
         if kind!='sphere':raise ValueError('Table tennis ball requires sphere kind')
         # Non-YCB analytical representations. Only the table-tennis dimensions
         # follow a standard; the other two are explicit benchmark design priors,
         # not measured physical specimens or deformable material models.
         radius,mass,inertia_factor,color={
             'table_tennis_ball':(.020,.0027,2/3,'.95 .95 .95 1'),
+            # FIP standard midpoints, not a scan or measured specimen.
+            'padel_ball':(.0328,.0577,2/3,'.8 .95 .12 1'),
             'rubber_ball':(.025,.080,.4,'.8 .12 .15 1'),
             'small_inflatable_ball':(.050,.030,2/3,'.15 .45 .9 1'),
         }[name]
@@ -50,6 +52,7 @@ def geometry(name,kind,factor=.4):
                     points=np.zeros((1,3)),long_axis=np.array([0.,0.,1.]),inertia=diagonal,extents=[2*radius]*3,
                     com_source=[0.,0.,0.],inertia_basis=(
                         'thin spherical shell approximation; real standard 40mm/2.7g ball' if name=='table_tennis_ball'
+                        else 'FIP standard midpoint size/mass; rigid thin shell approximation; HEAD PADEL PRO reference identity, no scan' if name=='padel_ball'
                         else 'uniform solid sphere benchmark prior' if name=='rubber_ball'
                         else 'thin shell benchmark prior; rigid, no deformation or pressure dynamics'))
     if name=='small_cylinder':

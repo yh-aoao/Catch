@@ -245,7 +245,8 @@ def evaluate(config,adapters,student,output,tasks=None,viewer=False):
     for task in tasks or TASKS:
         ti=TASKS.index(task);cfg=config['tasks'][task];objects={}
         for oi,obj in enumerate(cfg['objects']):
-            count=config['eval_episodes']//len(cfg['objects'])+int(oi<config['eval_episodes']%len(cfg['objects']))
+            count=config.get('eval_episodes_per_object')
+            if count is None:count=config['eval_episodes']//len(cfg['objects'])+int(oi<config['eval_episodes']%len(cfg['objects']))
             if count<1:raise ValueError('Evaluation episodes must cover every target')
             n=1 if viewer else min(config.get('eval_num_envs',4),count)
             pool=None;rows=[]
@@ -428,11 +429,16 @@ def main():
     p.add_argument('--basket-release-training',action='store_true',help='Fresh experiment: 2 successful teacher + 2 ordinary Basket episodes; release-window precision')
     p.add_argument('--basket-success-metric',choices=['strict','hit'],help='Basket evaluation metric for a fresh run or standalone eval; hit removes stopped-release requirement')
     p.add_argument('--eval-num-envs',type=int,help='Parallel environments per object during evaluation')
+    p.add_argument('--episodes-per-object',type=int,help='Standalone eval only: exact episode count for every task/object; mutually exclusive with --episodes')
     p.add_argument('--check-steps',type=int,default=2)
     p.add_argument('--viewer',action='store_true',help='Open a passive MuJoCo viewer during student evaluation')
     p.add_argument('--tasks',nargs='+',choices=TASKS,help='Evaluation only: select tasks to view/test')
     args=p.parse_args()
     args.output=args.output.expanduser().resolve()
+    if args.episodes_per_object is not None:
+        if args.command!='eval':p.error('--episodes-per-object is standalone eval only')
+        if args.episodes_per_object<1:p.error('--episodes-per-object must be positive')
+        if args.episodes is not None:p.error('Choose --episodes or --episodes-per-object')
     if args.basket_success_metric and args.command not in ('train','eval'):p.error('--basket-success-metric is train/eval only')
     if args.eval_num_envs is not None and args.eval_num_envs<1:p.error('--eval-num-envs must be positive')
     if (args.viewer or args.tasks) and args.command!='eval':p.error('--viewer and --tasks are evaluation only')
@@ -489,6 +495,9 @@ def main():
         config.pop('render_devices',None);config.pop('render_task_devices',None)
     config['device']=args.device or ('cpu' if args.command=='check' else config['device'])
     if args.eval_num_envs is not None:config['eval_num_envs']=args.eval_num_envs
+    if args.command=='eval':
+        config.pop('eval_episodes_per_object',None)
+        if args.episodes_per_object is not None:config['eval_episodes_per_object']=args.episodes_per_object
     if args.basket_success_metric:
         metric='basket_region_hit' if args.basket_success_metric=='hit' else 'safe_basket_success'
         if args.resume and config['tasks']['basket']['success_metric']!=metric:p.error('Changing the training evaluation metric requires a new run')

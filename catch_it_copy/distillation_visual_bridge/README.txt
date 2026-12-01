@@ -370,3 +370,10 @@ python -m distillation_visual_bridge.run train \
   --skip-teacher-baseline
 These are initial experimental settings; success-rate improvement is not yet
 validated by a full training run.
+
+2026-12-01 standalone ablation evaluation:
+--episodes-per-object N evaluates exactly N episodes for EACH object of EACH selected task.
+It is eval-only and mutually exclusive with --episodes (which remains a per-task total).
+Example: 3 evaluation seeds x 100/object -> 300/object; 5+7+5+1=18 objects -> 5400 episodes/model.
+--eval-num-envs selects parallel environments within the currently evaluated object; objects/tasks are evaluated sequentially.
+The option does not change training evaluation defaults or resume contracts. Config and seeds are recorded in evaluation_audit.json.

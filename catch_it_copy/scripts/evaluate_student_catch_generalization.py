@@ -19,6 +19,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint',type=Path,required=True)
     p.add_argument('--tasks',nargs='+',choices=list(TARGETS),default=list(TARGETS))
+    p.add_argument('--objects',nargs='+',help='Target subset; requires exactly one task')
     p.add_argument('--seeds',nargs='+',type=int,default=[51000,52000,53000,54000,55000])
     p.add_argument('--episodes-per-seed',type=int,default=100,help='Completed episodes per target per seed')
     p.add_argument('--instances',type=int,default=4,help='Parallel camera environments; targets and seeds run sequentially')
@@ -29,8 +30,12 @@ def main():
     p.add_argument('--output',type=Path)
     p.add_argument('--dry-run',action='store_true')
     a=p.parse_args()
-    if min(a.episodes_per_seed,a.instances)<1 or a.episodes_per_seed%a.instances or a.egl_device_id<0:p.error('Positive counts required; episodes-per-seed must be divisible by instances')
+    if min(a.episodes_per_seed,a.instances)<1 or a.egl_device_id<0:p.error('Episodes and instances must be positive; EGL device ID must be nonnegative')
     if len(set(a.seeds))!=len(a.seeds) or any(s<0 or s>2**31 for s in a.seeds) or len(set(a.tasks))!=len(a.tasks):p.error('Use distinct valid seeds and tasks')
+    targets=copy.deepcopy(TARGETS)
+    if a.objects:
+        if len(a.tasks)!=1 or len(set(a.objects))!=len(a.objects) or set(a.objects)-set(targets[a.tasks[0]]):p.error('--objects requires one task and distinct valid target names')
+        targets[a.tasks[0]]=a.objects
     for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ.setdefault(key,'1')
     os.environ['MUJOCO_GL']='egl';os.environ['MUJOCO_EGL_DEVICE_ID']=str(a.egl_device_id)
     import torch
@@ -46,24 +51,24 @@ def main():
     catalogs={'roll':ROOT/'ycb_objects/calibration_data/object_benchmark_generalization_real_v3.json',
               'bounce':ROOT/'ycb_objects/calibration_data/object_benchmark_bounce_tt_padel_reference_v1.json'}
     for task in a.tasks:
-        cfg=c['tasks'][task];cfg['objects']=TARGETS[task];cfg['env_factory']='scripts.student_generalization_factory:make_catch'
+        cfg=c['tasks'][task];cfg['objects']=targets[task];cfg['env_factory']='scripts.student_generalization_factory:make_catch'
         if task in catalogs:
             cfg['env_kwargs']['benchmark_catalog']=str(catalogs[task])
             mode=a.bounce_physics if task=='bounce' else a.physics
             cfg['env_kwargs']['benchmark_options']={'domain_randomization':'physical_dr_v1' if mode=='dr' else 'off'}
     # All learned weights and normalizers load strictly; only test identities/runtime differ.
     torch.set_num_threads(1);student=Student(c).to(a.device);student.load_state_dict(saved['student'],strict=True)
-    paths=[Path(__file__),ROOT/'scripts/student_generalization_factory.py']+list(catalogs.values())
+    paths=[Path(__file__).resolve(),ROOT/'scripts/student_generalization_factory.py']+list(catalogs.values())
     for folder in ('distillation_visual_bridge','distillation_visual_aux','distillation_four_task_future','ycb_objects','gym_dcmm'):
         paths.extend((ROOT/folder).rglob('*.py'))
-    hashes={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}
+    hashes={str(f.resolve().relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}
     request={'checkpoint':str(a.checkpoint.resolve()),'sha256':hashlib.sha256(a.checkpoint.read_bytes()).hexdigest(),
-             'iteration':saved.get('iteration'),'tasks':a.tasks,'targets':{t:TARGETS[t] for t in a.tasks},
+             'iteration':saved.get('iteration'),'tasks':a.tasks,'targets':{t:targets[t] for t in a.tasks},
              'seeds':a.seeds,'episodes_per_target_per_seed':a.episodes_per_seed,'instances':a.instances,
              'roll_physics':a.physics,'bounce_physics':a.bounce_physics,
              'throw_physics':'creation size/mass DR and original damping range',
              'source_sha256':hashes,'config':c}
-    total=sum(len(TARGETS[t]) for t in a.tasks)*len(a.seeds)*a.episodes_per_seed
+    total=sum(len(targets[t]) for t in a.tasks)*len(a.seeds)*a.episodes_per_seed
     print('Targets:',request['targets'],'counted episodes:',total,flush=True)
     if a.dry_run:return
     out=(a.output or ROOT/'evaluation_results'/datetime.now().strftime('student_catch_generalization_%Y%m%d_%H%M%S')).resolve()
@@ -77,7 +82,7 @@ def main():
         all_results.append(result)
     rows=[]
     for task in a.tasks:
-        for target in TARGETS[task]:
+        for target in targets[task]:
             items=[r[task]['objects'][target] for r in all_results]
             n=sum(v['episodes'] for v in items);k=sum(v['successes'] for v in items)
             rows.append(dict(task=task,target=target,successes=k,episodes=n,success_rate=k/n,

@@ -1,0 +1,2535 @@
+{
+  "basket_controller": "student",
+  "teacher_sha256": null,
+  "basket_seconds": 60.0,
+  "release_anywhere_mode": true,
+  "active_releases": 0,
+  "active_release_rate": 0.0,
+  "active_release_given_catch": 0.0,
+  "release_criteria": {
+    "horizontal_speed": 0.8,
+    "relative_horizontal_speed": 0.5,
+    "no_contact_seconds": 0.1,
+    "clearance_m": 0.01,
+    "separation_gain_m": 0.05
+  },
+  "checkpoint": "/home/isee/Catch/12-2/student_last.pth",
+  "checkpoint_sha256": "b7978bc1aa60fcd3582d28d7cad40311ab59950d195c6a481a1e35e00fe28631",
+  "iteration": 11714,
+  "seed": 20261202,
+  "catch_motion": "bounce",
+  "object": "tennis_ball",
+  "throw_randomization": null,
+  "diagnostic_forced_handoff": false,
+  "catch_only": false,
+  "basket_hidden": false,
+  "basket_after_catch": true,
+  "episodes": 36,
+  "stable_catches": 33,
+  "hits": 0,
+  "stable_catch_rate": 0.9166666666666666,
+  "end_to_end_hit_rate": 0.0,
+  "hit_given_catch": 0.0,
+  "notes": "Same MuJoCo model/data at handoff; original caught ball physics retained; GRU and previous action reset; external stable-hold task scheduler; no Basket holding/braking assistance.",
+  "records": [
+    {
+      "episode": 0,
+      "seed": 20261202,
+      "steps": 939,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 36.34299999997619,
+      "stable_catch": true,
+      "reset_state_sha256": "f046c4262ae71ab8302c4e293b33678b622720357e9eaffeb6d5a9d32326f5b4",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "db07ab905ecfd5cc89db31ac972b0fd00615b46ecd0b3e3dd296531b44a9b7ae",
+        "after": "db07ab905ecfd5cc89db31ac972b0fd00615b46ecd0b3e3dd296531b44a9b7ae",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.04000618990856464,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 1,
+      "seed": 20261203,
+      "steps": 573,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 21.72937500006375,
+      "stable_catch": true,
+      "reset_state_sha256": "f64e1784a762616190f063ca2435f705e5e7dc030550ae172800e953062d7085",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "81bfdf5dcb182c8deb16abe716b5d4e7eedc8955f06655a857195ee938b75463",
+        "after": "81bfdf5dcb182c8deb16abe716b5d4e7eedc8955f06655a857195ee938b75463",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 8,
+      "min_contact_relative_speed": 0.028720579273546883,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 2,
+      "seed": 20261204,
+      "steps": 463,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 17.055625000042927,
+      "stable_catch": true,
+      "reset_state_sha256": "0019310adb187dae0f4d360324a9edacdbd16e095f17ef447b6f39f2a27a0011",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 36,
+        "sim_time": 1.4399999999998818,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "c0ee221002c48519edc41483a239242721e5dfca766f8c666e6af1e6417f91f1",
+        "after": "c0ee221002c48519edc41483a239242721e5dfca766f8c666e6af1e6417f91f1",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": true,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 16,
+      "min_contact_relative_speed": 0.03409767161344009,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 3,
+      "seed": 20261205,
+      "steps": 486,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 18.28250000004708,
+      "stable_catch": true,
+      "reset_state_sha256": "e0ef0bc903bb65b0e8dfbd01b5f7c27b7a5cb8d4b3e34b14ec9afb0703616e49",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 28,
+        "sim_time": 1.1200000000000592,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "5f8f2ac1d491c9387c5a5646bf559f1b54b213604458735438cfdfe4f832908b",
+        "after": "5f8f2ac1d491c9387c5a5646bf559f1b54b213604458735438cfdfe4f832908b",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3200000000000002,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.09409172495766432,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 4,
+      "seed": 20261206,
+      "steps": 1033,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 39.779749999887535,
+      "stable_catch": true,
+      "reset_state_sha256": "2d9a48fd549b910a51def4fcac40a28e7df28f19a27cf4d0b8f9951e8d166407",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 38,
+        "sim_time": 1.5199999999998375,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "9fa1fab5d37856a5d0b9a35ad5a48e4f40df62f67236243b96d587dfde3e50f8",
+        "after": "9fa1fab5d37856a5d0b9a35ad5a48e4f40df62f67236243b96d587dfde3e50f8",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 97,
+          "name": "thumb_dip_",
+          "body": "thumb_dip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 17,
+      "min_contact_relative_speed": 0.004395490173843218,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 5,
+      "seed": 20261207,
+      "steps": 405,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 14.908000000031818,
+      "stable_catch": true,
+      "reset_state_sha256": "a62db804141f568775af01f0596652bc629c2c76acf7af011fd4130fb7fb0117",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 32,
+        "sim_time": 1.2799999999999705,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "ba13d830476fbc6d0d488d1a14cf3faa7e96dfb7926d9dadf317c375fd27863f",
+        "after": "ba13d830476fbc6d0d488d1a14cf3faa7e96dfb7926d9dadf317c375fd27863f",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999985806,
+      "catch_contact_steps": 13,
+      "min_contact_relative_speed": 0.025202081443957174,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 6,
+      "seed": 20261208,
+      "steps": 48,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 0.7286249999995962,
+      "stable_catch": true,
+      "reset_state_sha256": "53571d07e60e4c4a419962aea5fdee78069086ee8e85b388c8a29106c0985a79",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "7fcfb1ad12bccadb09a08ed54ba85aa16fc37719999c25c320265affb1e8ae6a",
+        "after": "7fcfb1ad12bccadb09a08ed54ba85aa16fc37719999c25c320265affb1e8ae6a",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.0467414291720714,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 7,
+      "seed": 20261209,
+      "steps": 315,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 11.439125000014615,
+      "stable_catch": true,
+      "reset_state_sha256": "16e182093b916ce36996f41cd143fd9201d17f94722bc74e598f97b2a1c60709",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "4866b985e29ab0c2cadc80d0de3ded889fe89799b29b4140aa40f99e7563d7d1",
+        "after": "4866b985e29ab0c2cadc80d0de3ded889fe89799b29b4140aa40f99e7563d7d1",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": true,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.02115248959225399,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 8,
+      "seed": 20261210,
+      "steps": 1061,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 40.89649999986113,
+      "stable_catch": true,
+      "reset_state_sha256": "bf1cd24d62c98b3fa2cbe30915616315afc0db9a0f6eefbedf9e428d87c0623a",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 38,
+        "sim_time": 1.5199999999998375,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "7d844a0d2437be4bcba77df96ffee8854d4d9edd7e473d1cd9b793304ca58799",
+        "after": "7d844a0d2437be4bcba77df96ffee8854d4d9edd7e473d1cd9b793304ca58799",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 97,
+          "name": "thumb_dip_",
+          "body": "thumb_dip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 16,
+      "min_contact_relative_speed": 0.00632156131195198,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 9,
+      "seed": 20261211,
+      "steps": 432,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 16.128500000036794,
+      "stable_catch": true,
+      "reset_state_sha256": "25278dbd8ffe6c3ed10df0bf620f41714dcb68633c06c80fdcba880e6c7183ee",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 28,
+        "sim_time": 1.1200000000000592,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "b54bb11abae43f5ad1edac8ca7c29f1cba142efd17fc1bd1f9c3dbe86290b2a9",
+        "after": "b54bb11abae43f5ad1edac8ca7c29f1cba142efd17fc1bd1f9c3dbe86290b2a9",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3200000000000002,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.04823170314271719,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 10,
+      "seed": 20261212,
+      "steps": 63,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": null,
+      "stable_catch": false,
+      "reset_state_sha256": "a49293dff8e9109f1d2e5aa907c1e6bdc796b7bf5d0c71bdd33c1567222e5895",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": null,
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": false,
+      "terminated": false,
+      "truncated": true,
+      "any_hand_contact": false,
+      "object_contacts": [],
+      "final_phase": "catch",
+      "max_stable_hold_seconds": 0.04000000000001336,
+      "catch_contact_steps": 1,
+      "min_contact_relative_speed": 0.27049796702281503,
+      "reason": "timeout"
+    },
+    {
+      "episode": 11,
+      "seed": 20261213,
+      "steps": 496,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 18.645625000049026,
+      "stable_catch": true,
+      "reset_state_sha256": "1434c4944bc26bc01c2a8245dd771d30630e1c85fdf04647830316e25a66e0df",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "3dcf930ed100a46db96e729a354fd82ce4b30e8aa3b5bbf7ab55712a48209605",
+        "after": "3dcf930ed100a46db96e729a354fd82ce4b30e8aa3b5bbf7ab55712a48209605",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 8,
+      "min_contact_relative_speed": 0.028673977181018807,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 12,
+      "seed": 20261214,
+      "steps": 145,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 4.5826249999978454,
+      "stable_catch": true,
+      "reset_state_sha256": "8f5b064778c6149aa67eeb5d6bfcc716171f476e4b72f99e018045d374ec3058",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "f5d03e97747c06e13931bc8d07f5160b12a4732869d08ecffa37c19c7aeda365",
+        "after": "f5d03e97747c06e13931bc8d07f5160b12a4732869d08ecffa37c19c7aeda365",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.032547000364650816,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 13,
+      "seed": 20261215,
+      "steps": 63,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": null,
+      "stable_catch": false,
+      "reset_state_sha256": "28ef19b4c4fd5f702504b99f0a449e42ed20f064b1e789b82a0d3638b247a4e3",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": null,
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": false,
+      "terminated": false,
+      "truncated": true,
+      "any_hand_contact": false,
+      "object_contacts": [],
+      "final_phase": "catch",
+      "max_stable_hold_seconds": 0.12000000000000444,
+      "catch_contact_steps": 8,
+      "min_contact_relative_speed": 0.12205683039945633,
+      "reason": "timeout"
+    },
+    {
+      "episode": 14,
+      "seed": 20261216,
+      "steps": 446,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 16.639875000039662,
+      "stable_catch": true,
+      "reset_state_sha256": "042002fc1356113be11eb6a198d44896f8563c515d4a89e50c9457e64af030d5",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "9d846ff948e04c49cbb49422f6dad94b5ee24e9c68e18d431c075674da05c2f3",
+        "after": "9d846ff948e04c49cbb49422f6dad94b5ee24e9c68e18d431c075674da05c2f3",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": true,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.035495220870540516,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 15,
+      "seed": 20261217,
+      "steps": 379,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 13.974750000026722,
+      "stable_catch": true,
+      "reset_state_sha256": "316db77b5c9f9ac6a30dc23f4c02593b2ef7719f070b18affb48f4ab0b2af7dd",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "3af9ff4ca06f2e5216830f569c85380ac406fc602441053f45ceb1d84f6feb31",
+        "after": "3af9ff4ca06f2e5216830f569c85380ac406fc602441053f45ceb1d84f6feb31",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.04524551600517586,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 16,
+      "seed": 20261218,
+      "steps": 315,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 11.396375000014624,
+      "stable_catch": true,
+      "reset_state_sha256": "42c21124345bfb85351e67a66f11e6f0ce5aac440c62ce7a50310153469c0b2a",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "73e0617133dcd421abc07b29528a396e01c6e8d1e883768f96ed5e585e289749",
+        "after": "73e0617133dcd421abc07b29528a396e01c6e8d1e883768f96ed5e585e289749",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.039508229974853246,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 17,
+      "seed": 20261219,
+      "steps": 521,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 19.521250000053847,
+      "stable_catch": true,
+      "reset_state_sha256": "ac3eb6a72a8091ae4791be066e70a015686ea5bd928bdb6d891f0cea568269b5",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 32,
+        "sim_time": 1.2799999999999705,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "1aee29a9db360117631b003925dc497edf2fada46c2fa8abeab074087909fcd9",
+        "after": "1aee29a9db360117631b003925dc497edf2fada46c2fa8abeab074087909fcd9",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999985806,
+      "catch_contact_steps": 11,
+      "min_contact_relative_speed": 0.03693545690549629,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 18,
+      "seed": 20261220,
+      "steps": 533,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 20.084000000056108,
+      "stable_catch": true,
+      "reset_state_sha256": "281665a2d351063e6c6904be523d00a326fef80d22c12074e882b78f34157c2c",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "9728c1791e5b50136299fde6e5dcaab1920cb5cd82b9717ceb43c6131bcd22ac",
+        "after": "9728c1791e5b50136299fde6e5dcaab1920cb5cd82b9717ceb43c6131bcd22ac",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.025238312267531923,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 19,
+      "seed": 20261221,
+      "steps": 836,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 32.27687500007327,
+      "stable_catch": true,
+      "reset_state_sha256": "622db62150c60105129b1c97950b00dbe7301309ee82957fad70ab4be4a8b66d",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "0e357fd1d0b1534a5612e30ce87b1d2e9e6526f36d73e05589f2bb77a975adce",
+        "after": "0e357fd1d0b1534a5612e30ce87b1d2e9e6526f36d73e05589f2bb77a975adce",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.016067345942974407,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 20,
+      "seed": 20261222,
+      "steps": 42,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 0.46274999999974353,
+      "stable_catch": true,
+      "reset_state_sha256": "f124aef3311927b17e1631ead3026056749fb7a095dbb4c19fc1879ec8d8ffb1",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "d01b9c10da71a44ecc4ff540ac31ab3e864428c4549f7702f85932c8252a6e70",
+        "after": "d01b9c10da71a44ecc4ff540ac31ab3e864428c4549f7702f85932c8252a6e70",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.04723263524900557,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 21,
+      "seed": 20261223,
+      "steps": 63,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": null,
+      "stable_catch": false,
+      "reset_state_sha256": "896a165e784bd9d0cc1da23067093fcae900ffc2097aa4ca7b3a9cdec581cec6",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": null,
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": false,
+      "terminated": false,
+      "truncated": true,
+      "any_hand_contact": false,
+      "object_contacts": [],
+      "final_phase": "catch",
+      "max_stable_hold_seconds": 0.04000000000001325,
+      "catch_contact_steps": 4,
+      "min_contact_relative_speed": 0.2823006466816669,
+      "reason": "timeout"
+    },
+    {
+      "episode": 22,
+      "seed": 20261224,
+      "steps": 577,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 21.66437500006472,
+      "stable_catch": true,
+      "reset_state_sha256": "8fb1a33ac1b9628835ef60522910fdbe01fd1f77cc116f9ba9e144b7142866ce",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 35,
+        "sim_time": 1.399999999999904,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "ea8d0e5b4a3b5ce51a0a2c2814103d8b171053dde543c41529a7de65bb70495d",
+        "after": "ea8d0e5b4a3b5ce51a0a2c2814103d8b171053dde543c41529a7de65bb70495d",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 14,
+      "min_contact_relative_speed": 0.03458780728784622,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 23,
+      "seed": 20261225,
+      "steps": 688,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 26.305000000085812,
+      "stable_catch": true,
+      "reset_state_sha256": "2146e4762d3c92c1df93183e05ed57c6cd75914445414a473a3bd24909af3f66",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "782a631699dae5673f2aec39a443c4e2e67c779c6c52dd42b7b0a48d5168d547",
+        "after": "782a631699dae5673f2aec39a443c4e2e67c779c6c52dd42b7b0a48d5168d547",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.06031586547931078,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 24,
+      "seed": 20261226,
+      "steps": 179,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 5.988124999994641,
+      "stable_catch": true,
+      "reset_state_sha256": "0cdc3ff8c60a78893ff669a8a70aa45decd1304f9f05b506205e1458fb9e0fb4",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "1f860a91f78b4c40b510991e03047ad5c7d6941687226a07f491832a40218e31",
+        "after": "1f860a91f78b4c40b510991e03047ad5c7d6941687226a07f491832a40218e31",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 75,
+          "name": "fingertip_",
+          "body": "fingertip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        },
+        {
+          "id": 91,
+          "name": "fingertip_3_",
+          "body": "fingertip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 8,
+      "min_contact_relative_speed": 0.027800916738064348,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 25,
+      "seed": 20261227,
+      "steps": 518,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 19.39750000005347,
+      "stable_catch": true,
+      "reset_state_sha256": "61394f49888263ad43322a9d25cf75f9f7685cab18c42b85c33701851a52e2a5",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 33,
+        "sim_time": 1.3199999999999483,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "5864c4cd589781a34b929ac158bd11b2d8be68f475cc470428db07744bfb5410",
+        "after": "5864c4cd589781a34b929ac158bd11b2d8be68f475cc470428db07744bfb5410",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 10,
+      "min_contact_relative_speed": 0.018107637114920486,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 26,
+      "seed": 20261228,
+      "steps": 1126,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 43.74162499979939,
+      "stable_catch": true,
+      "reset_state_sha256": "44584ccfdb60202876e57f3f6737bc0ed1d87c3b7e6f0030f571eb3f6984013f",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 32,
+        "sim_time": 1.2799999999999705,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "66100e5f4dd4d472690421f83572fd1f32a3fa986d08efaa2311443634b88457",
+        "after": "66100e5f4dd4d472690421f83572fd1f32a3fa986d08efaa2311443634b88457",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999985806,
+      "catch_contact_steps": 11,
+      "min_contact_relative_speed": 0.017933844454590762,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 27,
+      "seed": 20261229,
+      "steps": 721,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 27.333500000092215,
+      "stable_catch": true,
+      "reset_state_sha256": "ec346ebccc777dab88b8442c3c463f597987d3ced90d6fd9df4ff1fd055d8ab2",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 37,
+        "sim_time": 1.4799999999998597,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "b97688947f6572f68f8bb2271618035c419291ca2c237f8afba3ce3d63f1b452",
+        "after": "b97688947f6572f68f8bb2271618035c419291ca2c237f8afba3ce3d63f1b452",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": true,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 14,
+      "min_contact_relative_speed": 0.01834647270990392,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 28,
+      "seed": 20261230,
+      "steps": 527,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 19.801875000054974,
+      "stable_catch": true,
+      "reset_state_sha256": "1c6b3b8feca08c169d399c7800f642f7c670972b72e3746e4cfd64fb08bb1091",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 31,
+        "sim_time": 1.2399999999999927,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "9add7faafe2f9dadd2dcba226117b1fbb1c623bf1121e9a89e2753627f86ed33",
+        "after": "9add7faafe2f9dadd2dcba226117b1fbb1c623bf1121e9a89e2753627f86ed33",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 79,
+          "name": "pip_2_",
+          "body": "pip_2"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999998936,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.03842470398486241,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 29,
+      "seed": 20261231,
+      "steps": 576,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 21.395000000064712,
+      "stable_catch": true,
+      "reset_state_sha256": "25a9a4865e050507662995014ec55a5d1d21cd271d69d04a536a35ae86662c35",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 41,
+        "sim_time": 1.639999999999771,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "d1be5f825f8ac70f1864f0f0ee8c11f85979c1ce7f2a1f85005793e115e1a74d",
+        "after": "d1be5f825f8ac70f1864f0f0ee8c11f85979c1ce7f2a1f85005793e115e1a74d",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 79,
+          "name": "pip_2_",
+          "body": "pip_2"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 14,
+      "min_contact_relative_speed": 0.004665994494228372,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 30,
+      "seed": 20261232,
+      "steps": 484,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 18.197375000046886,
+      "stable_catch": true,
+      "reset_state_sha256": "62573ceaf4ee1f62b83c66a57fb7334ed7c89b46fd0abf55a40a192c66a91adc",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 29,
+        "sim_time": 1.160000000000037,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "27a329c150bbb57b1331204b6caff647b1612202554824d9c776eebc277b0436",
+        "after": "27a329c150bbb57b1331204b6caff647b1612202554824d9c776eebc277b0436",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 87,
+          "name": "pip_3_",
+          "body": "pip_3"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999996465,
+      "catch_contact_steps": 8,
+      "min_contact_relative_speed": 0.0119456541785805,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 31,
+      "seed": 20261233,
+      "steps": 69,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 1.4357500000005468,
+      "stable_catch": true,
+      "reset_state_sha256": "f54bc0cc0ac38b5c36366a682afaac3b8d704cd373a5af5a03abeb313fb54c15",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 33,
+        "sim_time": 1.3199999999999483,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "bf57335e953d103b699080012219c35039a299a7746fac1896d9b11d4d475c90",
+        "after": "bf57335e953d103b699080012219c35039a299a7746fac1896d9b11d4d475c90",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 12,
+      "min_contact_relative_speed": 0.014229197936340912,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 32,
+      "seed": 20261234,
+      "steps": 529,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 19.876375000055543,
+      "stable_catch": true,
+      "reset_state_sha256": "9d50d6785ce04a860e7fa1368726578c942d264d5e7177979cae26c43d5992a0",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 32,
+        "sim_time": 1.2799999999999705,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "01be6f359918d68799fe2b30d4ea8498d40dba97f578799a971ab858491d4def",
+        "after": "01be6f359918d68799fe2b30d4ea8498d40dba97f578799a971ab858491d4def",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999985806,
+      "catch_contact_steps": 11,
+      "min_contact_relative_speed": 0.033605654399471836,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 33,
+      "seed": 20261235,
+      "steps": 164,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 5.3407499999960795,
+      "stable_catch": true,
+      "reset_state_sha256": "ce6e2909f20b4971307e0dc7c44b120ae7a28052be8cbc618da3966fd850fe94",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 30,
+        "sim_time": 1.2000000000000148,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "a63106e84dc13c54291db01f47184bd17afceffd9a66a30f04571dfa6a823cc1",
+        "after": "a63106e84dc13c54291db01f47184bd17afceffd9a66a30f04571dfa6a823cc1",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 71,
+          "name": "pip_",
+          "body": "pip"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 89,
+          "name": "dip_3_",
+          "body": "dip_3"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999999291,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.029302497320886096,
+      "reason": "ball_on_floor"
+    },
+    {
+      "episode": 34,
+      "seed": 20261236,
+      "steps": 605,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 22.84300000006992,
+      "stable_catch": true,
+      "reset_state_sha256": "0b39a4a60af8f7e54540ee4c228258efcd45696e8c530c232108b6a9d5e868a7",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 33,
+        "sim_time": 1.3199999999999483,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "64842224f3e8029b0fc57e968c0af64bfa802a8fb32faf78c255ea63a79ae2ea",
+        "after": "64842224f3e8029b0fc57e968c0af64bfa802a8fb32faf78c255ea63a79ae2ea",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        },
+        {
+          "id": 83,
+          "name": "fingertip_2_",
+          "body": "fingertip_2"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.31999999999982265,
+      "catch_contact_steps": 12,
+      "min_contact_relative_speed": 0.02485514441041919,
+      "reason": "arm_self_collision"
+    },
+    {
+      "episode": 35,
+      "seed": 20261237,
+      "steps": 534,
+      "max_chain_steps": 1573,
+      "basket_elapsed_seconds": 20.10300000005641,
+      "stable_catch": true,
+      "reset_state_sha256": "45f28b79ede66e33ea4892ef567998877e7980a11048a6ed268436c600d73ba7",
+      "release_anywhere": false,
+      "release_anywhere_details": null,
+      "handoff": {
+        "step": 31,
+        "sim_time": 1.2399999999999927,
+        "basket_appeared": true,
+        "physics_preserved": true,
+        "before": "8fdb8e81ecc3e67e674308c243081d83fdc1b82cf8fd5841007a367154e9ad1b",
+        "after": "8fdb8e81ecc3e67e674308c243081d83fdc1b82cf8fd5841007a367154e9ad1b",
+        "catch_hand_controller": "BoundedHandPID",
+        "basket_hand_controller": "PID",
+        "ball_mass": 0.054668935589636924,
+        "ball_radius": 0.03292435339259986,
+        "policy_seconds": 0.04,
+        "physics_timestep": 0.000125,
+        "basket_physics_ticks": 320
+      },
+      "native_bounce_hold_reached": false,
+      "bounce_physics": {
+        "profile": "tennis_ball",
+        "mass": 0.054668935589636924,
+        "radius": 0.03292435339259986,
+        "launch_profile": "physical_v2_default",
+        "inertia_factor": 0.55,
+        "damping_ratio": 0.10162932521817966,
+        "time_constant": 0.008,
+        "sliding_friction": 0.44202020237678935,
+        "torsional_friction": 0.005,
+        "material_status": "simulation_prior/simulation_prior",
+        "surface_id": "generic_dry_rigid_floor_literature_approx_v1"
+      },
+      "hit": false,
+      "reached_throw_phase": false,
+      "purposeful_launch": false,
+      "legacy_catch_success": null,
+      "terminated": true,
+      "truncated": false,
+      "any_hand_contact": true,
+      "object_contacts": [
+        {
+          "id": 67,
+          "name": null,
+          "body": "link6"
+        },
+        {
+          "id": 73,
+          "name": "dip_",
+          "body": "dip"
+        }
+      ],
+      "final_phase": "basket",
+      "max_stable_hold_seconds": 0.3199999999998936,
+      "catch_contact_steps": 9,
+      "min_contact_relative_speed": 0.03338090929506215,
+      "reason": "ball_on_floor"
+    }
+  ]
+}

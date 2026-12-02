@@ -113,3 +113,14 @@ python -m catch_then_basket.compare \
 ```
 
 三条分支依次运行；每条分支的日志和summary保存在子目录。总汇总 comparison.json 包含 matched_catches、active_releases、active_release_given_matched_catch、student_teacher_matrix 和未匹配回合。可用 --viewer 观察；--summarize-only --output 目录 仅重做汇总。需新输出目录。只执行语法检查与11项纯指标/配对逻辑测试，未运行实际模型对照。
+
+
+### Roll → Basket with table removal
+`bridge_run --catch-motion roll --object tennis_ball --basket-after-catch
+--release-anywhere` uses the checkpoint native Roll environment. Require the shared
+0.3-second stable hand hold and no object/table contact throughout that interval.
+At handoff hide all table-body geometry and disable its collision, then reveal
+the hoop. Preserve robot/ball state, mass, friction, model and data. Restore the
+table at the next episode. This is a scene-removal diagnostic, not a real-world
+robot maneuver. Per-episode `handoff.table_removed` records the intervention.
+Actual simulator validation is to be run by the user.

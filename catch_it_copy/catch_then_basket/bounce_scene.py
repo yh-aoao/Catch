@@ -1,4 +1,4 @@
-"""Build the checkpoint's native Bounce environment, adding only the fixed hoop."""
+"""Build the checkpoint native Bounce/Roll environment, adding only the fixed hoop."""
 import copy
 import xml.etree.ElementTree as ET
 from types import MethodType
@@ -7,14 +7,16 @@ import mujoco
 from .environment import CatchThenBasketEnv, StableHold
 
 
-def make_bounce_scene(config, object_name, basket):
+def make_bounce_scene(config, object_name, basket, motion="bounce"):
+    if motion not in ("bounce", "roll"):raise ValueError("Unsupported native catch motion")
     if object_name != 'tennis_ball':
-        raise ValueError('Bounce→Basket supports tennis_ball exclusively')
+        raise ValueError('Native Catch→Basket supports tennis_ball exclusively')
     from distillation_visual_bridge.factories import make_catch
-    options=dict(config['env_kwargs'],**config['tasks']['bounce']['env_kwargs'])
-    options.update(task='Catching',object_motion='bounce',viewer=False,render_mode=None,
+    options=dict(config['env_kwargs'],**config['tasks'][motion]['env_kwargs'])
+    options.update(task='Catching',object_motion=motion,viewer=False,render_mode=None,
                    render_per_step=False,imshow_cam=False,
                    test_object='ycb:tennis_ball',bounce_ball_mode='fixed',bounce_ball_weights=None)
+    options.update({motion+'_ball_mode':'fixed',motion+'_ball_weights':None})
     wrapped=make_catch(**options)
     env=wrapped.unwrapped
     env.render=lambda:np.empty(0,np.float32)

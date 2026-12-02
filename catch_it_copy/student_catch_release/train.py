@@ -98,11 +98,14 @@ def main():
         arrays,meta=load_episode(path)
         if meta['teacher_sha256']!=config['tasks']['basket']['sha256']:raise ValueError('Wrong label teacher: '+str(path))
         if meta['vision']!=config['vision'] or meta['model']!=config['model']:raise ValueError('Incompatible visual/model contract: '+str(path))
-        if meta.get('object')!='tennis_ball' or meta.get('label_teacher_head')!='throw':raise ValueError('Expected tennis-ball throw-head labels')
-        success=bool(meta.get('release_anywhere'))
+        if meta.get('object')!='tennis_ball' or meta.get('label_teacher_head') not in ('throw','auto'):raise ValueError('Expected tennis-ball auto/throw teacher labels')
+        success=bool(meta.get('release_anywhere') or meta.get('hit'))
         if not success and not (a.include_student_failures and meta.get('executing_controller')=='student'):continue
-        manifest.append(dict(path=str(path),sha256=digest(path),group=group_id(meta),frames=len(arrays['time']),success=success,controller=meta['executing_controller']))
+        manifest.append(dict(path=str(path),sha256=digest(path),group=group_id(meta),frames=len(arrays['time']),success=success,controller=meta['executing_controller'],label_teacher_head=meta['label_teacher_head']))
     if not manifest:raise ValueError('No usable demonstrations after filtering')
+    label_modes=sorted({item['label_teacher_head'] for item in manifest})
+    if len(label_modes)>1:raise ValueError('Do not mix forced-throw and full-auto demonstrations in this run')
+    print('Teacher label routing:',label_modes[0],flush=True)
     train_indices,val_indices=split_groups([e['group'] for e in manifest],a.seed,a.validation_fraction)
     data_hash=hashlib.sha256(json.dumps(sorted((e['sha256'],e['group']) for e in manifest)).encode()).hexdigest()
     contract=dict(initial_sha256=init_hash,dataset_sha256=data_hash,learning_rate=a.learning_rate,

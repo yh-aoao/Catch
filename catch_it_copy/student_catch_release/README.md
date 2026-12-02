@@ -61,3 +61,21 @@ python -m catch_then_basket.bridge_run \
 再训练时 `--datasets 第一轮目录 第二轮目录 --include-student-failures`，使用新输出目录、以第一轮 student_best.pth 为 init-checkpoint。仍只更新Basket head。不要将教师失败轨迹混入成功示范。后续若动作头专项训练不足，再考虑有原任务回放保护的共享GRU微调；本版本未解冻共享模块。
 
 仅完成语法与纯数据/指标/分组测试；未执行真实采集、模型训练、模型推理或仿真。
+
+## Full native Basket teacher (carry/navigation + throw)
+
+Collection now defaults to `--teacher-mode auto` and a 60-second Basket limit.
+It executes the complete native Bridge teacher/environment, including readiness
+routing and premature-release failures. No `release-anywhere` override is used.
+Labels use the SAME phase routing as the executing teacher; the student still
+receives only vision/proprioception/previous action/Basket task instruction.
+Keep entire successful hoop-hit episodes, including movement, not just release
+frames. Phase metadata balances total carry and throw frame weight in training.
+It supervises the existing single Basket action head; no new student heads.
+Failed teacher attempts remain in summaries but are excluded from demonstrations.
+If zero hit demonstrations are collected, stop and diagnose teacher performance
+from real catches; never silently replace with forced-throw data. Dataset modes
+cannot be mixed within one specialization run. `--teacher-mode throw` explicitly
+selects the previous release-anywhere forced-throw collection behavior.
+Use a NEW dataset/output directory when switching modes. This collection changes
+the default, so old scripts that require forced throw must pass it explicitly.

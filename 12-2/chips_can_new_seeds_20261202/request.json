@@ -1,0 +1,791 @@
+{
+  "checkpoint": "/home/isee/Catch/12-2/student_last.pth",
+  "sha256": "b7978bc1aa60fcd3582d28d7cad40311ab59950d195c6a481a1e35e00fe28631",
+  "iteration": 11714,
+  "tasks": [
+    "roll"
+  ],
+  "targets": {
+    "roll": [
+      "chips_can"
+    ]
+  },
+  "seeds": [
+    61000,
+    62000,
+    63000
+  ],
+  "episodes_per_target_per_seed": 20,
+  "instances": 4,
+  "roll_physics": "dr",
+  "bounce_physics": "fixed",
+  "throw_physics": "creation size/mass DR and original damping range",
+  "source_sha256": {
+    "scripts/evaluate_student_catch_generalization.py": "a59f43f03e1d443ee7884b8b263b7ac16a3e9918a0be1245bae8719011bd436f",
+    "scripts/student_generalization_factory.py": "8fe3473c1fc493c2cb525c5fa441764d33c32f84790dda74f5f9ba31ad79f65a",
+    "ycb_objects/calibration_data/object_benchmark_generalization_real_v3.json": "7e9aca13fc4274b746f3750e93e23670ff7ea724b01646fc140d1828a66d4d5c",
+    "ycb_objects/calibration_data/object_benchmark_bounce_tt_padel_reference_v1.json": "edfc5127016e34ea8fc1b67f52b94bd109205fe0b887dd106a22311e8c36d0a6",
+    "distillation_visual_bridge/test_sampling.py": "3767c6350a59f82a9d36f4ac6e48e65e0b6b541bd7d50c25209416e6db32b9fc",
+    "distillation_visual_bridge/test_device.py": "3b9bde3078294cbf229e771720bc4ac7030736cdd66ad260e0f5f48b376b361a",
+    "distillation_visual_bridge/test_ablation.py": "3d5447e404cc3882cd1d0c8b023ac840775a551f33ca6228070e14fbb58cb1dd",
+    "distillation_visual_bridge/core.py": "73a37c6506bfcfe02b68d0bfb9b4a3db84a18ec3abed02692a9bf8c70e2168be",
+    "distillation_visual_bridge/release_replay.py": "1f9f78b99f0b0164ccac15d424803405c752344b36d4b889c7b8ee739995cca2",
+    "distillation_visual_bridge/audit_basket.py": "20f707392fa2e2f63a7c3ad1e6bfa35b7210da9a632b40771d41df2be1e10766",
+    "distillation_visual_bridge/run.py": "ec58674a4560fd2c55077acbe7267689cd08a35c62ad908803a17c12f4e60d5f",
+    "distillation_visual_bridge/benchmark.py": "e1ee13d543ee66d1435fdf153d16bf5cc64dcde3ffefb44bcad70c177fe0336f",
+    "distillation_visual_bridge/environments.py": "9948d5598f2b6a8d8a5fc03097575bdef71cefff608869b7e93804df123bccb6",
+    "distillation_visual_bridge/test_carry_repair.py": "99f862aaf17c0e82ee10d8cd743d873f5e216f7c6f09ed00279cb0fb7c8f239e",
+    "distillation_visual_bridge/prepare_config.py": "c9cf9ef64d560112ef2eced3aaca96b4b5f262465da1a9f8920f5dd0fb1febd1",
+    "distillation_visual_bridge/teachers.py": "8c9e21e7a838edc1956c4b0ddc103ba4c9ab4c42bbecfb8cd53eacb84162e138",
+    "distillation_visual_bridge/factories.py": "79effd60f5c795af0c551b490ea1b9530a7f97ab9d1fcbb1084de2b22d644df5",
+    "distillation_visual_bridge/test_diagnose_control.py": "d6c46122e1371f7d931c96c7a2ff8c4a424d581bf96f0250ee9707cea51b8a10",
+    "distillation_visual_bridge/test_basket_audit.py": "26f82ea9d12d8738d228695778dd017599b0d1300783606eeac1afa392b2a2a8",
+    "distillation_visual_bridge/test_benchmark.py": "3d81944e5db171d013c560547da4d0d901306b037c85aa604d989b6d453b3251",
+    "distillation_visual_bridge/runtime.py": "d2f33b83ee0a47a46ed748bdba415e81818d95b05c0db07a882a4fbd8d9fd3b8",
+    "distillation_visual_bridge/diagnose_control.py": "736fb6b857b12486aa656f27e34ec8fe0fa76f9f298c8c8667b1d81d8109ccbf",
+    "distillation_visual_bridge/test_bridge.py": "f833c28aa07367bf0983311fba2eeea0a566a1317f865deff31034f97e1b768e",
+    "distillation_visual_bridge/test_resources.py": "a5b2034b96442e51748bcc96447255d2675a05695989b9703318b1cf71913ae4",
+    "distillation_visual_bridge/test_release_replay.py": "784a62f0252054d45a4cfa491b77014f38c79ca9bdb4243a769ec82c0d72bee4",
+    "distillation_visual_bridge/test_hit_metric.py": "fd2d68c90215c35afc26f7bd18a5f766057a1898f91a6797953f781abcba4070",
+    "distillation_visual_bridge/__init__.py": "dcbc8a742cc373990e7826b7ebac0fc2847f5c6b48e00080af23fc343d6ba592",
+    "distillation_visual_bridge/test_runtime.py": "cf883950a1cf55238e0be29668d01747408a5527f18dbcbd65345c5eda74ae8c",
+    "distillation_visual_bridge/test_throw_repair.py": "bc5fb4895dda7b4297d11d3934eb84ba6eb48b11353aa462bc733df174d51243",
+    "distillation_visual_aux/core.py": "5cf7116784f286b56bc78d4933aa4b0d39b511338512982c0cdb17a663544540",
+    "distillation_visual_aux/run.py": "8b96d4c7c1bdf86e270efbc9233df8d3c6103aeb6e487f762d8af05ddc138698",
+    "distillation_visual_aux/environments.py": "ae548332a6e28eb6360b48e4ed525702d6ccb4d8c07f7f68c2150fc091d0515a",
+    "distillation_visual_aux/__init__.py": "8140667e0ce56ab62c1a726564eeae4d5ecd7e2c5733667c7f89649b5dd87657",
+    "distillation_visual_aux/tests/test_auxiliary.py": "d17108c6db58089da0c15755393c36d14dea3272e5fe54acf7d35ca3cd89aa9c",
+    "distillation_four_task_future/test_four_task.py": "63b451c3d9382728c2056df6b0284f47c0c5d5e052ee10c2a535069c70e07ef1",
+    "distillation_four_task_future/core.py": "6849bd8368a0190acc186c13b995815bf6335e72293e85bccfa4ac1ae9815273",
+    "distillation_four_task_future/run.py": "9add86e9a7f7b27c90bb02c483b522d9099af168cb99058d18a0cb7a506c782e",
+    "distillation_four_task_future/environments.py": "aaf340c7cde90f25b7c77567395a53870b02b524effc754a6fcadd124940d722",
+    "distillation_four_task_future/teachers.py": "2e85307702f8863a9e18fa2940b0e682df70ab6dd71718ffe909710a314f5d2d",
+    "distillation_four_task_future/__init__.py": "dcbc8a742cc373990e7826b7ebac0fc2847f5c6b48e00080af23fc343d6ba592",
+    "ycb_objects/download_coke_can.py": "fd699dd4625e63031e3e4a266dd01498136b2f6e51c1ce696f625ab3481156e8",
+    "ycb_objects/unseen_motion.py": "56008701ea06972b7b4fc47c81dacf26da63ae576d5943a0a5b52313c44fe602",
+    "ycb_objects/bounce_pretrain_validation.py": "806933efd80d6dab1af3cbd8e3a7a1558ace813faa3e8e95a1917adeb62a43cc",
+    "ycb_objects/roll_physics_validation.py": "0c8c84161221e42c8fa48912fcd63379ab514f199d9ace71962cea05ca19ee26",
+    "ycb_objects/throw_generalization.py": "be31768e3831353ce36e09f222740dba5d1defb02749da80ad289cc629ebd236",
+    "ycb_objects/roll_probe.py": "3368bcdc49af3e72f7d9f8970cdddb0fbdc5aebc561dfe2668529c8cf4e269ea",
+    "ycb_objects/literature_materials.py": "24aad4cdd6b1403ec7d339ff6ca00b371379d9abb0e024162cb255c59881e5e1",
+    "ycb_objects/bounce_viewer_replay.py": "0e036730bb8761246dd5108b3859d3a6865abc95c31c62496c33b111117c2fc4",
+    "ycb_objects/bounce_stability.py": "738530cc015ceee9ad469c6aafbfe999f133e593a51fd94ed66f6266587c1b38",
+    "ycb_objects/loader.py": "e621955932e2d55d7325c533f4b4e7eb5f3fcef8c263505d3a8965045302211f",
+    "ycb_objects/generalization_probe.py": "bb932cbc01c7dfa65d99f4edb0473d17fe25d7692a5c7617f555bc491befb4fa",
+    "ycb_objects/bounce_grasp_validation.py": "dac438019dc3bcf302ed4f2702ab55325358b2983ecc52f22996f17393c74ba0",
+    "ycb_objects/download.py": "66eb3854d408b7715326c71279ce364589876fc9102844b4fc561fbc2c078d20",
+    "ycb_objects/benchmark_randomization.py": "1358a6d670ed566ad673a8c26d8100437744dc453e81d5a3d100b493769a049b",
+    "ycb_objects/calibration.py": "b8d340d96aa08cfdc4463c9463252732956b212c326c138e7660455dbfa52bb1",
+    "ycb_objects/episode_randomization.py": "f3ea2cb0fee3838c36bdd18f3a9d8ea2adff858a6b2534290f6347f7a8bffa50",
+    "ycb_objects/evaluate_trained_balls.py": "0e1264a2b27d116c4f54cd1dfea2b4f672693008b3ae12bae4950cf2be5131b6",
+    "ycb_objects/roll_policy_probe.py": "b21b3786a66489cb5713b8dc05ea029b90ad4d85eb630aafceadba00e23c0dc4",
+    "ycb_objects/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ycb_objects/benchmark_geometry.py": "374ac413969de1c14601bf27ba5a040e5029c243c22c79ac85f87a97fba7aaca",
+    "ycb_objects/throw_unseen.py": "7235ae0b98be987d1cedb6f5308b9cac77a9bb38f0ee2ede5ba636bd2bc4fc8a",
+    "ycb_objects/materials.py": "0a82e7c69ee062358d7b38581f90229bb823a568f8cb20a2ddcaf11cb9cd6edf",
+    "ycb_objects/audit.py": "03b071bbe35595f26b6772f02b6ac7c320bd9586637c0d19c2467d079a728e35",
+    "ycb_objects/viewer.py": "587c2a0861680fa89f0e5067191a03234c9b64b368887af1892ef7daba5dc7ac",
+    "ycb_objects/download_chips_can.py": "1fda8c216ef40ad49073d4ae38cbff5e69812cacc7739ea0f65439d1d21346bb",
+    "gym_dcmm/__init__.py": "0930c89eaa5ee54dfb84bee51e5c59a6a150008189dae0a4373810a662b0c456",
+    "gym_dcmm/utils/basket_teacher.py": "960cfaf9acd2deb7706870391d3cfc665efbbcdaeb048e3b00220582612ea39e",
+    "gym_dcmm/utils/basket_transfer.py": "3026d28fbed4bbe0201524c6359ebec2c0bd89d72500f25e7c0c32b08d457d40",
+    "gym_dcmm/utils/basket_diagnostics.py": "2aa801c02b53b7eee5ae02b4b46a89a9918fc4475df2f1e89a7f6d2e277df7ef",
+    "gym_dcmm/utils/roll_waiting_b66666c.py": "1502f518a5d849150a090b02c74fde2d73cbe1cf8cae07e4d8bcbd73f89870a2",
+    "gym_dcmm/utils/roll_waiting_07c176f.py": "1502f518a5d849150a090b02c74fde2d73cbe1cf8cae07e4d8bcbd73f89870a2",
+    "gym_dcmm/utils/basket_launch.py": "8d0516a4055e207a91b53f6fdca9dbcaf641112431a7cd20b067299cffb9d324",
+    "gym_dcmm/utils/basket_physical.py": "6732bf77c1cb3c47eeca6e6b19df930f1fa154b0a40037857f7242a2e4e5a290",
+    "gym_dcmm/utils/basket_delivery.py": "267e49099a1f044eab27042ef494e5e9d1e6ff8be314074235189256f424b201",
+    "gym_dcmm/utils/worker_errors.py": "1aa099e2a5b26635c2770f578256c01568acaa1728258aacb511eb80f3912d03",
+    "gym_dcmm/utils/basket_aim.py": "47f551b9a02099e78854b65fd93947abe4b8295ce9fc4cb9e4bb1d4394452962",
+    "gym_dcmm/utils/roll_rewards.py": "0e75b8adae9f42dd11310d536263302301894f1b73a071f0a6a6391f72281cc9",
+    "gym_dcmm/utils/basket_catching.py": "14f2f27f0d8f3f91aab0d1526326f49755dc3311f26466bfa9ca7ea67de03f4b",
+    "gym_dcmm/utils/roll_waiting.py": "2b6b5cb9b356f54a5b63809da31098e8c2268074bf80aaf023a84e4d8870a419",
+    "gym_dcmm/utils/roll_evaluation.py": "9b952076a427417ba7307c4439bb4ecd143ec42005456c57425eb113edde83b8",
+    "gym_dcmm/utils/test_objects.py": "80f7088bb7038b0df8bbb79ab256c6f620ed2f828b1dc4dc356d1a3727a822b0",
+    "gym_dcmm/utils/basket_policy_mask.py": "1cdbacc81d1c32bc8ab6b7e315ff05807eb0eb1b855060db4fe68ec3d63254a8",
+    "gym_dcmm/utils/roll_palm.py": "11fe87ac0b85daabcea21c1f9891295e88f3008ac04e8fca75d5ee8fc575a225",
+    "gym_dcmm/utils/roll_speed.py": "c1e5c59d824aa0e99ee7a62dc7ebedc57d500b1debb18f42fb67aa1801b8f7ec",
+    "gym_dcmm/utils/roll_adaptive_wait.py": "9f6261d7140caebc0b8a22dab3be897df3f11944525a36ec90d9ed1fa51ecf6a",
+    "gym_dcmm/utils/basket_simple.py": "d0fb9c7bda31fcbfbdb2077e44ce5cb69f9bf261b9b4062f880fee1ce968d84e",
+    "gym_dcmm/utils/basket_mobile.py": "b82157d1533a16154315334959de40d787866c4975092af7ce2d468a77a1eee8",
+    "gym_dcmm/utils/basket_parking_policy.py": "e6afef5acb06f64dcae6271b4f04e4e2651b0e138f4827ac9f5cec48b2b4e362",
+    "gym_dcmm/utils/pid.py": "43a0390ddf368a920a252152748a30f52cecc605a6f0963e8cbf81cdbcd47f8e",
+    "gym_dcmm/utils/roll_rewards_07c176f.py": "edeaebeb24f7651cb9420d75330a339eb8c5370fd0964f6f14a7f4c6036a1db7",
+    "gym_dcmm/utils/basket_tracking.py": "6abc9bf509ff3d4c493a3b8f8a762152370572f4206eb7abdfda617c82bb1dab",
+    "gym_dcmm/utils/basket_hold.py": "331ba209a37b62c8fe6935263ead2b9500a2be4212ef2c3c1f94578a73e51255",
+    "gym_dcmm/utils/basket_carry.py": "b75c0675d93eb65c53be8e2353854da8b740d1c8803d96baab92eba20cc230bb",
+    "gym_dcmm/utils/roll_grasp.py": "afe46ee9483151042bcd8008364c8700065f58924cbbdeeb5f16a5f4bf7e39fa",
+    "gym_dcmm/utils/failure_diagnostics.py": "1ba67f6ba12a6ff0a47850c5dcceb87f900686370e7efdbf87f439fd357699bd",
+    "gym_dcmm/utils/roll_wait_guard.py": "2bd5b90327ad5a5c53911ba6069932e1c315ddc9b89bd223c1a2fe6824419328",
+    "gym_dcmm/utils/basket_fingers.py": "180f625d9752107247a0d803307c4d08950af3011e0afc5169ba63fd09946cda",
+    "gym_dcmm/utils/util.py": "e42a59ced936931d5fe07231b0e6ea82265082678f4dae91d5d3644ae783c659",
+    "gym_dcmm/utils/basket_throw_policy.py": "e49e981abd90737328b172980b8afd7505279432a54e59ad3a1eba03c2195a6d",
+    "gym_dcmm/utils/basket_grip.py": "5d7b72599da0f3600deab3e3cfb43a88c5db75e80eb5a333e33a06ddae624311",
+    "gym_dcmm/utils/ik_pkg/ik_base.py": "00c07fac30ce01fbb05f6470f61adfd2865a3e1e4a480965d00f33684c6ce6ac",
+    "gym_dcmm/utils/ik_pkg/ik_arm.py": "a45dec306d1291b081e2667c7f48cafcbd61e421f8d65993eb4109e331b5d6aa",
+    "gym_dcmm/agents/MujocoDcmm.py": "d858db764a5a8ee8cb6764b8f2dbd0a4dc240ed1e4284292d7dd98d4da21a471",
+    "gym_dcmm/agents/MujocoDcmm_roll_645edc4.py": "0b189a7fcc4cf0b631e27ad2deb819bc25f23501349aaa3a29dcb0d6e69c2575",
+    "gym_dcmm/agents/MujocoDcmm_roll_track_07c176f.py": "bacd80289d7c1d87372f50a2b52b34f3bee302ad6b235ea6b5ab874216682c83",
+    "gym_dcmm/agents/MujocoDcmm_bounce_61709fc.py": "4eeeef9d126fc4b9de3ab894ab2d470c5dbc9e883348a4fe5e817662403de5ee",
+    "gym_dcmm/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/agents/MujocoDcmm_bounce_3a36f5f.py": "bb3580cf65dcab77f3ad09261549c5cea22f6cade8358dc10eccb2f2915662f4",
+    "gym_dcmm/agents/MujocoDcmm_bounce_5fe75d5f.py": "27926a1fab5ffa55f3721d82154ddf1aa9305506606cf25247f8b61bcc0037fc",
+    "gym_dcmm/agents/MujocoDcmm_roll_track_b66666c.py": "325a66ccc6271e5b116722fa6f29004138476233458d66a133d7340151431074",
+    "gym_dcmm/algs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/ppo_dcmm_catch_one_stage.py": "7c272e3d7d89b4994286ee29346b8dc9e99c72982fc2d4bc43c627e4201dbc85",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/ppo_dcmm_track.py": "3fcb7cf8a4db63744c9d6704d892911b7b5afa6f64e661e8f97c7a69eca6a735",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/models_track.py": "1a1fb8b1bd658cbbdc608a775342d7039e8a6e5e0bca58b77ba570921e0d94e3",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/utils.py": "4f7dac3a2c2ea83c884c3888dfed9804432b67d451e3c0c8f8f2d908ecc3d738",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/models_catch.py": "42de90f24c40cef500fc2f223e4e9c643764c39ed0f329326e4d274ab6fbc520",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm_3a36f5f/ppo_dcmm_catch_two_stage.py": "7408ca0baa632edb719c7b476a3208ced5e1f31f2d833d8fc01f4f59a61b460e",
+    "gym_dcmm/algs/ppo_dcmm/basket_mobile_joint.py": "ff3f92fa72284a077e7b6a01f51b3ff495dff4dabb6fc4105b9aaac2c91da2b6",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_basket_mobile_joint.py": "8ae6fa787e00d9f3031bc36814429aa1dcc8562a187bc0d06ce0151ec6cabe37",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_catch_two_stage_old.py": "8e155f4fa1c0c1d0a25559a804d398328e42af6b9d90b15ee838f0b830ebb406",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_catch_one_stage.py": "8eb8ab97521e7cd9f6ac05c58a5f9f634123dc8cccce30ad5ac95ba4845cc816",
+    "gym_dcmm/algs/ppo_dcmm/basket_joint_stability.py": "a325938030124255c12d2c7bfdfa640d4c9d95915ac4e59a57e9cb14fee245e1",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_catch_one_stage_old.py": "bbfe868e7a548450112d9a878c6ee4c98f69be0abed894d00ac74dd725b7d51f",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_track_old.py": "443aece74f6e4e2e34dc2c9950975f7221f61281380a9176bc0dde325bec4299",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_track.py": "38087b66aa838c90d91ce2409fc516ea8a65bc8aeca13e1d3a6bae4397257cdd",
+    "gym_dcmm/algs/ppo_dcmm/models_track.py": "1a1fb8b1bd658cbbdc608a775342d7039e8a6e5e0bca58b77ba570921e0d94e3",
+    "gym_dcmm/algs/ppo_dcmm/utils.py": "4f7dac3a2c2ea83c884c3888dfed9804432b67d451e3c0c8f8f2d908ecc3d738",
+    "gym_dcmm/algs/ppo_dcmm/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm/models_catch.py": "35767f7294f5cf644995916456a3d20daf2d6a0ad6b2f2bd8951bfde21cc0e66",
+    "gym_dcmm/algs/ppo_dcmm/basket_mixed_policy.py": "698100b4ba697ef1cf053fbe25b7d6e30c4dcf1bb2e3a981d6fd82d0b42c09d9",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_basket_mixed.py": "1d2b5b0420d7b09aeba804ce05dd1eac134644178e3fd967ac910c7a179f49ca",
+    "gym_dcmm/algs/ppo_dcmm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_catch_two_stage.py": "438b0df9c8b44ea5823aeb26d82f38a6ea5a3b595006ebea730117d91f7d9806",
+    "gym_dcmm/algs/ppo_dcmm/ppo_dcmm_basket_two_stage.py": "362cfe69d50be78b1c735e1097cff6ce0f3239a635d7df26f13d94cf7b5e129a",
+    "gym_dcmm/algs/ppo_dcmm_july22/ppo_dcmm_catch_one_stage.py": "19ca42a85a3d4454b53bc895438931b3f245dc85c86c2fac163b230bd399aacd",
+    "gym_dcmm/algs/ppo_dcmm_july22/ppo_dcmm_track.py": "2e37514d41dcd4ebc54d389397c347284ffca6d918a63f71c4b4083550911f92",
+    "gym_dcmm/algs/ppo_dcmm_july22/models_track.py": "1a1fb8b1bd658cbbdc608a775342d7039e8a6e5e0bca58b77ba570921e0d94e3",
+    "gym_dcmm/algs/ppo_dcmm_july22/utils.py": "4f7dac3a2c2ea83c884c3888dfed9804432b67d451e3c0c8f8f2d908ecc3d738",
+    "gym_dcmm/algs/ppo_dcmm_july22/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm_july22/models_catch.py": "42de90f24c40cef500fc2f223e4e9c643764c39ed0f329326e4d274ab6fbc520",
+    "gym_dcmm/algs/ppo_dcmm_july22/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm_july22/ppo_dcmm_catch_two_stage.py": "4e3b7c883510fb572037b1b7b762f2f397c0de65414e28c6ec73d779a27eb851",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/ppo_dcmm_catch_one_stage.py": "a9ebfeca4aaa0533f3393fe833e7983863e487d386f1a2d6c1e1ef6f09089465",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/ppo_dcmm_track.py": "59976be0ca118c46f783fc5780a60c55a51b8e716721ca59145c20fd2d35afac",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/models_track.py": "1a1fb8b1bd658cbbdc608a775342d7039e8a6e5e0bca58b77ba570921e0d94e3",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/utils.py": "4f7dac3a2c2ea83c884c3888dfed9804432b67d451e3c0c8f8f2d908ecc3d738",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/models_catch.py": "52836785dff94b7ec5a8aa91d9aae8f9f31d65beda85ee641e599ad9f12c5047",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm_645edc4/ppo_dcmm_catch_two_stage.py": "30b4e176023be0866d9d055a8b6344cc803f7acbbea12cf644bdc3df60fb703f",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/ppo_dcmm_catch_one_stage.py": "104b1ddaf9905f15a0653073723274609a77ec9359de64ba0c8926b4000635c0",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/ppo_dcmm_track.py": "6e5bf4ec2fa601667a5b20bd61ea796112fad79f5b0e46dfe4e3e6d9495fb697",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/models_track.py": "1a1fb8b1bd658cbbdc608a775342d7039e8a6e5e0bca58b77ba570921e0d94e3",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/utils.py": "4f7dac3a2c2ea83c884c3888dfed9804432b67d451e3c0c8f8f2d908ecc3d738",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/models_catch.py": "42de90f24c40cef500fc2f223e4e9c643764c39ed0f329326e4d274ab6fbc520",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gym_dcmm/algs/ppo_dcmm_61709fc/ppo_dcmm_catch_two_stage.py": "46fbed30330f9233ca8dbe2d4c557eb73759d169f23d0f27c3518b36bf75d6fc",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/ppo_dcmm_catch_one_stage.py": "08852a46346a9e2d0e54a6a92065f856cd137b3fe0fe9e3c862c2631f1d64dea",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/ppo_dcmm_catch_hold.py": "4c4c30efa972b0ffb1939cf6a06255ec70323e04e236250bb0e19e800ae2db87",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/ppo_dcmm_track.py": "b3f238fe50d4fe8396bb6161a7f4ed3720d3bffaf3aae54b242d00f2bf18b2b7",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/models_track.py": "4d0e5519c51de2279bfd6029d9a624c81808f7113cc4e16ff3f25d769cfcad4c",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/utils.py": "2d588f3b9382d99cde78010a0406a43cdf908c14263db9175e7fea9387284ed9",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/experience.py": "a67f19b6aeeac134bd4b7a6afa7f63efee23a49bbcb85e8cddcadab16eff323a",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/models_catch.py": "fb4473b1be83c02a799d5be29bc6ae95ee7f6bd56ea731221947924fab2e4b70",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "gym_dcmm/algs/ppo_dcmm_5fe75d5f/ppo_dcmm_catch_two_stage.py": "7a16b0c6ce3fbc14a1bc0bf2c501a3790662d7745b4b9f134110baf4661a750b",
+    "gym_dcmm/envs/roll_compat.py": "e9d645643e866678bf3f58cc28dd9fa8bce53dbb47ab909a2663c36b3a8b8f1d",
+    "gym_dcmm/envs/bounce_physical_v2.py": "1cb1e455f45fb123e94c41aa58ce7ad43f298025e3bd538944a1aa002a2cc43f",
+    "gym_dcmm/envs/bounce_stable.py": "f361c918d8f0b38976406b956d26869848e2e42c3f4c058d8b203ca678ff84f6",
+    "gym_dcmm/envs/roll_physical.py": "4edd108c4e14cfffc674c4096c19b0fa50ad294e44e4bc04e5f8f21e4f842ee2",
+    "gym_dcmm/envs/bounce_compat.py": "60c8ee4783b62fbe767b7ef0c0c65c70920d8ba465801c0696e8a2928f995e81",
+    "gym_dcmm/envs/DcmmVecEnv_record.py": "8e226ac938d1dd07185d735c0964c161de46fb9f8642d2d1687e89953f2ae1b1",
+    "gym_dcmm/envs/DcmmVecEnv_bounce_5fe75d5f.py": "ebc4ba717752e0809bc6088a52d54c811c9d8ec7b61a46bed108d801633eb719",
+    "gym_dcmm/envs/DcmmVecEnv.py": "5a6a37ecfa0a34b78b9e6c236bb739ae2497ed2d1db64f4d00ce1da65d7dea27",
+    "gym_dcmm/envs/DcmmVecEnv_new.py": "9183964a58b052705435b60810b09eebbd08cb71a199dc5d107d50bb07181b84",
+    "gym_dcmm/envs/object_benchmark.py": "fec5d2c3f69d621601e8a62f622f00c6c82fc2103b5978a616b5e49ee05e8846",
+    "gym_dcmm/envs/DcmmVecEnv_bounce.py": "44e29d109d202a62ab883105c2925a88180ca71960f4634245d4546c2fd9db0d",
+    "gym_dcmm/envs/basket_mixed.py": "7af39d375423f1b3c2e2ce2f9c3f8be3c6e591107d7ec6add5eaa73618c5fa33",
+    "gym_dcmm/envs/object_test.py": "6b2ec54124cd166dad10851ef14ebd1728c519e287f71d5be0b5d3a99f289e1a",
+    "gym_dcmm/envs/DcmmVecEnv_bounce_61709fc.py": "e4120256fc838e3f872fea9e76b7a53749ba8c6c416b1d2ccaa46e69b7b05763",
+    "gym_dcmm/envs/bounce_grasp.py": "f130370f930c412d7fbf9793e12ed12cae91c34551a6d317e03164b58a482582",
+    "gym_dcmm/envs/DcmmVecEnv_roll_track_07c176f.py": "35fd04de31f0a77a338c6bfd9ed898e43d012ce8bc12b7dce0e2dcf568b8b711",
+    "gym_dcmm/envs/basket_object_test.py": "a2173b288211c6869e010deed4094a62ba4290755dcdc0a369e57079c2a2f5ad",
+    "gym_dcmm/envs/DcmmVecEnv_roll_645edc4.py": "3c93bb99557cac7c4eeeeda034aaceb14803041e50d04e0d35572a0aa2f07cbe",
+    "gym_dcmm/envs/DcmmVecEnv_roll2.py": "afd6b5376464ffe269a235606f81269794c2f86a7b39951dfba837334a596be7",
+    "gym_dcmm/envs/DcmmVecEnv_roll1.py": "9acbbf3c4c3b89285d8a07b06aa18b0fdb7fa394766e59234b6d90ce27412c2a",
+    "gym_dcmm/envs/__init__.py": "17af99e8f3e200417715595d4016dc61c2eb4f7f80fcbcaed35fb43ca561bc99",
+    "gym_dcmm/envs/basket_free_stop.py": "0a5ac38eb499c1b41da9c0706deb9a3b1485997cab84736d9483ece13795c207",
+    "gym_dcmm/envs/DcmmVecEnv_roll_track_b66666c.py": "e2a2adc77ebaf2f3df4be7773034bce50b8eaecac86656780dc4576656ba2064",
+    "gym_dcmm/envs/DcmmVecEnv_bounce_3a36f5f.py": "e005d2d918e016e4bdc28e302585981272e6227af01c261f264a0fa8bd0e48b3",
+    "gym_dcmm/envs/roll_adaptive.py": "1cb304449bbf7ae81ca55a191cfee16f07ef69f77f5b217cb230622258e44971",
+    "gym_dcmm/envs/DcmmVecEnv_bounce_july22.py": "bcc29c6ff56ce9a2b05944dffe7f318bdff4e8c7b15d5c2beb9adab26b6e7e36"
+  },
+  "config": {
+    "seed": 123,
+    "device": "cpu",
+    "learning_rate": 0.0003,
+    "num_envs_per_task": 8,
+    "iterations": 20000,
+    "rollout_steps": 32,
+    "updates_per_iteration": 8,
+    "calibration_steps": 128,
+    "eval_every": 500,
+    "eval_episodes": 100,
+    "baseline_episodes": 300,
+    "max_eval_steps": 100000,
+    "tasks": {
+      "throw": {
+        "checkpoint": "/home/yuhao2/Catch/catch_it_copy/best_model_1122/throw_catch_best_reward_515.51.pth",
+        "sha256": "9f6310e6e6d99730362d26af8e8353844256778fbfaf10a8a845da46500269bf",
+        "objects": [
+          "sphere",
+          "box",
+          "cylinder",
+          "capsule",
+          "ellipsoid"
+        ],
+        "action_scales": [
+          1.5,
+          0.025,
+          0.15
+        ],
+        "env_kwargs": {
+          "throw_generalization": "multishape_v1"
+        },
+        "family": "ppo_dcmm",
+        "success_metric": "success",
+        "expected_action_dim": 20,
+        "action_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "env_factory": "distillation_visual_bridge.factories:make_catch"
+      },
+      "roll": {
+        "checkpoint": "/home/yuhao2/Catch/catch_it_copy/best_model_1122/roll_catch_best_reward_403.15.pth",
+        "sha256": "ea0e8947dab7b8b0f7e5b300e88d65eed91018f43f8afd43216cb5b8a77e872d",
+        "objects": [
+          "chips_can"
+        ],
+        "action_scales": [
+          1.5,
+          0.025,
+          0.15
+        ],
+        "env_kwargs": {
+          "roll_physics": "physical_v1",
+          "roll_material_file": null,
+          "roll_reward_version": "legacy",
+          "roll_speed": null,
+          "roll_ball_mode": "fixed",
+          "roll_wait_guard": false,
+          "object_benchmark": "roll_v1",
+          "benchmark_catalog": "/home/isee/Catch/catch_it_copy/ycb_objects/calibration_data/object_benchmark_generalization_real_v3.json",
+          "benchmark_options": {
+            "domain_randomization": "physical_dr_v1"
+          },
+          "roll_palm_version": "palm_z_v1"
+        },
+        "family": "ppo_dcmm_645edc4",
+        "success_metric": "roll_eval_success",
+        "expected_action_dim": 20,
+        "action_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "env_factory": "scripts.student_generalization_factory:make_catch"
+      },
+      "bounce": {
+        "checkpoint": "/home/yuhao2/Catch/catch_it_copy/best_model_1122/bounce_catch_best_reward_16.15.pth",
+        "sha256": "4a031c81031853a320bab9a34e1944c4e1c9c7448d3792b0c27167ff09505b30",
+        "objects": [
+          "original",
+          "tennis_ball",
+          "baseball",
+          "racquetball",
+          "golf_ball"
+        ],
+        "action_scales": [
+          1.5,
+          0.025,
+          0.08
+        ],
+        "env_kwargs": {
+          "bounce_physics": "physical_v2",
+          "bounce_launch": "legacy",
+          "bounce_material_file": null,
+          "bounce_grasp_version": "controlled_hold_v1",
+          "bounce_grasp": {
+            "finger_backfold_weight": 0.15,
+            "finger_prepare_sync_weight": 0.05,
+            "finger_contact_weight": 1.0,
+            "thumb_opposition_weight": 0.5
+          },
+          "bounce_v2": {
+            "height": [
+              0.9,
+              1.1
+            ],
+            "distance": [
+              1.6,
+              2.0
+            ],
+            "speed": [
+              1.3,
+              1.7
+            ],
+            "vertical_speed": [
+              -0.2,
+              -0.2
+            ],
+            "heading_degrees": [
+              -15.0,
+              15.0
+            ],
+            "spin_factor": [
+              0.5,
+              1.5
+            ],
+            "damping_ratio": [
+              0.11,
+              0.11
+            ],
+            "ground_friction": 0.3,
+            "time_constant": 0.008,
+            "mass_jitter": 0.1,
+            "radius_jitter": 0.05
+          },
+          "bounce_ball_mode": "fixed",
+          "object_benchmark": "bounce_v1",
+          "benchmark_catalog": "ycb_objects/calibration_data/object_benchmark_creation_v3.json",
+          "benchmark_options": {
+            "domain_randomization": "physical_dr_v1"
+          }
+        },
+        "family": "ppo_dcmm_5fe75d5f",
+        "success_metric": "success",
+        "expected_action_dim": 20,
+        "action_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "env_factory": "distillation_visual_bridge.factories:make_catch"
+      },
+      "basket": {
+        "checkpoint": "/home/yuhao2/Catch/catch_it_copy/best_model_1122/teacher_last.pth",
+        "sha256": "e00e4fb57fdd3db35e2e8944f008f9d53a5925c18789549b603f56890805c552",
+        "objects": [
+          "tennis_ball"
+        ],
+        "action_scales": [
+          0.3,
+          0.025,
+          0.15
+        ],
+        "env_kwargs": {
+          "options": {
+            "episode_seconds": 15.0,
+            "reset_attempts": 80,
+            "arm_jitter_rad": [
+              0.35,
+              0.2,
+              0.25,
+              0.22,
+              0.25,
+              0.3
+            ],
+            "hand_jitter_rad": 0.2,
+            "training_stage": "mobile",
+            "fixed_replay_probability": 0.3,
+            "fixed_goal_x_range": [
+              -0.1,
+              0.1
+            ],
+            "fixed_goal_y_range": [
+              0.85,
+              1.15
+            ],
+            "reward_version": "carry_navigation_v2",
+            "arm_velocity_protocol": "integrated_target_v2",
+            "release_protocol": "separated_flight_v2",
+            "mobile_goal_x_range": [
+              -0.25,
+              0.25
+            ],
+            "mobile_goal_y_range": [
+              1.8,
+              2.4
+            ],
+            "navigation_progress_weight": 12.0,
+            "navigation_progress_cap": 3.0,
+            "release_distance_reward": {
+              "range": [
+                0.85,
+                1.15
+              ],
+              "bonus": 15.0,
+              "penalty": 25.0,
+              "margin": 0.05,
+              "penalty_distance": 1.0,
+              "mode": "linear",
+              "terminal_fallback": true
+            },
+            "curriculum_level": 2,
+            "pose_bank_entries": [
+              {
+                "arm": [
+                  0.046559644147336716,
+                  0.976091894188703,
+                  -1.128990374535906,
+                  3.1040636434391446,
+                  2.035906177712292,
+                  -1.4559745377879743
+                ],
+                "hand": [
+                  2.0146111460743614,
+                  -3.132153780375595e-05,
+                  -0.21778867267373545,
+                  1.4255299816400895,
+                  -0.35493513452612546,
+                  -0.00038984192467778,
+                  -0.3989839164617157,
+                  2.5117840992262424,
+                  1.510320955453296,
+                  -0.017819356878749148,
+                  -0.08448333560539965,
+                  1.3735589549076157,
+                  0.022701817107802558,
+                  -0.8390461175348336,
+                  1.5588816109537282,
+                  0.7245389066986637
+                ],
+                "local": [
+                  -0.004088052500393958,
+                  0.019605689135573062,
+                  0.0788358848733016
+                ],
+                "source": "physical_throw_catch_episode_0"
+              },
+              {
+                "arm": [
+                  -0.24687182923121193,
+                  0.8367592079018792,
+                  -1.0110102589408223,
+                  2.854629872025908,
+                  1.9755355201863658,
+                  -1.373205051751023
+                ],
+                "hand": [
+                  1.9893758754252104,
+                  -0.0001323558198230968,
+                  -0.3301172157419348,
+                  1.26187110208294,
+                  -0.36766089832951376,
+                  -0.0009693801930324943,
+                  -0.5303848136343903,
+                  2.581656110510248,
+                  1.7224346736727492,
+                  0.04248561628562753,
+                  0.008113664615426454,
+                  1.775989502717778,
+                  0.016589431035075996,
+                  -0.8147737754978068,
+                  1.267995416760984,
+                  1.25692877702776
+                ],
+                "local": [
+                  -0.001440440275618608,
+                  0.009612895152801334,
+                  0.07864124783852447
+                ],
+                "source": "physical_throw_catch_episode_1"
+              },
+              {
+                "arm": [
+                  -0.10701311859933949,
+                  0.9790847093156667,
+                  -1.2158868027209666,
+                  2.974361028443925,
+                  1.9308135822075312,
+                  -1.3534710537504633
+                ],
+                "hand": [
+                  2.1588377919239745,
+                  -0.015759334669251314,
+                  -0.2031211969089844,
+                  0.24247052759745366,
+                  -0.38191791729777225,
+                  0.0007017186801765234,
+                  -0.44732325728069705,
+                  2.598896497850477,
+                  1.5514463420467721,
+                  0.03912055163606748,
+                  0.31355281047303096,
+                  1.5796781296645888,
+                  0.014163288758463234,
+                  -0.9651322189288906,
+                  0.9465460849929143,
+                  1.8389297927616135
+                ],
+                "local": [
+                  -0.002735058092664315,
+                  0.004984055962015697,
+                  0.0798778895942534
+                ],
+                "source": "physical_throw_catch_episode_4"
+              },
+              {
+                "arm": [
+                  -0.5447525038695913,
+                  0.7743086003906301,
+                  -1.2734985340526455,
+                  2.5015435244739503,
+                  1.5346747348250551,
+                  -1.2562641140663025
+                ],
+                "hand": [
+                  2.278955813377477,
+                  0.00013796365637466177,
+                  -0.3044799066804033,
+                  1.989224567479673,
+                  -0.3880372647137074,
+                  0.0008918586352074647,
+                  -0.3181575244681746,
+                  2.344502418767462,
+                  1.5780808747519892,
+                  -0.0008736727436310541,
+                  -0.06000697859959417,
+                  1.535923537926641,
+                  0.006123304129130784,
+                  -0.8054847234951992,
+                  1.622509974980459,
+                  0.3790936619456421
+                ],
+                "local": [
+                  -0.0038267221140072766,
+                  0.01696939852548171,
+                  0.08095936628826454
+                ],
+                "source": "physical_throw_catch_episode_7"
+              }
+            ],
+            "evaluation_task": "far_mobile",
+            "basket_diameter_m": 0.6
+          }
+        },
+        "family": "basket_mobile_joint",
+        "success_metric": "basket_region_hit",
+        "expected_action_dim": 20,
+        "action_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "env_factory": "distillation_visual_bridge.factories:make_basket"
+      }
+    },
+    "env_kwargs": {
+      "camera_name": [
+        "top"
+      ],
+      "render_per_step": false,
+      "render_mode": "rgb_array",
+      "object_name": "object",
+      "img_size": [
+        160,
+        160
+      ],
+      "imshow_cam": false,
+      "print_obs": false,
+      "print_info": false,
+      "print_reward": false,
+      "print_ctrl": false,
+      "print_contacts": false,
+      "object_eval": false,
+      "env_time": 2.5,
+      "steps_per_policy": 20,
+      "bounce_log": false,
+      "basket_log": false,
+      "roll_log": false
+    },
+    "evaluation_revision": "2026-10-12-bounce-catch-v2",
+    "stage": "catch",
+    "save_every": 200,
+    "capacity_frames_per_task": 8192,
+    "max_episode_steps": 512,
+    "bptt_steps": 16,
+    "loss": "bce",
+    "model": {
+      "cnn_channels": [
+        16,
+        32,
+        32
+      ],
+      "cnn_kernels": [
+        5,
+        4,
+        3
+      ],
+      "cnn_strides": [
+        2,
+        2,
+        1
+      ],
+      "embedding": 128,
+      "gru_hidden": 256,
+      "mlp_hidden": [
+        512,
+        256,
+        128
+      ]
+    },
+    "vision": {
+      "camera": "top",
+      "height": 160,
+      "width": 160,
+      "near": 0.1,
+      "far": 5.0,
+      "gl_backend": "egl",
+      "cameras": [
+        {
+          "name": "top",
+          "near": 0.1,
+          "far": 5.0
+        },
+        {
+          "name": "wrist",
+          "near": 0.01,
+          "far": 1.5
+        }
+      ]
+    },
+    "auxiliary": {
+      "position_weight": 0.1,
+      "velocity_weight": 0.0,
+      "scales": [
+        1.0,
+        1.0,
+        1.0,
+        5.0,
+        5.0,
+        5.0
+      ]
+    },
+    "experiment": {
+      "variant": "visual_basket_all_objects_v2",
+      "student_context": "task_command_only",
+      "basket_position": "training_supervision_only",
+      "basket_controller": "no_phase_gating",
+      "sampling": "one_complete_episode_per_task_object_per_update"
+    },
+    "skip_teacher_baseline": true,
+    "eval_start": 500,
+    "evaluation_seed": 20261117,
+    "lr_schedule": {
+      "kind": "cosine",
+      "start": 5000,
+      "end": 10000,
+      "minimum": 3e-05
+    },
+    "diagnostics_every": 100,
+    "schema": "visual_basket_autonomous_v1",
+    "batch_episodes_per_object": 1,
+    "source_contract_note": "Bounce16.34 is server-only: prepare_config must pin its actual hash and validate its grasp protocol. Other task/environment settings inherited from runs_bak resolved_config; no new autonomous Basket teacher substituted.",
+    "basket_position_weight": 0.1,
+    "teacher_mix_start": 0.8,
+    "teacher_mix_min": 0.1,
+    "teacher_mix_decay": 5000,
+    "eval_num_envs": 4,
+    "sampling_mode": "per_object",
+    "basket_release_training": true,
+    "basket_release_replay": {
+      "ordinary_episodes": 2,
+      "success_episodes": 2,
+      "success_capacity_frames": 4096,
+      "minimum_success_episodes": 8
+    },
+    "basket_release_window": {
+      "start_steps": 10,
+      "before_release_steps": 5,
+      "after_release_steps": 2,
+      "background_weight": 0.1
+    },
+    "basket_rollin": "episode",
+    "basket_carry_precision_weight": 10.0,
+    "basket_throw_precision_weight": 1.0,
+    "basket_phase_weight": 0.1,
+    "ablation": "full",
+    "render_devices": [
+      0
+    ],
+    "eval_episodes_per_object": 20
+  }
+}

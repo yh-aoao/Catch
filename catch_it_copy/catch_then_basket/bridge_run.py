@@ -6,9 +6,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--episodes',type=int,default=20);p.add_argument('--seed',type=int,default=20261130)
-    p.add_argument('--catch-motion',choices=['throw','bounce'],default='throw')
+    p.add_argument('--catch-motion',choices=['throw','bounce','roll'],default='throw')
     p.add_argument('--object',choices=['tennis_ball']);p.add_argument('--device',default='cpu');p.add_argument('--egl-device-id',type=int,default=0)
     p.add_argument('--viewer',action='store_true');p.add_argument('--check-handoff',action='store_true')
+    p.add_argument('--viewer-azimuth',type=float,default=135.,help='Initial camera azimuth in degrees (side/front default)')
+    p.add_argument('--viewer-elevation',type=float,default=-20.)
+    p.add_argument('--viewer-distance',type=float,default=4.5)
     p.add_argument('--catch-only',action='store_true',help='Stop at stable catching; do not switch to Basket')
     p.add_argument('--hide-basket',action='store_true',help='Catch-only control: remove hoop visibility and collisions')
     p.add_argument('--basket-after-catch',action='store_true',help='Hide hoop and disable its collisions during Catch; restore both at Basket handoff')
@@ -19,12 +22,16 @@ def main():
     p.add_argument('--basket-controller',choices=['student','teacher-auto','teacher-throw'],default='student')
     p.add_argument('--teacher-checkpoint',type=Path,help='Pinned native Basket teacher for paired diagnosis')
     p.add_argument('--save-basket-data',type=Path,help='Save complete labeled Basket sequences after real catching')
+    p.add_argument('--label-teacher-head',choices=['auto','throw'],help='Teacher label routing; defaults to executing teacher mode')
     p.add_argument('--keep-failed-student-labels',action='store_true',help='DAgger: also save teacher corrections on failed student rollouts')
+    p.add_argument('--save-catch-states',type=Path,help='Save raw stable Catch state before any Basket handoff; requires catch-only')
     a=p.parse_args()
     a.object=a.object or 'tennis_ball'
     if a.catch_motion=='bounce' and a.object!='tennis_ball':p.error('Bounce→Basket requires tennis_ball exclusively')
+    if a.save_catch_states is not None and (not a.catch_only or a.check_handoff):p.error('--save-catch-states requires --catch-only and no forced handoff')
     if a.release_anywhere and (a.catch_only or a.check_handoff):p.error('--release-anywhere requires an actual complete chain')
     if a.release_min_speed<=0 or a.release_gap<=0:p.error('Release thresholds must be positive')
+    if not all(math.isfinite(v) for v in (a.viewer_azimuth,a.viewer_elevation,a.viewer_distance)) or a.viewer_distance<=0:p.error('Invalid viewer camera settings')
     if a.episodes<1:p.error('--episodes must be positive')
     if a.basket_seconds is not None and (not math.isfinite(a.basket_seconds) or a.basket_seconds<=0):p.error('--basket-seconds must be finite and positive')
     if a.basket_after_catch and (a.catch_only or a.hide_basket):p.error('--basket-after-catch is for complete chaining, not catch-only controls')
@@ -32,8 +39,9 @@ def main():
     if a.check_handoff and a.catch_only:p.error('--check-handoff cannot be combined with --catch-only')
     if a.basket_controller!='student' and a.teacher_checkpoint is None:p.error('Teacher control requires --teacher-checkpoint')
     if a.teacher_checkpoint is not None and not a.teacher_checkpoint.is_file():p.error('Teacher checkpoint does not exist')
-    if a.save_basket_data is not None and (a.teacher_checkpoint is None or not a.release_anywhere or a.basket_controller=='teacher-auto'):
-        p.error('Data collection requires teacher checkpoint, release-anywhere, and student or teacher-throw control')
+    if a.save_basket_data is not None and a.teacher_checkpoint is None:p.error('Data collection requires teacher checkpoint')
+    if a.label_teacher_head is None:a.label_teacher_head='auto' if a.basket_controller=='teacher-auto' else 'throw'
+    if a.save_basket_data is not None and a.basket_controller!='student' and a.label_teacher_head!=('auto' if a.basket_controller=='teacher-auto' else 'throw'):p.error('Executed teacher and label routing must match')
     if not a.checkpoint.is_file():p.error('Checkpoint does not exist: '+str(a.checkpoint))
     a.output.mkdir(parents=True,exist_ok=False)
     os.environ['MUJOCO_GL']='glfw' if a.viewer else 'egl';os.environ['MUJOCO_EGL_DEVICE_ID']=str(a.egl_device_id)
@@ -64,10 +72,10 @@ def main():
     basket=make_basket(opts)
     basket_seconds=float(opts.get('episode_seconds',15.))
     catch_owner=None
-    if a.catch_motion=='bounce':
+    if a.catch_motion in ('bounce','roll'):
         from .bounce_scene import make_bounce_scene,policy_interval,collision_radius
-        if a.object not in cfg['tasks']['bounce']['objects']:p.error('Object is not in the checkpoint Bounce task')
-        catch_owner,catch=make_bounce_scene(cfg,a.object,basket)
+        if a.object not in cfg['tasks'][a.catch_motion]['objects']:p.error('Object is not in the checkpoint Bounce task')
+        catch_owner,catch=make_bounce_scene(cfg,a.object,basket,motion=a.catch_motion)
         catch_step=catch_owner.step
     else:
         from ycb_objects.loader import load,compose,sphere_radius,remap_contacts
@@ -107,6 +115,21 @@ def main():
         model.geom_contype[hoop_ids]=hoop_contype if visible else 0
         model.geom_conaffinity[hoop_ids]=hoop_conaffinity if visible else 0
         if not visible:model.geom_rgba[hoop_ids,3]=0.
+    table_ids=np.empty(0,dtype=int)
+    if a.catch_motion=='roll':
+        table_bodies={model.body('table_body').id}
+        for body in range(model.nbody):
+            if int(model.body_parentid[body]) in table_bodies:table_bodies.add(body)
+        table_ids=np.flatnonzero(np.isin(model.geom_bodyid,list(table_bodies)))
+        if not len(table_ids):raise ValueError('Roll scene has no table geometry')
+    table_rgba=model.geom_rgba[table_ids].copy()
+    table_contype=model.geom_contype[table_ids].copy()
+    table_affinity=model.geom_conaffinity[table_ids].copy()
+    def show_table(visible):
+        model.geom_rgba[table_ids]=table_rgba
+        model.geom_contype[table_ids]=table_contype if visible else 0
+        model.geom_conaffinity[table_ids]=table_affinity if visible else 0
+        if not visible:model.geom_rgba[table_ids,3]=0.
     def save():
         caught=sum(r['stable_catch'] for r in records);hits=sum(r['hit'] for r in records)
         released=sum(r.get('release_anywhere',False) for r in records)
@@ -130,23 +153,35 @@ def main():
         original_flight_method=basket._basket_check_flight
         original_ids={k:getattr(basket,k) for k in ('object_id','hand_start_id','floor_id','base_id','table_geom_id') if hasattr(basket,k)}
         np.random.seed(episode_seed);random.seed(episode_seed)
-        obs,_=(catch_owner or catch).reset(seed=episode_seed)
+        if window is not None:
+            if not window.is_running():raise KeyboardInterrupt
+            with window.lock():
+                obs,_=(catch_owner or catch).reset(seed=episode_seed)
+        else:
+            obs,_=(catch_owner or catch).reset(seed=episode_seed)
         catch_hand_pid=catch.Dcmm.hand_pid
         catch.hold_detector.elapsed=0.
-        expected_policy_seconds=(policy_interval(catch) if a.catch_motion=='bounce' else catch.steps_per_policy*catch.Dcmm.model.opt.timestep)
+        expected_policy_seconds=(policy_interval(catch) if a.catch_motion in ('bounce','roll') else catch.steps_per_policy*catch.Dcmm.model.opt.timestep)
         max_chain_steps=math.ceil((float(catch.env_time)+basket_seconds)/expected_policy_seconds)+10
         catch.basket_center=basket.basket_center.copy()
         if not np.isclose(catch.basket_cfg.basket_radius,.3):raise ValueError('Catch scene must use a 0.6 m diameter basket')
         catch.Dcmm.model.body_pos[catch.Dcmm.model.body('basket_target').id]=basket.basket_center
-        show_hoop(not (a.hide_basket or a.basket_after_catch))
+        show_table(True)
+        show_hoop(not (a.hide_basket or a.basket_after_catch or a.catch_motion=='roll'))
         mujoco.mj_forward(catch.Dcmm.model,catch.Dcmm.data)
         reset_state_sha256=snapshot_hash(physical_snapshot(catch))
         hidden=None;prev=np.zeros(20,np.float32);phase='catch';transition=None;info={};hit=False;ready=False;intentional=False
-        release_metric=None;demo_rows=[]
+        release_metric=None;demo_rows=[];state_entry=None
         max_hold=0.;contact_steps=0;min_contact_speed=None;stable_caught=False;native_hold_seen=False
-        if a.viewer:
+        if a.viewer and window is None:
             import mujoco.viewer
             window=mujoco.viewer.launch_passive(catch.Dcmm.model,catch.Dcmm.data)
+            with window.lock():
+                window.cam.lookat[:]=[0.,1.2,.7]
+                window.cam.azimuth=a.viewer_azimuth
+                window.cam.elevation=a.viewer_elevation
+                window.cam.distance=a.viewer_distance
+            window.sync()
         try:
           for step in range(max_chain_steps):
             depth=np.concatenate([encode_depth(sensor.capture_metres(s['name']),s['near'],s['far']) for s in specs],axis=0)
@@ -154,9 +189,9 @@ def main():
             ctx=np.zeros(10,np.float32);ctx[0]=phase=='basket'
             def tensor(x):return torch.as_tensor(x,dtype=torch.float32,device=a.device)[None,None]
             if phase=='basket' and a.save_basket_data is not None:
-                label_obs=np.asarray(obs,np.float32).copy();label_obs[-1]=0.
+                label_obs=np.asarray(obs,np.float32).copy();label_obs[-1]=float(not basket._throw_ready) if a.label_teacher_head=='auto' else 0.
                 with torch.no_grad():label=teacher.act(torch.as_tensor(label_obs,device=a.device)[None])[0].cpu().numpy()
-                demo_rows.append(dict(depth=depth.copy(),proprio=np.asarray(prop,np.float32).copy(),previous=prev.copy(),target=label.copy(),time=np.float64(basket.Dcmm.data.time)))
+                demo_rows.append(dict(depth=depth.copy(),proprio=np.asarray(prop,np.float32).copy(),previous=prev.copy(),target=label.copy(),time=np.float64(basket.Dcmm.data.time),teacher_phase=int(label_obs[-1]>.5)))
             if phase=='basket' and teacher is not None and a.basket_controller!='student':
                 teacher_obs=np.asarray(obs,np.float32).copy()
                 if teacher_obs.shape!=(66,):raise ValueError('Native teacher needs 66D observations')
@@ -170,8 +205,9 @@ def main():
                 obs,_,done,trunc,info=catch_step(adapter.action_dict(prev))
                 measure=catch.hold_measurements()
                 native_hold_success=bool(a.catch_motion=='bounce' and info.get('success') and info.get('terminated_reason')=='controlled_hold')
+                table_touch=bool(a.catch_motion=='roll' and any(int(g) in table_ids for g in catch.contacts.get('object_contacts',[])))
                 stable=catch.hold_detector.update(float(catch.Dcmm.data.time)-before_step_time,
-                    measure['touching'],measure['relative_speed'],measure['palm_distance'],not done or native_hold_success)
+                    measure['touching'],measure['relative_speed'],measure['palm_distance'],(not done or native_hold_success) and not table_touch)
                 native_hold_seen|=native_hold_success
                 if native_hold_success and not stable:
                     # Native Bounce may finish its .35m/s hold before our stricter .30m/s detector.
@@ -182,15 +218,28 @@ def main():
                 if measure['touching']:min_contact_speed=measure['relative_speed'] if min_contact_speed is None else min(min_contact_speed,measure['relative_speed'])
                 if stable:stable_caught=True
                 if stable and a.catch_only:
+                    if a.save_catch_states is not None:
+                        from catch_state_bank.state import save as save_catch_state
+                        state_entry=save_catch_state(a.save_catch_states,ep,catch,
+                            dict(seed=episode_seed,catch_motion=a.catch_motion,object=a.object,
+                                 checkpoint=str(a.checkpoint.resolve()),checkpoint_sha256=checkpoint_hash,
+                                 iteration=ck.get('iteration'),config=copy.deepcopy(cfg),
+                                 stable_hold_seconds=catch.hold_detector.elapsed,
+                                 hold_measurements=measure,table_contact=table_touch,
+                                 capture_stage='raw_catch_before_handoff',table_removed=False,
+                                 basket_hidden=bool(a.hide_basket or a.catch_motion=='roll'),
+                                 physics_timestep=float(catch.Dcmm.model.opt.timestep),
+                                 policy_seconds=expected_policy_seconds),obs,prev,hidden)
                     done=True;trunc=False;info['terminated_reason']='stable_catch'
                     break
                 if stable or (a.check_handoff and step==0):
                     before=physical_snapshot(catch)
-                    if a.basket_after_catch:show_hoop(True)
+                    if a.catch_motion=='roll':show_table(False)
+                    if a.basket_after_catch or a.catch_motion=='roll':show_hoop(True)
                     model_id=id(catch.Dcmm.model);data_id=id(catch.Dcmm.data)
                     # Attach the native Bridge logic to the SAME live robot/model/data.
                     basket.Dcmm=catch.Dcmm
-                    if a.catch_motion=='bounce':
+                    if a.catch_motion in ('bounce','roll'):
                         # Bounce uses BoundedHandPID (different state/API and torque
                         # limits). Basket was trained with the native standard PID.
                         # Switch only the controller; preserve qpos/qvel/ctrl/act.
@@ -218,7 +267,7 @@ def main():
                     changed=[k for k in before if not np.array_equal(before[k],after[k])]
                     if changed or id(basket.Dcmm.model)!=model_id or id(basket.Dcmm.data)!=data_id:
                         raise RuntimeError('Physical handoff changed '+str(changed))
-                    transition=dict(step=step+1,sim_time=float(basket.Dcmm.data.time),basket_appeared=a.basket_after_catch,physics_preserved=True,before=snapshot_hash(before),after=snapshot_hash(after),
+                    transition=dict(step=step+1,sim_time=float(basket.Dcmm.data.time),basket_appeared=(a.basket_after_catch or a.catch_motion=='roll'),table_removed=(a.catch_motion=='roll'),physics_preserved=True,before=snapshot_hash(before),after=snapshot_hash(after),
                         catch_hand_controller=type(catch_hand_pid).__name__,basket_hand_controller=type(basket.Dcmm.hand_pid).__name__,
                         ball_mass=basket.mass,ball_radius=basket.radius,policy_seconds=expected_policy_seconds,physics_timestep=float(basket.Dcmm.model.opt.timestep),basket_physics_ticks=basket.steps_per_policy)
                     if a.release_anywhere:
@@ -280,14 +329,14 @@ def main():
             basket_elapsed_seconds=float(basket.Dcmm.data.time-basket.start_time) if transition else None,
             stable_catch=stable_caught and not a.check_handoff,reset_state_sha256=reset_state_sha256,
             release_anywhere=bool(release_metric and release_metric.success),release_anywhere_details=release_metric.details if release_metric else None,
-            handoff=transition,native_bounce_hold_reached=native_hold_seen,bounce_physics=getattr(catch,'bounce_v2_episode',None),hit=hit,reached_throw_phase=ready,purposeful_launch=intentional,legacy_catch_success=bool(info.get('success',False)) if phase=='catch' else None,
+            catch_state=({k:state_entry[k] for k in ('path','sha256','episode')} if state_entry else None),handoff=transition,native_bounce_hold_reached=native_hold_seen,bounce_physics=getattr(catch,'bounce_v2_episode',None),hit=hit,reached_throw_phase=ready,purposeful_launch=intentional,legacy_catch_success=bool(info.get('success',False)) if phase=='catch' else None,
             terminated=bool(done),truncated=bool(trunc),any_hand_contact=bool(catch.step_touch),object_contacts=[dict(id=int(g),name=mujoco.mj_id2name(catch.Dcmm.model,mujoco.mjtObj.mjOBJ_GEOM,int(g)),body=catch.Dcmm.model.body(int(catch.Dcmm.model.geom_bodyid[int(g)])).name) for g in catch.contacts.get('object_contacts',[])],final_phase=phase,max_stable_hold_seconds=max_hold,catch_contact_steps=contact_steps,min_contact_relative_speed=min_contact_speed,
             reason=info.get('terminated_reason') or (catch.terminated_reason if phase=='catch' else basket.terminated_reason) or ('timeout' if trunc else 'failure_unspecified' if done else 'step_limit'))
           if a.save_basket_data is not None and demo_rows:
-              keep=r['release_anywhere'] or (a.keep_failed_student_labels and a.basket_controller=='student')
+              keep=r['hit'] or r['release_anywhere'] or (a.keep_failed_student_labels and a.basket_controller=='student')
               if keep:
                   from student_catch_release.data import save_episode
-                  metadata=dict(r,executing_controller=a.basket_controller,label_teacher_head='throw',
+                  metadata=dict(r,executing_controller=a.basket_controller,label_teacher_head=a.label_teacher_head,teacher_phase_sequence=[row['teacher_phase'] for row in demo_rows],teacher_phase_frames=dict(carry=sum(row['teacher_phase']==1 for row in demo_rows),throw=sum(row['teacher_phase']==0 for row in demo_rows)),
                       student_sha256=checkpoint_hash,teacher_sha256=teacher_hash,catch_motion=a.catch_motion,
                       object=a.object,collection_seed=a.seed,vision=cfg['vision'],model=cfg['model'],
                       release_criteria=dict(horizontal_speed=a.release_min_speed,relative_horizontal_speed=.5,no_contact_seconds=a.release_gap,clearance_m=.01,separation_gain_m=.05))
@@ -302,8 +351,8 @@ def main():
           basket._get_contacts=original_contact_method
           basket._basket_check_flight=original_flight_method
           for key,value in original_ids.items():setattr(basket,key,value)
-          if window:window.close();window=None
     finally:
+      if window:window.close()
       sensor.close();(catch_owner or catch).close();basket.close()
 
 if __name__=='__main__':main()

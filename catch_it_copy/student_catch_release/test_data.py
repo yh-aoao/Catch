@@ -35,6 +35,14 @@ class Checks(unittest.TestCase):
         self.assertEqual((train,val),split_groups(groups,123,.25))
     def test_need_multiple_states(self):
         with self.assertRaises(ValueError):split_groups(['a','a'],123,.2)
+    def test_auto_phase_weights(self):
+        a,m=fixture();m.update(label_teacher_head='auto',teacher_phase_sequence=[1,1,0],release_anywhere_details=None)
+        w=frame_weights(a,m)
+        self.assertAlmostEqual(float(w[:2].sum()),float(w[2]),places=6)
+        self.assertAlmostEqual(float(w.mean()),1.,places=6)
+    def test_auto_phase_shape(self):
+        a,m=fixture();m.update(label_teacher_head='auto',teacher_phase_sequence=[1])
+        with self.assertRaises(ValueError):frame_weights(a,m)
     def test_weights_normalized(self):
         a,m=fixture();a['time']=np.array([0.,1.,1.04]);w=frame_weights(a,m)
         self.assertAlmostEqual(float(w.mean()),1.,places=6);self.assertGreater(w[-1],w[0])

@@ -70,8 +70,17 @@ def split_groups(groups,seed,validation_fraction):
 
 def frame_weights(arrays,meta,key_weight=3.):
     w=np.ones(len(arrays['time']),np.float32)
+    phases=meta.get('teacher_phase_sequence')
+    if meta.get('label_teacher_head')=='auto' and phases is not None:
+        phases=np.asarray(phases)
+        if phases.shape!=(len(w),) or not np.isin(phases,[0,1]).all():raise ValueError('Invalid teacher phase sequence')
+        # Equal total frame weight for navigation/carry and throw when both exist.
+        unique=np.unique(phases)
+        for phase in unique:
+            mask=phases==phase
+            w[mask]=len(w)/(len(unique)*mask.sum())
     details=meta.get('release_anywhere_details')
     if details:
         t=float(details['release_time']);key=(arrays['time']>=t-.20)&(arrays['time']<=t+.10)
-        w[key]=key_weight
+        w[key]*=key_weight
     return w/w.mean()

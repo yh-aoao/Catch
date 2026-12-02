@@ -285,6 +285,10 @@ def evaluate(config,adapters,student,output,tasks=None,viewer=False):
         results[task]=dict(successes=successes,episodes=episodes,success_rate=successes/episodes,
             object_macro_success_rate=sum(v['success_rate'] for v in objects.values())/len(objects),
             success_metric=cfg['success_metric'],objects=objects,seed=config['evaluation_seed'])
+        if task=='basket':
+            options=cfg['env_kwargs']['options']
+            results[task]['basket_radius_m']=options.get('evaluation_basket_radius_m',options['basket_diameter_m']/2)
+            results[task]['basket_diameter_m']=2*results[task]['basket_radius_m']
         save_json(output,results)
     return results
 
@@ -427,6 +431,7 @@ def main():
     p.add_argument('--basket-phase-weight',type=float,help='Training-only stage prediction auxiliary loss; default 0')
     p.add_argument('--basket-throw-precision-weight',type=float,help='Extra full action MSE during throwing; default 0')
     p.add_argument('--basket-release-training',action='store_true',help='Fresh experiment: 2 successful teacher + 2 ordinary Basket episodes; release-window precision')
+    p.add_argument('--basket-radius',type=float,help='Standalone eval only: physical hoop radius in metres; default uses checkpoint (0.30 m)')
     p.add_argument('--basket-success-metric',choices=['strict','hit'],help='Basket evaluation metric for a fresh run or standalone eval; hit removes stopped-release requirement')
     p.add_argument('--eval-num-envs',type=int,help='Parallel environments per object during evaluation')
     p.add_argument('--episodes-per-object',type=int,help='Standalone eval only: exact episode count for every task/object; mutually exclusive with --episodes')
@@ -435,6 +440,9 @@ def main():
     p.add_argument('--tasks',nargs='+',choices=TASKS,help='Evaluation only: select tasks to view/test')
     args=p.parse_args()
     args.output=args.output.expanduser().resolve()
+    if args.basket_radius is not None:
+        if args.command!='eval':p.error('--basket-radius is standalone eval only')
+        if not math.isfinite(args.basket_radius) or not .05<=args.basket_radius<=1.:p.error('--basket-radius must be within [0.05, 1.0] metres')
     if args.episodes_per_object is not None:
         if args.command!='eval':p.error('--episodes-per-object is standalone eval only')
         if args.episodes_per_object<1:p.error('--episodes-per-object must be positive')
@@ -502,6 +510,8 @@ def main():
         metric='basket_region_hit' if args.basket_success_metric=='hit' else 'safe_basket_success'
         if args.resume and config['tasks']['basket']['success_metric']!=metric:p.error('Changing the training evaluation metric requires a new run')
         config['tasks']['basket']['success_metric']=metric
+    if args.basket_radius is not None:
+        config['tasks']['basket']['env_kwargs']['options']['evaluation_basket_radius_m']=args.basket_radius
     if args.skip_teacher_baseline:config['skip_teacher_baseline']=True
     validate(config)
     config['device']=str(validate_torch_device(config['device']))

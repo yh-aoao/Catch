@@ -377,3 +377,11 @@ It is eval-only and mutually exclusive with --episodes (which remains a per-task
 Example: 3 evaluation seeds x 100/object -> 300/object; 5+7+5+1=18 objects -> 5400 episodes/model.
 --eval-num-envs selects parallel environments within the currently evaluated object; objects/tasks are evaluated sequentially.
 The option does not change training evaluation defaults or resume contracts. Config and seeds are recorded in evaluation_audit.json.
+
+2026-12-01 evaluation hoop size:
+Standalone eval --basket-radius 0.40 sets the physical rim radius to 0.40m (0.80m diameter).
+The default remains the checkpoint's 0.30m radius. The override updates hoop geometry,
+reset sampling configuration and hoop-crossing success geometry, not only scoring tolerance.
+It is not accepted on train/resume. The override is recorded in evaluation_audit.json;
+student_evaluation.json records basket_radius_m and basket_diameter_m under basket.
+Different radii define different evaluation conditions; report separately.

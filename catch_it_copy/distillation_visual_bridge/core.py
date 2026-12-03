@@ -14,6 +14,18 @@ PROPRIO_DIM=36
 ABLATIONS=('full','no-position','no-future','none')
 
 
+def active_tasks(config):
+    """Keep canonical task IDs while restricting collection and replay membership."""
+    selected = config.get('training_tasks', list(TASKS))
+    if not isinstance(selected, (list, tuple)) or not selected:
+        raise ValueError('training_tasks must be a nonempty task list')
+    if len(set(selected)) != len(selected) or any(t not in TASKS for t in selected):
+        raise ValueError('Invalid training_tasks')
+    if len(selected) not in (1, len(TASKS)) or list(selected) != [t for t in TASKS if t in selected]:
+        raise ValueError('Choose one independent task or all four in canonical order')
+    return tuple(selected)
+
+
 def robot_input(obs, joint_position, joint_velocity):
     parts=[obs['base']['v_lin_2d'],obs['arm']['ee_pos3d'],obs['arm']['ee_quat'],
            obs['arm']['ee_v_lin_3d'],obs['hand'],joint_position,joint_velocity]
@@ -96,7 +108,8 @@ class Replay:
         self.batch_per_task=config.get('batch_episodes_per_task',2)
         self.sampling_mode=config.get('sampling_mode','per_task')
         if self.sampling_mode not in ('per_task','per_object'):raise ValueError('Unknown replay sampling mode')
-        self.groups=[(t,o) for t in TASKS for o in config['tasks'][t]['objects']]
+        self.tasks=active_tasks(config)
+        self.groups=[(t,o) for t in self.tasks for o in config['tasks'][t]['objects']]
         self.data={t+'/'+o:deque() for t,o in self.groups};self.sizes={k:0 for k in self.data}
         self.capacities={t+'/'+o:config['capacity_frames_per_task']//len(config['tasks'][t]['objects']) for t,o in self.groups}
 
@@ -133,7 +146,7 @@ class Replay:
             for i,(task,obj) in enumerate(self.groups):
                 for _ in range(per_object):entries.append((i,random.choice(self.data[task+'/'+obj])))
         else:
-            for task in TASKS:
+            for task in self.tasks:
                 indices=[i for i,(t,o) in enumerate(self.groups) if t==task]
                 for _ in range(self.batch_per_task):
                     i=random.choice(indices);t,o=self.groups[i]
@@ -149,7 +162,7 @@ class Replay:
         for i,(index,e) in enumerate(entries):
             valid[i,:len(e['depth'])]=1
             task=self.groups[index][0];n=sum(t==task for t,o in self.groups)
-            weights.append(1/(4*n*per_object) if self.sampling_mode=='per_object' else 1/(4*self.batch_per_task));task_ids.append(TASKS.index(task))
+            weights.append(1/(len(self.tasks)*n*per_object) if self.sampling_mode=='per_object' else 1/(len(self.tasks)*self.batch_per_task));task_ids.append(TASKS.index(task))
         batch.update(valid=valid,weights=torch.tensor(weights,device=device),task_id=torch.tensor(task_ids,device=device),
                      group_id=torch.tensor([index for index,e in entries],device=device))
         return batch
@@ -246,8 +259,8 @@ def losses(student,batch,begin,end,logits,prediction,config,lengths):
     # Fixed slots make keys stable even when a phase/group has no valid forecast labels.
     for i,task in enumerate(TASKS):
         select=batch['task_id']==i
-        result['imitation/'+task]=(per_episode[select]*weights[select]).sum()*4
-    for index,(task,obj) in enumerate([(t,o) for t in TASKS for o in config['tasks'][t]['objects']]):
+        result['imitation/'+task]=(per_episode[select]*weights[select]).sum()*len(active_tasks(config))
+    for index,(task,obj) in enumerate([(t,o) for t in active_tasks(config) for o in config['tasks'][t]['objects']]):
         select=batch['group_id']==index
         result['imitation/'+task+'/'+obj]=per_episode[select].mean() if select.any() else per_episode.new_zeros(())
     result['basket_position_loss']=logits.new_zeros(())

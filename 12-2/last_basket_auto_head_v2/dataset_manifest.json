@@ -1,0 +1,1898 @@
+{
+  "contract": {
+    "initial_sha256": "09262d5848c290477982d9d6451272591a5efbf59d07b892010accba44f3cf56",
+    "dataset_sha256": "e2dee764eb8afe45f69dfb74bd65e53f6d8a4b121a80f8b1955af21d95193871",
+    "learning_rate": 0.0001,
+    "batch_episodes": 8,
+    "frames_per_episode": 16,
+    "seed": 123,
+    "validation_fraction": 0.2,
+    "mse_weight": 1.0,
+    "anchor_weight": 0.0001,
+    "key_weight": 3.0,
+    "include_student_failures": false,
+    "trainable": "basket_head_only"
+  },
+  "sequences": [
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000032.npz",
+      "sha256": "55853b61bef7059401dd4e666e510360dde95fef91db7709d519ff0f1a5fa4df",
+      "group": "9b3fca5eb300e8f44d1152a32472ff209a7d8b222652bde49ec7cad8d13be6c0",
+      "frames": 280,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000035.npz",
+      "sha256": "87f08da2b0015596eeb7cda6ae36835e47e7ce3e0d07a6841e4532dd00fbad5a",
+      "group": "fbab4e99d075cf208d90573197e3262aa200755d5315b08189d868e31bf6ec7c",
+      "frames": 360,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000042.npz",
+      "sha256": "30f0f55f5b7e9f53d051871c8ca23b90050fcd2d7594b5fd9eecf6b902ce69d3",
+      "group": "374f38ce9c09398d28c7540c95ef6aa54d868a18511f1bfd822bd298258f018a",
+      "frames": 392,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000076.npz",
+      "sha256": "8a87078b7694679dc27fed2f95230cd73a36300da2b46125e96da0d42f13cd82",
+      "group": "4100058d2860c4d83853ed058a982e67ce6e4801dfefc531695e07db502fa80e",
+      "frames": 302,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000083.npz",
+      "sha256": "9611e4709d9947131c9122f30da69c8b08afb9f51a1effa187484d9a8d766f19",
+      "group": "7203d1cf1681ce6b5deb98308ed289574698bc35f5c3b8f5e21bb912ddc40d3e",
+      "frames": 134,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000085.npz",
+      "sha256": "608d9d816d48a9c54f2fca7ddf3c06289d39dea1c697d09ad16e78c621fab467",
+      "group": "579cd868f4fb026a11a8f4e1fbfb3c99fc7813aeb1211715403cb108e4a10ee4",
+      "frames": 144,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000088.npz",
+      "sha256": "984b571d8b9313fa901a8e9b085d51164d275f20eec0c0f016c86bb0491e7e75",
+      "group": "fca8087457a8e32a58d7afd1bbbe68e536974d2aee33f791bd4bcb6fac4fba08",
+      "frames": 189,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000109.npz",
+      "sha256": "781e184a8263841d3eff12c4266faa407f78cc4707982bd278b76855b10841cb",
+      "group": "e12ffef53dbd75baf6364ce55dd8aa3739bb2fd20547d5415741b1de0ff0e272",
+      "frames": 27,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000131.npz",
+      "sha256": "70cfb8802d1f6d9fbe2ff20259bc55faaa5f75f35ac9463bf1974b84fd6a6b98",
+      "group": "af93dd9c3ef48905a981db462c7a8074dd70ea74410e40fa13713f274530cac0",
+      "frames": 171,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000136.npz",
+      "sha256": "449eb854f042f26ae4c344bdfa79ddd4591cc518666fb1322b4b445819ce1881",
+      "group": "cecb04866630b980ce9de3e11080f56783e3b2cee30c26c651ddae1142cffa29",
+      "frames": 221,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_00/demos/demo_000142.npz",
+      "sha256": "52a12a9239847bd9a0c26429dbea1228ba442ed2881253952d5f970a8dc66789",
+      "group": "58c9c5bdadf1063d19f507d2b23293bc60e7bd8a5ca45869b4a5f60f8f0d6e76",
+      "frames": 153,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000009.npz",
+      "sha256": "ada64953b7b7f981223d34d3a242b4ff84d0f6e8d74bbd3137f2a6295df92e7b",
+      "group": "99be216805e40cd5d59acadf20ac7f55e4d841f4092b26ce842f2d096c57abf9",
+      "frames": 127,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000040.npz",
+      "sha256": "147a30c0b1f72cf6d253ddee44af980b25ae656d422c9a50e591cc086cdf4222",
+      "group": "c695bb5654f3aac41e2c4541edd3d695e9f9a49e277791f77ee11a40a0d4524d",
+      "frames": 203,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000048.npz",
+      "sha256": "497e883d9f3d14bead2e488bb334256d3836123d912457c84d79fa4884776c18",
+      "group": "9682b911db9046860efaf88d52af4bdb1bd6ee420dd3de43df34decc33fd4294",
+      "frames": 256,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000080.npz",
+      "sha256": "ca3dff8cf97b743a05ad39392f7a389b3a5c210dc68354f9959ac9fc619feb98",
+      "group": "6347cee7a4e537b99ab5a79c2d4f29859e7fabeb7b18f73083e0c237bc37cc2d",
+      "frames": 311,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000085.npz",
+      "sha256": "d0b0366b7ebde1f30c48a27e542a6d30fa8ce6488d98d7e8097b1976f7eaad1e",
+      "group": "4967050ea7a25e02339f336130a6c44029ff37f1694be85cf7decfb665f5957a",
+      "frames": 197,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000087.npz",
+      "sha256": "5aa5c4e144c616fcc4166cfc6d7b0e23af8db46871246ecc64a28db33bed673b",
+      "group": "945dbe8460c0e22292fa47c4eede6eb7f018b5db57a48457e70df51cce7bc0a9",
+      "frames": 214,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000088.npz",
+      "sha256": "526bb5110777246bdd61b34265d86a6bb275160393d585dea2609cde5edf89fd",
+      "group": "31528b524dec8c0f1330a0de13e2deb340f95038b23eda98f77aba1b554aca5f",
+      "frames": 72,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000099.npz",
+      "sha256": "3491922e9a056e3bca56ceed48a684d68e38111d6d0e6b573e8acc54072c316f",
+      "group": "58d6efc65d0dc057d31be5ee2bdce3e03618a11eaa82d964087c2444f1c5856e",
+      "frames": 424,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_01/demos/demo_000127.npz",
+      "sha256": "be01d35da05db570ab13521d6969efb53c7d839f30467e051d3ab4c51c20dcd1",
+      "group": "99ed091d9cc767f101d71ada2781340de75b89f45c3d7d52589a0345e835b840",
+      "frames": 325,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000001.npz",
+      "sha256": "c5d8a0fbe3f87ba839dd61f09e64f64dd66f77b4c847479975be2f141f7e8e15",
+      "group": "d739c9a0c2fc4369a9c62abb69c1f74d42cf1a91508673f0d80a4cf6ef8661d1",
+      "frames": 37,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000012.npz",
+      "sha256": "cacf9e7c864197a571dd1964510bbdc1c59d2fc3d7a7da484362ea8a98068d26",
+      "group": "854f32f96ef29c059779e0790a7bab6cf072fe8f87690a949217061c9c5a5b35",
+      "frames": 292,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000035.npz",
+      "sha256": "a70fd63aa7a01821dbd97205ffcbb92711960cd920ce7769a4f285b9ba7d19e6",
+      "group": "c8a3fb2f43697398976b9d2be2e81a1cb8b86e2a6e07a51e6a205f8ea9d57d8b",
+      "frames": 207,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000037.npz",
+      "sha256": "2f5e58e31977f5816db28b1296816d247f14cb9f2acbea4196b34c9ef58229e1",
+      "group": "dea7b4654265863c65fcccb5ce11cc942a2dc57638caac1d9ac9ba1c05729be0",
+      "frames": 146,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000046.npz",
+      "sha256": "fcfd175b2da080fcaab5bf7b51a9db7386ffb95b5749cca6234b167797b6b5e9",
+      "group": "2b9999c2bcf800cd214cc9c9c250cb2b6eadfdbb02987363c03c130a50ac50eb",
+      "frames": 267,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000051.npz",
+      "sha256": "314d9888d977cbd3a0519e6dfd9cd6b140ecd1bee773f6d4135b022ebaf77d54",
+      "group": "c9c7855ae97de2dfe6cab8acc5f0bbafe656f89ef22516c012cf47f6ac521b82",
+      "frames": 232,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000056.npz",
+      "sha256": "3de06b1db0e46d88c4a2acbdd2e4577cbdfb059f274853afab3ffdecf7675fe8",
+      "group": "5c87534a88f7d5093ecb22eff7ddc58ea891905846c01303c56ef9cff68c0d5b",
+      "frames": 120,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000079.npz",
+      "sha256": "8f27563fdfffa1ffceb9ecf00fa036fef7ea7d385fdc7e024411ce65f1606653",
+      "group": "85dbc6afbbb83c1577af7104983362c1a5d8b4fe509dc14075d85c29e2852ddb",
+      "frames": 252,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000098.npz",
+      "sha256": "9571139e85bdd698f290d13a575ff0c582e694c1eafa151c85055ac079b0da8f",
+      "group": "8eeb956de5348da84a2bf0754bcbdd46f20a56dfca66bc496f3ebc75570fe026",
+      "frames": 62,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_02/demos/demo_000149.npz",
+      "sha256": "87efbb2214cc681db7479d11166d8ded5d30282dae3f5d5292acf29bce765a26",
+      "group": "075545ce6f4c7dfb9ef404bea0a66f709fc25735b739c20b21567d20e83ea8de",
+      "frames": 139,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000006.npz",
+      "sha256": "3e1b3ccc99490335f4a3e11688cbadf7a102b495199fba18280871744638098f",
+      "group": "5124a1d3ddde52a1c2a97753c7368e16791e2fd210e60af34a2d4ea9aa99bdf3",
+      "frames": 170,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000056.npz",
+      "sha256": "f47b0ba3f751f7db4d0813bfd096c2a77a140bbf976627dcf1f8668ec2a3631a",
+      "group": "cbe21b7d17c8719a4697b41d49c2a927c25382963484329720fc64d6a9c012d8",
+      "frames": 145,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000065.npz",
+      "sha256": "4464a07096105c9a9f230354c6d8b51f62348e19ca4c686465432c11b4204d54",
+      "group": "e6315cca13e6471df17fea7225cffe3067b67c3fbe0c2fad1cb534fb8885c008",
+      "frames": 134,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000069.npz",
+      "sha256": "73d05c474ff7f512e820f7ef71bf1a3a1af306e112f1c7603c8bf3b96b3476d2",
+      "group": "7b362700b315365f39c82ce01500590ada2c89a6e95f752d022bc374b3567e16",
+      "frames": 293,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000097.npz",
+      "sha256": "96ad889f762e662ec0f657f6e84793994c015bbbc789f985be05cb2de8950bf7",
+      "group": "7881220ebe026bd66864dce19a8796cdcbfee364569b9684319bb327c67ad4fb",
+      "frames": 253,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000110.npz",
+      "sha256": "cabb1bcb77afbadd77d1b16ffa12acb152de03804d5f6cf537f1f75c4d576c03",
+      "group": "ec9b7240a902eed0418289c238f6c63d4f29cad004a8dc657b059fd8bb6f3b7f",
+      "frames": 216,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000122.npz",
+      "sha256": "ae77a117eeed77a816e2dacc03f9e1de97b70f751811c4c15c554b6af0d5852a",
+      "group": "8f40db6db9796459c1c83acc046f6f37c041476782843d0fe54295c4353bd01a",
+      "frames": 323,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_03/demos/demo_000138.npz",
+      "sha256": "d474479492437e60ba6809f067286044ee1b17dd61783d1df5b69a42609955cb",
+      "group": "8fbb78e37f1ec3fc83f1cb089e9fdd0d6e86fa60d6f2796046e816d831263e09",
+      "frames": 213,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000004.npz",
+      "sha256": "a32f2877a825f4427bdae867dcc475cdf7679ca1f3fb4ed2b5d292a81561d559",
+      "group": "4d9a303936c2c4ad3835ac8b07554a76c0f4cdec3461e5963e8bc716e5c8adab",
+      "frames": 204,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000009.npz",
+      "sha256": "30d7e4b81039e62a8e810ec0b7513f2bc82bc869ab8bb84116a6aa012afadb44",
+      "group": "9349de23e87a4f2f4268abb378b96c17acc5a64f5f0065a82065d01642601587",
+      "frames": 122,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000074.npz",
+      "sha256": "5cc0eacb89f3431e1bad26392a54c8377be7b9670532f770dcab6d382fa429a2",
+      "group": "8c7607b291667922fbf65f717f75050639090e2bf9367c39e2f9024b4027a134",
+      "frames": 292,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000079.npz",
+      "sha256": "5d80d2df771f9a3e72ed2e5d83cf0b315067f3664a99237ec797689767f7f350",
+      "group": "7f3d9abc38d2bfb38b69d73380b6509d33b275fe3b08445f656de0c99cd15cec",
+      "frames": 194,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000081.npz",
+      "sha256": "ee70d1a1b9a6713fcabd996c9102e103ebd9d6fcc9634bd0260baa12c6131540",
+      "group": "c30e3cdd44255279f8bbe68a13c6ffa3f626a49f57185879d33de222568eb28c",
+      "frames": 283,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000082.npz",
+      "sha256": "9909c71e50a56889588973ebb9405455940782e90f1b1f8f7d8c3820e7e27ff4",
+      "group": "0b4692b6f36ecc5b32053d37bdf2d26320cfc906aad6313a80fc93f39a858521",
+      "frames": 294,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000096.npz",
+      "sha256": "a02e10f13b42b24128f62242c9d19b6d00ff82e43f6e60bde35041c9fc453b07",
+      "group": "cfe57f08a81c39babc12109939e5c2d74b93159d6cdac5c52337c7abab11e252",
+      "frames": 163,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_04/demos/demo_000101.npz",
+      "sha256": "1c2e6d15ab14bdf16944812fc78fa5279e256ebb7a459d17fb68570998f88143",
+      "group": "ad98611e1b288ee05167d136814baf90a355c450d3d735717379f80b0f696126",
+      "frames": 269,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000003.npz",
+      "sha256": "c1301bae886ecaf4b7165eb8253fc056bde2e5eeb67e97bf79f064de7b030473",
+      "group": "adf49e22900c7f65ab52ded50f7a30b05ce608c5fc6f3853b0b0a6dd3a5dd2c6",
+      "frames": 129,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000013.npz",
+      "sha256": "17e4f06554f633a12e7214c285415e2106c226c3d2dafd38a081c4026f95c2d9",
+      "group": "d4802a9d02800afabf71f522164cfcbac14ab6afc4dd1052fabf2d4ea2d5339b",
+      "frames": 210,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000014.npz",
+      "sha256": "e370d48c2e29826ac888b56d3f706367da2704d887330b25b45e27682cc19227",
+      "group": "f0da5e12523baf5155bad37f60f5a64a732e3059198683208990d0f3d03d0875",
+      "frames": 280,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000036.npz",
+      "sha256": "faaf18366ae28e491ec13d4b2d7a0230a5f17bda331a3401354760a9d9abdbde",
+      "group": "afaf6fcc644007dc68c89d4ef3e6a8d9a27834317a753e9ebeb7b43b0eed3126",
+      "frames": 165,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000059.npz",
+      "sha256": "a28c43e4b07275a02da47c8b58173ce3fab4c467251abdcf23de22d03175ccbb",
+      "group": "e540c71c8b86fdb385763c44216acf9f8eebdd835b88b4914f90a4895cc98159",
+      "frames": 155,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000073.npz",
+      "sha256": "36aaa8eb305c68d26847962ea2a4c0ccc853714f6ae1462992c8747eede9fac0",
+      "group": "9a859610a414f4bb82155620059e2fa9a24c96c12fd67287a849cdfe6c3b322d",
+      "frames": 193,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000079.npz",
+      "sha256": "dda0878b9bc45f357e0a636a345373e577b8d8f50d65f2b85dc3df7e2f52afc3",
+      "group": "1029e928c4bf67611f86a4daff13d50ddc75b0458cfb3d1163ce0c5715752484",
+      "frames": 239,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000081.npz",
+      "sha256": "6bcc594caa6e9073a86efdb47b2e673acfa9b9b7be77c9fb6f3e8bc872866e04",
+      "group": "4d587f3f143c14d0a27a79b99ed1f49ff6a891337c3006f883cbc261c65e6d4c",
+      "frames": 139,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000086.npz",
+      "sha256": "a5a67aa56cb8a17f43f9ec5d9dc8cbb3fdc7e4c55e5f8359afd362c4dd0f828f",
+      "group": "a78fa2a738cc62b41b81c7620e07b48d1f7c55043c35ea54223b7ab16fc606b9",
+      "frames": 152,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_05/demos/demo_000088.npz",
+      "sha256": "29b014342e983901051881bfd16fe7fc1b5f12c823cd4101ad621466b616b67c",
+      "group": "f924199f0cc4bf0badccd876c80b6975afabe46f52ba047d91e32641badf1c17",
+      "frames": 166,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000002.npz",
+      "sha256": "f70e038876864ca7b9f9244060c20f00045e016648e16f6fe911777e01a9f573",
+      "group": "03945c986124e5ae35517c607b625357fbc933b1426ca531f27c483a1f69f4c2",
+      "frames": 138,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000012.npz",
+      "sha256": "7db132515646231cc7bf88268dbe4cbb5c659aac5244858e835ae1d03f8b7ac1",
+      "group": "8792ebdec87558a238d4127d6d9fe3326b33fac26e4bbe1b6bcd1f7c24fbb9e9",
+      "frames": 169,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000017.npz",
+      "sha256": "b26b38abfd7f8a3b3ff56e1aeeddf77e04a859b29020b8ac7cb0aa9d357c56d1",
+      "group": "e950221069deffdcc3069d43b1691563735ce55cd30a393cf6083d6215c11666",
+      "frames": 205,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000018.npz",
+      "sha256": "7b1822283060afef8eade1b957e42b0916e730c020ab8e692697e2acf55691fa",
+      "group": "853ae7ddbe1d2dcb03817b26ce2548affec15ad8cb7f07cf6246ab555163de16",
+      "frames": 176,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000040.npz",
+      "sha256": "028aff15c64bcdf5e521d58b42ddc573b712192d890bd13e5c9cb6347e38e322",
+      "group": "86f549fcaca16757187ec71dd2a5936ff59068f03060f1f164de6b13ccd05129",
+      "frames": 374,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000101.npz",
+      "sha256": "fc18dacfc38755e0053fa7cd03422eca0e3e44aa0276e0c64f3bb2122ef403f2",
+      "group": "dc4f62e068d14e5cff616118f87066a83009ab477caa2a9aed58d90dfc3a2e97",
+      "frames": 219,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000113.npz",
+      "sha256": "26db6fbbd0085b1dd27d9d1f38e65487cdf2ca102c50951954548f19a1c933b2",
+      "group": "36204287be70719f012bdce9cc5185b8c210b55291084e66371321806e9db382",
+      "frames": 210,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000115.npz",
+      "sha256": "4e1e6d75fa2da8f63c47406dc1cd87e10948859a88b88b2d440f4e0964bacfa7",
+      "group": "18265f9b3adeb92fcbd08ffd751345c4d52267ed0aa1a9077f5cdd4c27cf231f",
+      "frames": 1345,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000136.npz",
+      "sha256": "c73ece6063b03710f02db2a8f3e87ec9ba2042bd8006ac376abd94589eb06b6d",
+      "group": "f047a4e70d520e4690b500a2567442d4cd63c5d056f23c09a793bb248547ff92",
+      "frames": 38,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_06/demos/demo_000147.npz",
+      "sha256": "a232dccc9047fd886974e164e51448d10ef7aae4f3ec8d8834d14180072ff0db",
+      "group": "673753e0162fe056bd3075c068f701b9572862967749107fceba5d9cf7065cb9",
+      "frames": 220,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000004.npz",
+      "sha256": "0ce9a7153a0b3ffcd1973c3441023be365ba0b31b82abb103474886ffa2ad5be",
+      "group": "e43d49d7f0955afab4c80968c01e8a4f8d3ca09da564b5a9c2f4f295a42c1e57",
+      "frames": 237,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000007.npz",
+      "sha256": "14adce767c16fc93c38cfd515e261a66b9c74799a73de7777f066324d2a47681",
+      "group": "7a593bada366cb0fee462ac70bf3a0f4430c44a82055a4974b5a28ec7bb61755",
+      "frames": 201,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000010.npz",
+      "sha256": "767f480d769b31262c10f34173940e83053608479844fc1bf1bf4bc7df255660",
+      "group": "46536e730fa058d04b435317d989e45793f93b105b0e776ef03fa34f6eac58fa",
+      "frames": 140,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000045.npz",
+      "sha256": "94a96e20f358544a9b1d50736c5fb219b296ceddcb30eabf9f9d579e938368c8",
+      "group": "d57d4505d1b988725769370e8d76802316e9a6ceb82571ee6de9ed0eb71d40c3",
+      "frames": 76,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000057.npz",
+      "sha256": "bbbe8d76b4655fd0b94ecf4a1c87a5ec9cbe2e2ea5fc6df6d3319bf4994d4b70",
+      "group": "6fe1966a0fa4750881d774fb5f3002ae3c736657aef7f32fde33f3de90e37ccf",
+      "frames": 129,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000068.npz",
+      "sha256": "b911b99a182f0e44cc43ae7f657c415dcee8b36c59ad280589600103751017b0",
+      "group": "7f3632ed15c66de9618c8ae33d32359380fd110cdf2eb8fb7f318887ed774093",
+      "frames": 180,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000078.npz",
+      "sha256": "0c24c07723018eb6fb1d0c1866e545eda5f733932bfa86532ab63ec7696f04fd",
+      "group": "f8a1c658ffcd26e686a7695e5f2587fa9bdf443aff2ed227f63eb8b1799914ad",
+      "frames": 208,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000087.npz",
+      "sha256": "7f65af3452dfda9c404fe9512a8344cc01ceefcf8724296cdc5e2234768d154e",
+      "group": "1e22991bb6582868f8abcad934df7d20185c18b3f2e0c8eb6d9c23c60ea5a1d8",
+      "frames": 147,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000094.npz",
+      "sha256": "3a7bb71d1b3f0a84470d0e6641159ae429ec93f88462e05a28950e90d38a399a",
+      "group": "9614b742abb8be96c8ce8cde9fcb0b84ac5871e1c40a8aa3aa93b404e313e8e4",
+      "frames": 183,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000100.npz",
+      "sha256": "1e273a3b74bd5e86710dd6ca5ae6d1612750d85b6d7cf1af6bd83cf5c8fb4a43",
+      "group": "fa416cf3dc6a7f7c28adff7e7e9323d2dc4c1fb98d8091c48028a8216cf11b12",
+      "frames": 252,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000104.npz",
+      "sha256": "2656274a25ef352c4eb56d465f19942b9f3e0b50edfdba5d70797448c1e0c23b",
+      "group": "76b2a22862d102e845b8a21527cc987d51748c0d893dcd2cb960a85586e865f5",
+      "frames": 218,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_07/demos/demo_000106.npz",
+      "sha256": "538b60ef142d844e6853f19bc22cf4c63a58b5ccf75b136df4998b1d5ee0381e",
+      "group": "62e2151e22bafa19dca7f95ca0210d10389423c1cf4c7660f8720854ca93bf03",
+      "frames": 150,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000023.npz",
+      "sha256": "5ce5729f79d956469cc40c125431a71498a6841c434bf9a5c405cf5127ef9c03",
+      "group": "5eaaa93e68b24ea814f12b81b63ce892f1cac105c8b152b70285fec37344b8b2",
+      "frames": 381,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000026.npz",
+      "sha256": "1f563ac1caa9f8a56f9c304d1efd404f6f94126d9de9c38382b09b8702d98a60",
+      "group": "cbdfcd220e11977333ce8d1527d0713779b1cbd2f64057d83194993687bf8aea",
+      "frames": 285,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000056.npz",
+      "sha256": "03d11537de024c678b0b670f48f22a19a681111dbbec72d40fa20590eb270bf1",
+      "group": "c8d0acdcc2240688d0fd5bfc70f4cc761fa8b3a4808fc6a54e8711d0be0b098a",
+      "frames": 120,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000076.npz",
+      "sha256": "44bfe7f2eaf1a7ac0ff0dc65da3ea2a9329b3b88f3a91e523bab938e13e1fcc1",
+      "group": "da1f3c2fc75346517f2fe449dfe7352595a5dba3a357aedc85d0c454d1c1e64c",
+      "frames": 293,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000132.npz",
+      "sha256": "de42fe126e95ea961041a8f787afa96a7b9ff3e0b1e9ca6f3ea85a9e7a541e5c",
+      "group": "87611dfac020bb03a6eaf55a41c1274d56a44a0abd94ef7c876c43e0c89bc333",
+      "frames": 251,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_08/demos/demo_000134.npz",
+      "sha256": "1b9be1b14611ecde716b1d6c5b0501e7078b2cd451b1d62851f3e4440cb5914b",
+      "group": "dc6c3756a5db0a3b44cea883cd3f373a7cf6def71fe6d60343608483ce1fa35e",
+      "frames": 229,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000033.npz",
+      "sha256": "63506a4b51c89e5c4fe0d4226b6a5c375b08dafcdbd938bb1d6d270e782e96e6",
+      "group": "083f8acf7c0e3a700c8d2cab6398c672747ad66340fadd1164bbe6fd15ceca8f",
+      "frames": 177,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000041.npz",
+      "sha256": "942233804467438e8eb497c053ac936ff805220dc58d6951380b2682113e0726",
+      "group": "314ffe116565efc0ed621ac35b6b44a78c69874402d6a670133c6ebe741487ad",
+      "frames": 166,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000043.npz",
+      "sha256": "db73c8b5cc97017bb767afd2f201a1eb8faa6cda46e3fb12d908acea1e71f125",
+      "group": "5da6d8aa757aecc96a9d8c5cac8539bdfe03f15a9789d82edfbcbabe4139005e",
+      "frames": 190,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000083.npz",
+      "sha256": "bbc33eec7e1a95e41df40c2a6b1694b2a2278933c8de43d699c1f8b57a850ffd",
+      "group": "0037d316332cd696f3648cd16b1fc9c2b7bdd3b04ba3da5d1ab1a2a134880da1",
+      "frames": 34,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000084.npz",
+      "sha256": "885604224e3b6d5c07364514804fc0645a633135018afb6b3f915a6d16fa87c2",
+      "group": "7cd6e5137de303119b1ed1d1c024d5148837a1aa201e24135d03ab5a3c10dbad",
+      "frames": 230,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000087.npz",
+      "sha256": "f120a60ed74e0f0b8775d351d55f5c449feaf9f584cb318c68de783f72d9091c",
+      "group": "845cc28f29fae2e413137a175ffca7e318867a60a3971f2973e388b56961c538",
+      "frames": 272,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000100.npz",
+      "sha256": "c18436af10716d79bf193da95a18761dec916a5e7886bdd7e9c3355f90291bfe",
+      "group": "ab18f667d2a662f049901b5c6a395b5965703fa4e868530a42289e7e871de3e2",
+      "frames": 167,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000124.npz",
+      "sha256": "4d31f3795ceca08d9379c6a4f5ca4bfaa62f2f59360d8ed3f3dd771b47a7f096",
+      "group": "2f898e14336ea30ce709653ee7a0282b890dcec02b8535e77deb8027ed90495c",
+      "frames": 363,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_09/demos/demo_000131.npz",
+      "sha256": "55b21886ea61b1fd6d698a9fc9721dcd9a224919229da6b97ad847cbeda859f2",
+      "group": "b3ecdc2d09bbc77ffd0fb5b64c70f8fd5fdd92580199bf15ffb85bde54af39e3",
+      "frames": 174,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_10/demos/demo_000006.npz",
+      "sha256": "6f6c6b1c4aa673498aa0363a43abbbb6a02795a93aaaf8c12472bfed1fba69f8",
+      "group": "b4736b78a97d51b1c57f2ec1ef2631c2a843a5d9d6dbc47351100e480b6f2680",
+      "frames": 252,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_10/demos/demo_000041.npz",
+      "sha256": "c35d8b74d7a0973530b4d1b5d0c2662e46e51d1eba08f5e348e104ee76ace42a",
+      "group": "14592c6b2a7077309a6d305904e3e4f5032f17df166d0a479f3b0b88c270c55a",
+      "frames": 98,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_10/demos/demo_000068.npz",
+      "sha256": "8d5c262c0e6ca909a771ef841d88b86369d5c0000360bebf367262ccf17a1da3",
+      "group": "9854517bad30df7dc9e4593a45264bb40a97dee9de7ba18ce5975339b67f757d",
+      "frames": 278,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_10/demos/demo_000077.npz",
+      "sha256": "37ae4a94339dc2a4fd6081b60a7f81a9816b72e6f2b38f15b30ba5347a21f623",
+      "group": "67981c60ffe7c0c28f4b1a8b481440f2e411b36d16856abc8e19ce8c08836a0d",
+      "frames": 31,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_10/demos/demo_000112.npz",
+      "sha256": "cccbd1a9cad21c1084f31cfb9406fdbbb6228c635991cb67cb0a6b45775e1ad5",
+      "group": "e09741cbaa851a80d6d6e32e267699eb0bd19302cc4ac0f2c759c89a9ce47cb6",
+      "frames": 235,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000010.npz",
+      "sha256": "c523960fad51247b8324b16a544e08126df395e77dfd990b2ac942bed24d8a37",
+      "group": "cdcc55bdf87a0175c42c35d8158dae428343f9e9f9d97c3c9b79af7bb082ddee",
+      "frames": 262,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000018.npz",
+      "sha256": "d68579516ccea7b899910e998a3c5c2383a512d12a7f85f5ac61672779efff01",
+      "group": "1014d8bb03b2c88de75ad9895c33426f0e90d982b5b73a93036fa1dd81fbe4e6",
+      "frames": 151,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000024.npz",
+      "sha256": "82dda76cc81a31fac505c8fc6efcc750322c04349dde3a4e441aa714e2587cec",
+      "group": "ad988247ffc878efafd9790c756f5a6c6bbd68ff162f634775480034e03af69e",
+      "frames": 293,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000032.npz",
+      "sha256": "e1aaa3ec68bd4d820ce40dd95a76cffd1b4db20d0a8815c669aab511ddab659c",
+      "group": "18c77864402ac16a950b26458ae117e63d463f29c21a8136b90e7225398be9c2",
+      "frames": 183,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000043.npz",
+      "sha256": "03acc9529f4165310612a27c8665bf065516d2c1deb3bcfa95e646d8b79cd9ef",
+      "group": "d29562144d39e773c442b1e3d6ca37025239cf746a5048f70fb171bae53efc9e",
+      "frames": 236,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000056.npz",
+      "sha256": "1421c1e1bb6e348539a33af51b7b178affe19185ec23c64481356db924d5f5a5",
+      "group": "e7ac276a58c9880e07f4b37f256830d0899a559990f6603a1fa84a2a719f381b",
+      "frames": 253,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000074.npz",
+      "sha256": "4bdcb1102c6e451f1d248007984f727212b7e813f1a8ade1ef0b5138818053aa",
+      "group": "cd263ff8e6f0e1f633cd85109d8b23f83d84efe893531a9745b9a0cc8cdef5b0",
+      "frames": 186,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000078.npz",
+      "sha256": "ebe000989adb6d72cd72a892b6f565b983ccbd4ef6e6fd66c402daeb34af2b95",
+      "group": "7111a8e62e0ecb014ce9a0dfdc18bcaf27f5757023ac2875992b7973d7e2a93a",
+      "frames": 296,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000080.npz",
+      "sha256": "967985a45cb31ddafe95e08949b0c3cadf34fbf655ecd5a3a182bf63c4485cf4",
+      "group": "60d7870591128d52ea33f5d1f0263e2df83fccf0fe72e96449b127b8a1592376",
+      "frames": 174,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000088.npz",
+      "sha256": "7a48cd1f54b823247784247b91b56742104bf4d3b6f955924ba24624b498f8af",
+      "group": "28d31ee972fc1aba660838e45c841ad9495c13ae3ea5f52ed549e3924609cf9d",
+      "frames": 139,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000139.npz",
+      "sha256": "f64e2a511882d340d9975137758c9cff5ce24cbb22bca069d2427a0e92e0e48d",
+      "group": "28971344146a92918dd3382e5c5b6c1421512cd2d1f9c3f174925beeaef99f50",
+      "frames": 300,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000146.npz",
+      "sha256": "d355a1824825fb40a024f83f99628673a5498113f806398f076a193e1d125f14",
+      "group": "5ad1a1ef033615b3f2a3a000f88fbb763bccb4bfe21d62b43f53f23b51480452",
+      "frames": 191,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_11/demos/demo_000148.npz",
+      "sha256": "dd78499c849cfc84f5fbf44a8b7114625f81fa9baadad98c37a084e62c20cbc3",
+      "group": "d84e4aaa57dd0717ab153c18df780a153d48271e55872b9eac41cc7c7cb9980b",
+      "frames": 249,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000008.npz",
+      "sha256": "95f2640382b3f662e7e1d549fcb03dcec6129f7f804354c1be86568789a2c959",
+      "group": "c03669ed9628f54c3b1d859d13517770890b42acff45c6943b799e945f82c079",
+      "frames": 219,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000024.npz",
+      "sha256": "8e83289676704776532366ee958890fa7f7a6403fd375ba8d4dc02405c335dc4",
+      "group": "ae8fa78bfbf9f450277708e0122ff004d243b10e547dbc05cd76be9c0a25b732",
+      "frames": 207,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000056.npz",
+      "sha256": "cf1f3488fc21a1a5c0c449bacb3e602442d8a5f8ff4c3188dd3f3582b661e67c",
+      "group": "7f3275cc5d0a6905c286a75b8c2609d0d4b1981e8c44a10af0e44ebb97b57543",
+      "frames": 193,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000062.npz",
+      "sha256": "bfcfed86963a49dd012236f25512cbd1fbfe00a69ffd753e49ec9b76a2977a46",
+      "group": "a7eaf6c0f61bf904271f17a7b83a896ef5ff83abbb55346b89f95bc0680cfc8a",
+      "frames": 376,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000083.npz",
+      "sha256": "00d9beb8f48ae915475b65bf947e9f5394e69ab4cd1381aa7f389ab2784df2a3",
+      "group": "2f6b679ef217c223dc88c36305ea641e4363352f70bcd531ae55a2bc990f8212",
+      "frames": 313,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000094.npz",
+      "sha256": "94d2ffbeba60c3405a9d230aacc125df0ecde2df08aa1afc1522f42e60e27457",
+      "group": "6647bc677c1a79df1eaaf955a51154f9c97fb6215f1fa7272b6feb68b674e63f",
+      "frames": 200,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000097.npz",
+      "sha256": "88b1f15735ff228e534303eda4e581c342d06f5b7fa6c2b117f9d0998259727d",
+      "group": "77c03e1a714a0e77ee04bbc383833a16da0aa3a09baac7a1003df6577766d727",
+      "frames": 254,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000103.npz",
+      "sha256": "bef8da527b3ee82c016db11b1948ead68f663f4caacc9238e50dabafd477e29b",
+      "group": "5ff910e558f30392ff0fceec22f3dfd7ada891dec7524fa79fdc55dde881422c",
+      "frames": 360,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000105.npz",
+      "sha256": "2c2e7d56d0f6171a5040994e9c2844d5b958e86d62c01cd23288f3bf38e0650d",
+      "group": "6ebf7c93100b4083d2d3c114f493faf22b350fd4f90a383ec9bdd7f21ac5dfd8",
+      "frames": 350,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000120.npz",
+      "sha256": "45aa9f16f0958d7593fdca373768324fe04e6a86ec6227d7b6a6bc4149254a1b",
+      "group": "06721af167c3d9fedd79f2b5b1589f3e953c3b83c2a97ac7670db2b84b297dac",
+      "frames": 291,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_12/demos/demo_000142.npz",
+      "sha256": "ec21c03808b3c2612efe8379058a86a47061957258bb414f5afe3dea0a82062b",
+      "group": "289cdbdc798b93a0d837219f75a1114630fc62771b6c0dcca1bdab6bd2643fc0",
+      "frames": 207,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000000.npz",
+      "sha256": "2193b7aacdbb5bf26f7aee0fb68c128732d8cc81d286a44752b32b7c8de3d827",
+      "group": "7d014bc61669af7ae4aa58ec227d2d40af9e570b4955d07fdda8667bb25751d6",
+      "frames": 278,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000019.npz",
+      "sha256": "8d3e8efc98485b8c03ca68274b3d972f94353393d3ad65ccbe365a3fcd681441",
+      "group": "2b2c43cfc08bf4e8df9fc0e4afad1cfc0c41241d603418c5d547df35953c1bb8",
+      "frames": 274,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000020.npz",
+      "sha256": "839655040ef4de91853fc7ced926b902167963c84d6d00939925ea73d0a3f4c6",
+      "group": "dcba03bf5b36d13a699a9b411ac5fcbf67706e3fb0e6120122bfcb4ccf1e0a66",
+      "frames": 193,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000024.npz",
+      "sha256": "af859934baab92a8fd0bea1741ff99c38ca70fb8e2fab97e4e663583dcb8adb1",
+      "group": "d32c985dff0c238ceb68d8b5caea30f7085c1abfcca7d4115f4d3eab98edf559",
+      "frames": 285,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000043.npz",
+      "sha256": "b1ff9614ca8e95312ceb102352c31e6d53d876e2d33e3921fc9fd6e9c7960b59",
+      "group": "9c29a33e06e7ec040def4742f494f4fe789c7e0444d12b7d1a2721f732c3f533",
+      "frames": 273,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000046.npz",
+      "sha256": "b239cba7bc91191ff01736fb5dc7d2cf9a2aa6e2eb484ec607b4dcccefd60c89",
+      "group": "451dabd9cb43a9d37a10ef73c64277dd081a5e6ccee4dc65aa1dadda98608bea",
+      "frames": 429,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000072.npz",
+      "sha256": "e1e42f723ed720da94f52d731eea111b14be5e45c5aa8fb917bc8c99c2e297d1",
+      "group": "dcbcde962db8dc38106835c4f35ff956e7592aaed8eb4be73ebac63d71652911",
+      "frames": 188,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000085.npz",
+      "sha256": "730c2c5c2d63f083973f279049c40e40469c285ce20d86a6389e6a7275df7148",
+      "group": "b52756c7f14f9db1bcfd89878fafd72048323a0b4f5915f0f592cebbc4740cda",
+      "frames": 64,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_13/demos/demo_000088.npz",
+      "sha256": "28408f77e0892eb18c0084b3820a6251944071b417c459e6c9e72948653813fe",
+      "group": "b67a864d830c6912b316bd3e7bd4156a3aec08d404d5298082f9b901696545e3",
+      "frames": 33,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000016.npz",
+      "sha256": "126e8075333c6c672f1f4808790c21d3918af6cacbb2e4b5223beaf9a4e3eede",
+      "group": "96ea1a03aed19c1a75618a5545c1593a2500177ab4e6ea77ec36494ab919d6e2",
+      "frames": 105,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000022.npz",
+      "sha256": "22c92b79cc9400efa9fffe2b7dccfb75545cac17574bf7b040f3ed20baf21830",
+      "group": "46e727dc0a6e7ab30133f70be204c65da2aecf96af19ab40ef01d1b9031a55c1",
+      "frames": 233,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000023.npz",
+      "sha256": "00e13caeef7ed2fec65d0f1e1d9b171f5028316150eb1087e6f72afcf3c71d13",
+      "group": "c715368d8e89103843fce98efed7d82ae4bf058ac66b3933e345bdfb76e8454d",
+      "frames": 252,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000090.npz",
+      "sha256": "c4ca54babe111055fb169121f301880098c534043e0d543936f475d15481014c",
+      "group": "688d9d1e4bc1496c088f748497937818bdf48a2db6068ee025117ca7b4c754e3",
+      "frames": 168,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000107.npz",
+      "sha256": "0b6bfc43ae5997b3cfe154856301d819c2cb74a097d0962847b94a4d4afc4c2a",
+      "group": "224e796bca132e1566a06e3820b0c7f47f2b14b9b8d7a1a9b7fe53d63b77bfbe",
+      "frames": 72,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000121.npz",
+      "sha256": "3909ed3884c3a8c6c786b49cdf34acd409dedadf6b1ef0bf396105e762162662",
+      "group": "6fa3ffb6d7bc67b33d2a2a7f28db029dcbe9cf17a5c80ff9df96eda6e680f914",
+      "frames": 278,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000122.npz",
+      "sha256": "79472a2d8bf440acb0939e470fc1c29519ea5598aeca9997296a5a31ddff9735",
+      "group": "5e14aeb686bc6323f5a35c99895f3f9ee6a6e12d8b05ef1c976b0174f4d19341",
+      "frames": 218,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000125.npz",
+      "sha256": "b4e0b39405fa8bccf631dc272c59301232c72539f8af157e97dda5f460994ed3",
+      "group": "d9e4e89510a3301a93800368964137a0dc37054240e0f2dd9b374a07e9eb89f9",
+      "frames": 234,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000138.npz",
+      "sha256": "c71bd78e6ff4c1aad3f51af6c2a6e205ca9c0641946c2e11213c5b8d6b74b765",
+      "group": "dae3abd98d4760ccc41f2c15afb8d5b8119843e9c219a340c5b6d87629a813ba",
+      "frames": 358,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_14/demos/demo_000148.npz",
+      "sha256": "06f40714e986b15a001ac937b62fab096846a4d8742616a7217da1df465ea20c",
+      "group": "f3c098abf63ed25476189c28582cd755e4d2d0f5438dd0bbfdaec92d0f3704b7",
+      "frames": 177,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000001.npz",
+      "sha256": "6f8559da2a992d6ec95b6935663968fc39c07291cc6317b380220ffd26956640",
+      "group": "f9e47735ca86284e540f7f6d6831e4f253f745143acb4e53251c8e0ada8342d6",
+      "frames": 117,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000002.npz",
+      "sha256": "d42355bfa39cd8ee6a47396e7e2e6d8f3f7f2ad92ea6c67375b2dd4bac64b086",
+      "group": "35209c00bc11ba263ac4f2a4691a5c165a1fdda9dc470acad6c39e915e6e4706",
+      "frames": 262,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000017.npz",
+      "sha256": "b35b459d391fabaca83548afed91e276baf91c74f866bf099e2c5b1f12fd026d",
+      "group": "1fbd7a2e60ea744c4bef6dac27621012d82fe0edd42b16dc24478237dd2059b0",
+      "frames": 60,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000023.npz",
+      "sha256": "aa0365ebd7caa0c688024efcf2f1cc7213c3e2429ad31dcafef3da87a4e8b8ef",
+      "group": "f7592d6cca6c0350e14bfe4a54a86343fa517c14d3dc984532200a79306546f6",
+      "frames": 160,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000027.npz",
+      "sha256": "7397a0f1a0f9db8539db1cbda16edf7292f1d03978046f26b10265874c294f57",
+      "group": "cc1e04c6eaca0a2767bd42d23d216497cb5a0617b30b4e758b97c71dd081d358",
+      "frames": 165,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000036.npz",
+      "sha256": "98386f1e8f2984090f46459a84b5c39f2c6645ea50a9235a57a188642d19b185",
+      "group": "6035f3e61f6eb977f058fd4749b1707b20e5c5edb6e40f99c6e0824ad7561691",
+      "frames": 350,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000038.npz",
+      "sha256": "fcc852d02a59970e264566c288284a1a64c78a8a2e225b1a3472b7cd80f88d0e",
+      "group": "ce1fccac79e4f2247a8088fc9f704e24e50831e1e0915796aee291b93679a068",
+      "frames": 350,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000059.npz",
+      "sha256": "db986f6fd1c5751ca0a1f42e2412e12850efa61186c660af30182cfc6700b028",
+      "group": "77dd5f1fdce5f2271158cdb2569c5cd4fc1a8e8c760ec9e45d4dfee67bbee06a",
+      "frames": 158,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000095.npz",
+      "sha256": "a46b3ef9515e49d28bd216e0d19bf807c891138dd34d91f506f6f235e38b117a",
+      "group": "1dbbcc661670398d13cb07801da15baadfeee0474211eb28db2a32966d16ae2b",
+      "frames": 263,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000096.npz",
+      "sha256": "b85a0d151d5fccb9292e23479f6e8346f0c390702f324a6b12508485142c49a5",
+      "group": "f59d8c51a0d1a9bfb7410b29cefe966750e72e3ffb9b8ece341ba54fb34a2617",
+      "frames": 122,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_15/demos/demo_000109.npz",
+      "sha256": "cfefc3ab74458470e95e2b3b572c1dae8a83fff0a4e9ffc6eb612938b8870d76",
+      "group": "87bbe5f6aa0cb831dba6240d16f4f43814ac3f9b104ddf84bce71a69d1a4bffa",
+      "frames": 460,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000012.npz",
+      "sha256": "1c5e7eb1fe6341b3ea2b92fc9f4686bcae656edcb9bf7b6add51fcef06063213",
+      "group": "00b1ce36456efd8cf40699993f27afec89b6e5aa0944807e8a3eda1ad80ad091",
+      "frames": 381,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000017.npz",
+      "sha256": "c07af48e5fe86e88ae68be847c68b6339557f5ca43ebc1603067e709a4b9d14c",
+      "group": "b67ac62b1d6b2c5defa0341715f7b31df8785349a0ab4d41260c811a47fd8c3b",
+      "frames": 164,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000031.npz",
+      "sha256": "5eb6bf3b5c3e4e3358ea99e9f90446619a9628757e142e3208a6c10e8ec3e8e6",
+      "group": "cb6c4b208e632f86a60cf790aac1c393b457ffb3ddeb620ba34eda6d80d0cf09",
+      "frames": 174,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000049.npz",
+      "sha256": "7b54bfde3c52441d3df4f56b00f16b19ab088681c3547ece479eb04fb8c7d2c6",
+      "group": "3b6c6268e54dc423079eb2638b328ae4e607ddfa10a3266cdae845afefeec7ae",
+      "frames": 163,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000050.npz",
+      "sha256": "3fbf115855f617ddb263a8e394dcbbabe1cf1c2117f2ea7ca8f73c616a16f96e",
+      "group": "8882ca6f9e193bfb6bd3d676f225a65673e7e86371da06d07d00e6a48fa91ddf",
+      "frames": 242,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000055.npz",
+      "sha256": "f90a448d00c97635ddfa623e9d470e7c69a5597b85dc0ddbe620f787a1fdfc98",
+      "group": "df1c9197050e9d51deddd2e034d733fb981f8f7dff3bd255531c080aca22de5d",
+      "frames": 32,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000057.npz",
+      "sha256": "5ac97c0d72f117dac3b22770b0c2fa52803ad54138721795f65ec54b095d4a1c",
+      "group": "d51236bba94e739c8e98b071769c3c36a82e95888add0d8223bfb51ec95de8d1",
+      "frames": 172,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000061.npz",
+      "sha256": "4316d693616d7242b6d0bbc19272ac62b4832c7dcdb2656f9333078d85c8749f",
+      "group": "d590db17809d9ee3b09c63e8c83d7767ff11f0712dff01ecd33b1c36f27aea9a",
+      "frames": 163,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000082.npz",
+      "sha256": "a4d0f6a8adf61d2f709f07bfde80de41717406d6db0857b4232f5f527ec109e8",
+      "group": "653d8a171bdfe3982cdffac18204ddf65976e8a67ba5f75014ec9e4f42790a3b",
+      "frames": 76,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000083.npz",
+      "sha256": "94422d06eed291a281f52476ec0292940f919bd7e0619978ea4d9f5eb3144573",
+      "group": "1fb8e2e343b0ec4cab02e4e003398a4cc2a7aab676106d8a7d6723899c99c018",
+      "frames": 325,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000109.npz",
+      "sha256": "831a4a0cf118489903a5def4b5dbfec414c1e5c9d2fb51db7443978a0102d241",
+      "group": "0f0ce02c3ddf98ff40b9dbf58cd8d1979519c48bde7d8c0cd44e068e16766f3f",
+      "frames": 242,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000115.npz",
+      "sha256": "8370d3c5f78be4d7463b71e0524e8313da628749eb59f5f85c689a8d97454875",
+      "group": "29f2f220d9b33b337a5bce3d1e554c75d4856e1d80dac397bcfe29cd6b23581a",
+      "frames": 324,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000124.npz",
+      "sha256": "c0bb5caef90cb3b4a97e09a4ef14b137b8d8f24a4bfc61dcc85ea6e76984d872",
+      "group": "f7df4cdbd56b0934a36acd165f1d58ed826f141d26839c951611296537feddc1",
+      "frames": 166,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000132.npz",
+      "sha256": "394666329edbff937b25b50235d4597278c5f904ba5dc1660e214a5e2364519b",
+      "group": "d6c82bbbf3528597428a055d3b183d5d8634b148e79405d6032cda137c434cae",
+      "frames": 39,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_16/demos/demo_000136.npz",
+      "sha256": "4fefd8b590ece4604076f4ff6bf7cd2a9c6c0fb569cad900a9e05b6e5bc298d0",
+      "group": "dce6e68fd4bf5935aa8511ed3f25d39e5188889ddfea7ea6b4f504be0929d716",
+      "frames": 213,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000004.npz",
+      "sha256": "8ce14810e767470a0730fbd80f9efd4f4f970ef3a81d18786be039702930a7da",
+      "group": "c304cf998d7c00780fdf11526630973013f4d544a9c5ca43f747a95c5f16b74e",
+      "frames": 186,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000036.npz",
+      "sha256": "8c4c3a653486891bba6479ff95311483a2b1e52a3971dea228598b059368bcd0",
+      "group": "12e2d08c68e2eb9f6b2151c351ddc13f5cd77a2c127648cc2e7a53211412b087",
+      "frames": 203,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000049.npz",
+      "sha256": "07778e73881285eac744d830f3643a98444857a8481e72aa99cc6db3294309a6",
+      "group": "739008cec64794e8d21f8e1ed948d7d3a0abc5d606d647d487be8fe9dfb6349c",
+      "frames": 279,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000052.npz",
+      "sha256": "bd845c046bc4d0259eeb9502280b26fc21b2fca420f483a9ed03e5e55313a149",
+      "group": "03bca2263503a67456f1dbc9e0104ebf1c99d0879d175784a926f00cc650d8c7",
+      "frames": 219,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000067.npz",
+      "sha256": "7dac916890874e4664c6ddcceef737453802888b4e52577da4286cb65e5a6e8b",
+      "group": "73a2fc995f5707c5dc8aeecc920745708e55eaeb87deccd06d0d5732bd0f4f56",
+      "frames": 205,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000090.npz",
+      "sha256": "dc67df0bc80c4fb8acb2c6158eb24e3e7e61a938399778eea3dd4ef430af4494",
+      "group": "3f3eb66d49fa15dd2467ac3efe039950cac4fc12250b7c870cb9bae17150e081",
+      "frames": 211,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000114.npz",
+      "sha256": "a79154eb36a753cf7fef158ea88ed89c22dd8b1893e2394c36825ba085487d32",
+      "group": "5480460afd84bee30caaa92cee7407c62e5b0e73b19a545a88d65b3d671caecd",
+      "frames": 188,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000127.npz",
+      "sha256": "78dcd2b64d7ffa18e12325293d3527ebf9d4ef1585f217c4e242bacd20d4c2f7",
+      "group": "fbbbcbc6759896b606355e2d986927c01733f31b4ed41b5d045f5e818241b9aa",
+      "frames": 204,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000132.npz",
+      "sha256": "b3590b2e0a44055c14aadf1df237029af4052ba601cf8833e087cc873aa301e4",
+      "group": "1e3b9fb842b8769135c6c05dd0c5b77fb7d331115600bd4feb0c2779367e0c16",
+      "frames": 274,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_17/demos/demo_000141.npz",
+      "sha256": "fff7174b522588f06195a2bf5b609cea3c0fcf7afa38abeeb0123b01eb91e861",
+      "group": "bff91353ae0dc7a567939619f433181873406560fe94bd257372f9bf3fec3b16",
+      "frames": 390,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_18/demos/demo_000049.npz",
+      "sha256": "b25d1f44f4975a45c21d45b52ce366a6d61158d98c125e1de266b0fc2da6a782",
+      "group": "97b6ad61b9772612ce8d4c4d4661319023783f7e7a7e7fd91ac6f98875db7d72",
+      "frames": 256,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_18/demos/demo_000064.npz",
+      "sha256": "42df43af3e0498ba16838b8586b1dd53c9adbdfca17ea70657faf952ad6ae13e",
+      "group": "a5fd591109e7ee8c08c398911fc2b72da3e853fc3831a715e062c257bcbf0d8d",
+      "frames": 361,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_18/demos/demo_000071.npz",
+      "sha256": "2fef93ec8712eaab2e9bd275688da58d12b3ad019a67353da3438a720ff1d344",
+      "group": "5388e1f7f1de52229791c58a6262c818e7f57314df3aaf54bcff0b7107ca2452",
+      "frames": 178,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_18/demos/demo_000083.npz",
+      "sha256": "1e973d8f389f9d5081cb1d5b21cf394af73ebe9c3460939c18b8866a74b7e2e2",
+      "group": "884b6323a0de663861b5e254a6de552e49d1da5ac25145efda89f053d7f041e1",
+      "frames": 355,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_18/demos/demo_000100.npz",
+      "sha256": "957d5a815d42c73d8bd4a307cdae304a1f3e12e8ae65414c502e377368bda359",
+      "group": "ad3aea5ed4a15d53842323416ea54c057b2f1d6591dae0eaad45b5db45745f90",
+      "frames": 25,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000000.npz",
+      "sha256": "fbc6636a3f8bd0dd6cbbe42f78e32ad68232d282c424069b73e53f33fc916fea",
+      "group": "6147530d392d2cb34bddd48b327573f23fe1f2c02b4f91c5a7c3cd2db6205046",
+      "frames": 219,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000006.npz",
+      "sha256": "5ef560a0d0bb11036287bc77a1d8c81f61664984166432bc0b7a0ce7ae10d87e",
+      "group": "45739d0813ac0e4a3320d8dd55d911f18e83a586f5baf9fabe8dd7a5f671dcac",
+      "frames": 274,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000009.npz",
+      "sha256": "d92e4707e67a80d43be8817032d4033974c736cb12db12b56cff54a33d78a668",
+      "group": "a212f2a4337272a2414a743ef5c5671730c481b4a06bf5a45dfee1333cca8307",
+      "frames": 223,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000024.npz",
+      "sha256": "12f81c4d3ac07ee795d1615a082a937fba361d6b63110ce5ca6a9b8e42cea520",
+      "group": "b4805cac6066131d5254e23a70b78fb140f4136e978fe7ab6e4c5fc2d27e232c",
+      "frames": 145,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000046.npz",
+      "sha256": "2c90abad5b553349f8e29ad7a997205ac5831c55aea82977a1364a435227b53b",
+      "group": "898f8f8c0ffb27adc25d19d541ee12a39ccddbeccea799cef629b6795fdf5337",
+      "frames": 451,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "train"
+    },
+    {
+      "path": "/home/yuhao2/Catch/12-2/last_basket_auto_data_v2/shard_19/demos/demo_000136.npz",
+      "sha256": "e856bef442ce473ff7ee364ae8efd35bf63b11b0e6b379db87832721701580a0",
+      "group": "a2c8b624be5234f704bf53fcceaeb562cbd2cc758572a66442b4274aaecacd65",
+      "frames": 264,
+      "success": true,
+      "controller": "teacher-auto",
+      "label_teacher_head": "auto",
+      "split": "validation"
+    }
+  ]
+}

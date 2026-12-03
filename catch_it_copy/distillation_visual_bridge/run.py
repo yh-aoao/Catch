@@ -14,7 +14,7 @@ from distillation.run import atomic_save,save_json,seed_all,wilson
 from distillation.teachers import ROOT,sha256
 from distillation.core import ActionAdapter
 from future_prediction_experiments.training import learning_rate
-from .core import SCHEMA,TASKS,Student,Replay,losses,action_mask,ABLATIONS
+from .core import SCHEMA,TASKS,Student,Replay,losses,action_mask,ABLATIONS,active_tasks
 from .runtime import validate_render_config,render_device,latch_episode_choices,validate_torch_device
 from .teachers import FrozenTeacher
 from .environments import Pool,terminal_success
@@ -77,6 +77,7 @@ def env_config(config,task):
 
 
 def validate(config):
+    active_tasks(config)
     validate_render_config(config)
     if config.get('basket_release_training',False):
         if config.get('sampling_mode')!='per_object' or config.get('basket_rollin')!='episode':
@@ -113,7 +114,8 @@ def validate(config):
     if type(config['evaluation_seed']) is not int or config['evaluation_seed']<0:raise ValueError('Invalid evaluation seed')
     if config['auxiliary']['velocity_weight']!=0:raise ValueError('Position/Future supervision only')
     if not config['skip_teacher_baseline']:raise ValueError('Teacher baseline disabled')
-    for task,c in config['tasks'].items():
+    for task in active_tasks(config):
+        c=config['tasks'][task]
         if config['num_envs_per_task']<len(c['objects']):raise ValueError('Need one worker per target at minimum')
         if config['capacity_frames_per_task']//len(c['objects'])<config['max_episode_steps']:raise ValueError('Replay too small')
         if not isinstance(c.get('sha256'),str) or len(c['sha256'])!=64 or any(ch not in '0123456789abcdef' for ch in c['sha256']):raise ValueError('Teacher hash not pinned: '+task+'; run distillation_visual_bridge.prepare_config first')
@@ -139,7 +141,8 @@ class Collector:
         self.teacher_fraction=1. if self.calibrating else .8
         self.basket_episode_teacher=None
         try:
-            for ti,task in enumerate(TASKS):
+            for task in active_tasks(config):
+                ti=TASKS.index(task)
                 n=config['num_envs_per_task'];self.pools[task]=Pool(task,env_config(config,task),n,config['seed']+ti*10000+start*1000000)
                 self.pending[task]=[[] for _ in range(n)];self.previous[task]=np.zeros((n,20),np.float32)
                 self.hidden[task]=student.initial_state(n)
@@ -242,7 +245,7 @@ def optimize(student,optimizer,batch,config):
 @torch.no_grad()
 def evaluate(config,adapters,student,output,tasks=None,viewer=False):
     student.eval();results={}
-    for task in tasks or TASKS:
+    for task in tasks or active_tasks(config):
         ti=TASKS.index(task);cfg=config['tasks'][task];objects={}
         for oi,obj in enumerate(cfg['objects']):
             count=config.get('eval_episodes_per_object')
@@ -353,7 +356,7 @@ def train(config,teachers,adapters,output,resume=None,allow_source_changes=False
             stamp=time.monotonic();collector.refresh_hidden()
             if student.mean.device.type=='cuda':torch.cuda.synchronize(student.mean.device)
             timings['refresh_hidden_seconds']=time.monotonic()-stamp
-            row=dict(iteration=iteration,learning_rate=lr,seconds=time.monotonic()-before,teacher_fraction=collector.teacher_fraction,collected_policy_steps=4*config['num_envs_per_task']*config['rollout_steps'],replay_frames=dict(replay.sizes),
+            row=dict(iteration=iteration,learning_rate=lr,seconds=time.monotonic()-before,teacher_fraction=collector.teacher_fraction,collected_policy_steps=len(active_tasks(config))*config['num_envs_per_task']*config['rollout_steps'],replay_frames=dict(replay.sizes),
                      **timings,**{k:float(np.mean([v[k] for v in updates])) for k in updates[0]})
             stamp=time.monotonic()
             saved=package(student,config,metadata,iteration);atomic_save(output/'student_last.pth',saved)
@@ -365,7 +368,7 @@ def train(config,teachers,adapters,output,resume=None,allow_source_changes=False
                 result=evaluate(config,adapters,student,output/('eval_%06d.json'%iteration));restore_rng(rng,config['device'],config['device'])
                 row['evaluation_seconds']=time.monotonic()-stamp
                 score=min(v['object_macro_success_rate'] for v in result.values());row['min_task_success']=score
-                row['macro_success']=sum(v['object_macro_success_rate'] for v in result.values())/4
+                row['macro_success']=sum(v['object_macro_success_rate'] for v in result.values())/len(result)
                 if score>best:
                     stamp=time.monotonic();best=score;atomic_save(output/'student_best.pth',saved)
                     save_seconds+=time.monotonic()-stamp
@@ -384,7 +387,8 @@ def train(config,teachers,adapters,output,resume=None,allow_source_changes=False
 def env_check(config,teachers,adapters,output,steps):
     """One physical environment per task/object, real rendering; no optimizer updates."""
     student=Student(config).to(config['device']).eval();report={}
-    for ti,task in enumerate(TASKS):
+    for task in active_tasks(config):
+        ti=TASKS.index(task)
         for oi,obj in enumerate(config['tasks'][task]['objects']):
             pool=None
             try:
@@ -437,6 +441,7 @@ def main():
     p.add_argument('--episodes-per-object',type=int,help='Standalone eval only: exact episode count for every task/object; mutually exclusive with --episodes')
     p.add_argument('--check-steps',type=int,default=2)
     p.add_argument('--viewer',action='store_true',help='Open a passive MuJoCo viewer during student evaluation')
+    p.add_argument('--train-task',choices=TASKS,help='Independent student: collect, train and evaluate only this task; immutable on resume')
     p.add_argument('--tasks',nargs='+',choices=TASKS,help='Evaluation only: select tasks to view/test')
     args=p.parse_args()
     args.output=args.output.expanduser().resolve()
@@ -463,6 +468,12 @@ def main():
         if saved.get('schema')!=SCHEMA:raise ValueError('Expected autonomous visual Basket student')
         config=copy.deepcopy(saved['config'])
     else:config=json.loads(args.config.read_text())
+    if args.train_task is not None:
+        if saved is not None and config.get('training_tasks') != [args.train_task]:
+            p.error('Cannot change training task on resume/eval; start a fresh independent run')
+        config['training_tasks']=[args.train_task]
+    if args.tasks and any(t not in active_tasks(config) for t in args.tasks):
+        p.error('Independent checkpoints can only evaluate their trained task')
     if args.basket_release_training:
         if saved is not None and not config.get('basket_release_training',False):
             p.error('Adding release replay requires a new experiment, not resume/eval')
@@ -519,12 +530,13 @@ def main():
     torch.set_num_threads(1);seed_all(config['seed'])
     if args.output.exists() and not args.resume:raise FileExistsError('Choose a new output directory')
     args.output.mkdir(parents=True,exist_ok=bool(args.resume))
-    counts=[len(c['objects'])*config['batch_episodes_per_object'] for c in config['tasks'].values()] if config.get('sampling_mode','per_task')=='per_object' else [config.get('batch_episodes_per_task',2)]*4
-    if config.get('basket_release_training',False):
-        counts[-1]=config['basket_release_replay']['ordinary_episodes']+config['basket_release_replay']['success_episodes']
-    print('[sampling] {}: {} = {} sequences/update; task weights each 25%'.format(config.get('sampling_mode','per_task'),'+'.join(map(str,counts)),sum(counts)),flush=True)
+    selected=active_tasks(config)
+    counts=[len(config['tasks'][t]['objects'])*config['batch_episodes_per_object'] if config.get('sampling_mode','per_task')=='per_object' else config.get('batch_episodes_per_task',2) for t in selected]
+    if config.get('basket_release_training',False) and 'basket' in selected:
+        counts[selected.index('basket')]=config['basket_release_replay']['ordinary_episodes']+config['basket_release_replay']['success_episodes']
+    print('[sampling] {}: {} = {} sequences/update; tasks={} weight={:.0%} each'.format(config.get('sampling_mode','per_task'),'+'.join(map(str,counts)),sum(counts),','.join(selected),1/len(selected)),flush=True)
     print('[ablation] '+config.get('ablation','full'),flush=True)
-    print('[render-devices] '+json.dumps({t:env_config(config,t)['render_devices'] for t in TASKS}),flush=True)
+    print('[render-devices] '+json.dumps({t:env_config(config,t)['render_devices'] for t in selected}),flush=True)
     adapters={t:ActionAdapter(c) for t,c in config['tasks'].items()}
     if args.command=='eval':
         current=provenance();old=saved['metadata']['source_asset_sha256']
@@ -533,7 +545,7 @@ def main():
         save_json(args.output/'evaluation_audit.json',dict(checkpoint_sha256=sha256(args.checkpoint),iteration=saved['iteration'],source_changes=changed,config=config))
         student=Student(config).to(config['device']);student.load_state_dict(saved['student'],strict=True)
         evaluate(config,adapters,student,args.output/'student_evaluation.json',tasks=args.tasks,viewer=args.viewer);return
-    teachers={t:FrozenTeacher(t,c,config['device']) for t,c in config['tasks'].items()}
+    teachers={t:FrozenTeacher(t,c,config['device']) for t,c in config['tasks'].items() if t in selected}
     checks={t:teacher.parity() for t,teacher in teachers.items()};save_json(args.output/'teacher_check.json',checks);print(json.dumps(checks,indent=2),flush=True)
     save_json(args.output/'resolved_config.json',config)
     if args.command=='train':train(config,teachers,adapters,args.output,args.resume,args.allow_source_changes,args.init_checkpoint)

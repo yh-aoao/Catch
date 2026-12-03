@@ -74,7 +74,7 @@ class ReleaseReplay(Replay):
         self.success_frames += length
 
     def ready(self):
-        return super().ready() and len(self.success) >= self.settings['minimum_success_episodes']
+        return super().ready() and ('basket' not in self.tasks or len(self.success) >= self.settings['minimum_success_episodes'])
 
     def sample(self, per_object, device):
         if not self.ready():
@@ -112,8 +112,8 @@ class ReleaseReplay(Replay):
         task_ids = [TASKS.index(self.groups[index][0]) for index, _ in entries]
         for i, (_, e) in enumerate(entries):
             valid[i, :len(e['depth'])] = 1
-        # Basket's four sequences SHARE its 25%; the other tasks retain 25% each.
-        weights = [1 / (4 * task_ids.count(t)) for t in task_ids]
+        # Equal task weights: 25% in a joint run, 100% for an independent student.
+        weights = [1 / (len(self.tasks) * task_ids.count(t)) for t in task_ids]
         batch.update(valid=valid, weights=torch.tensor(weights, device=device),
                      task_id=torch.tensor(task_ids, device=device),
                      group_id=torch.tensor([i for i, _ in entries], device=device),
